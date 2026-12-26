@@ -1,0 +1,26 @@
+{
+ "values": [
+  "mountain:alpine_tundra",
+  "mountain:beginner_ski_area",
+  "mountain:eternal_snow",
+  "mountain:family_ski_area",
+  "mountain:freeride_area",
+  "mountain:freestyle_ski_area",
+  "mountain:frozen_lakes",
+  "mountain:glacier",
+  "mountain:glacier_ski_area",
+  "mountain:granite_needles",
+  "mountain:hoarfrost_forest",
+  "mountain:ice_gullies",
+  "mountain:ice_towers",
+  "mountain:nordic_plateau",
+  "mountain:nordic_ski_area",
+  "mountain:powder_bowls",
+  "mountain:roof_of_the_world",
+  "mountain:ski_area",
+  "mountain:snow_penitentes",
+  "mountain:snowy_forest",
+  "mountain:snowy_stone_pines",
+  "mountain:wind_cornices"
+ ]
+}

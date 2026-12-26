@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:spruce_fence",
+  "minecraft:red_dye",
+  "minecraft:snowball"
+ ],
+ "result": {
+  "id": "mountain:barrier",
+  "count": 4
+ }
+}

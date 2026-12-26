@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "minecraft:yellow_wool",
+  "minecraft:yellow_wool",
+  "minecraft:leather",
+  "minecraft:leather",
+  "minecraft:phantom_membrane"
+ ],
+ "result": {
+  "id": "mountain:wingsuit"
+ }
+}

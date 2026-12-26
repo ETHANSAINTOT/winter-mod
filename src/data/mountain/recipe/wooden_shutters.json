@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PGP",
+  "PGP"
+ ],
+ "key": {
+  "P": "minecraft:spruce_planks",
+  "G": "minecraft:green_dye"
+ },
+ "result": {
+  "id": "mountain:wooden_shutters",
+  "count": 4
+ }
+}

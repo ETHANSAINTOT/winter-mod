@@ -1,0 +1,131 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:harness",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:raft",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:climbing_helmet",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:climbing_shoes",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:hiking_boots",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:paraglider",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:water_helmet",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:wetsuit_jacket",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:wetsuit_trousers",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:wetsuit_boots",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:life_jacket",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:abseil_anchor",
+     "weight": 3,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:climbing_hold",
+     "weight": 5,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 4,
+       "max": 12
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:auto_belay",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:rope",
+     "weight": 4,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 6
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

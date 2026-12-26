@@ -1,0 +1,22 @@
+{
+ "display": {
+  "icon": {
+   "id": "mountain:jump_skis"
+  },
+  "title": {
+   "translate": "Take flight"
+  },
+  "description": {
+   "translate": "Land a jump on the ski-jumping hill"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "mountain:piste"
+}

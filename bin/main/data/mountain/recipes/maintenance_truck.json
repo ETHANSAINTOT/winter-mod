@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "YCG",
+  "III",
+  "M M"
+ ],
+ "key": {
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  },
+  "C": {
+   "item": "minecraft:chest"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "item": "minecraft:iron_block"
+  },
+  "M": {
+   "item": "minecraft:minecart"
+  }
+ },
+ "result": {
+  "item": "mountain:maintenance_truck",
+  "count": 1
+ }
+}

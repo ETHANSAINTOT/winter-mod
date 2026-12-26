@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:amethyst_shard",
+  "minecraft:redstone"
+ ],
+ "result": {
+  "id": "mountain:wand"
+ }
+}

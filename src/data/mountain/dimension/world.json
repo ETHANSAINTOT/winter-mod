@@ -1,0 +1,9 @@
+{
+  "type": "mountain:world",
+  "generator": {
+    "type": "mountain:terrain",
+    "biome_source": {
+      "type": "mountain:terrain"
+    }
+  }
+}

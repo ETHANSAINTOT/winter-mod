@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WWW",
+  "WDW"
+ ],
+ "key": {
+  "W": "#minecraft:wool",
+  "D": "minecraft:red_dye"
+ },
+ "result": {
+  "id": "mountain:protection_mattress",
+  "count": 4
+ }
+}

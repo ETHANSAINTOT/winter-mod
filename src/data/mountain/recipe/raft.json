@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:spruce_boat",
+  "minecraft:leather",
+  "minecraft:string"
+ ],
+ "result": {
+  "id": "mountain:raft"
+ }
+}

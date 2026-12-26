@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "button_reel",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

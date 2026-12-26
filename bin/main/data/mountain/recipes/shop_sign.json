@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "III",
+  "PPP"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:chain"
+  },
+  "P": {
+   "item": "minecraft:spruce_planks"
+  }
+ },
+ "result": {
+  "item": "mountain:shop_sign",
+  "count": 2
+ }
+}

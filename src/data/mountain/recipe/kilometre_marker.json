@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WB",
+  "I "
+ ],
+ "key": {
+  "W": "minecraft:white_dye",
+  "B": "minecraft:blue_dye",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "mountain:kilometre_marker",
+  "count": 4
+ }
+}

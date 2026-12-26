@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "mountain:pillar_pine_ok",
+ "features": [
+  {
+   "chance": 0.2,
+   "feature": "mountain:mountain_pine_ok"
+  }
+ ]
+}

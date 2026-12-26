@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:golden_apple",
+  "minecraft:red_dye",
+  "minecraft:iron_ingot"
+ ],
+ "result": {
+  "id": "mountain:rescue"
+ }
+}

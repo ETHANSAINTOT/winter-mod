@@ -1,0 +1,10 @@
+{
+ "values": [
+  "mountain:rope",
+  "mountain:barrier",
+  "mountain:safety_net",
+  "mountain:queue_barrier",
+  "mountain:metal_railing",
+  "mountain:ornate_railing"
+ ]
+}

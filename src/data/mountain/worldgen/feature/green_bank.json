@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "minecraft:birch_checked",
+ "features": [
+  {
+   "chance": 0.4,
+   "feature": "minecraft:spruce_checked"
+  },
+  {
+   "chance": 0.2,
+   "feature": "mountain:beech_ok"
+  }
+ ]
+}

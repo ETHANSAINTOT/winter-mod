@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "minecraft:white_dye",
+  "minecraft:blue_dye"
+ ],
+ "result": {
+  "id": "mountain:piste_marker",
+  "count": 4
+ }
+}

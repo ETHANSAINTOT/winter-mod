@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "salt_hotel",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

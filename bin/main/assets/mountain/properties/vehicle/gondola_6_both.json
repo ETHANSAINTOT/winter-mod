@@ -1,0 +1,138 @@
+{
+ "parts": [
+  {
+   "names": [
+    "body"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR"
+  },
+  {
+   "names": [
+    "floor"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "type": "FLOOR"
+  },
+  {
+   "names": [
+    "body_glass"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR_TRANSLUCENT"
+  },
+  {
+   "names": [
+    "door_front_left"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR",
+   "doorZMultiplier": -8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "door_front_left_glass"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR_TRANSLUCENT",
+   "doorZMultiplier": -8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "door_back_left"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR",
+   "doorZMultiplier": 8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "door_back_left_glass"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR_TRANSLUCENT",
+   "doorZMultiplier": 8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "doorway_left"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "type": "DOORWAY"
+  },
+  {
+   "names": [
+    "door_front_right"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR",
+   "doorZMultiplier": -8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "door_front_right_glass"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR_TRANSLUCENT",
+   "doorZMultiplier": -8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "door_back_right"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR",
+   "doorZMultiplier": 8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "door_back_right_glass"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR_TRANSLUCENT",
+   "doorZMultiplier": 8.5,
+   "doorAnimationType": "STANDARD"
+  },
+  {
+   "names": [
+    "doorway_right"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "type": "DOORWAY"
+  }
+ ],
+ "modelYOffset": -5
+}

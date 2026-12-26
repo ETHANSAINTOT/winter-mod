@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GRG",
+  "III",
+  "BPB"
+ ],
+ "key": {
+  "G": "minecraft:glass_pane",
+  "R": "minecraft:red_dye",
+  "I": "minecraft:iron_block",
+  "B": "minecraft:minecart",
+  "P": "minecraft:piston"
+ },
+ "result": {
+  "id": "mountain:groomer"
+ }
+}

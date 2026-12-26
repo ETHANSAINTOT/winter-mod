@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:prismarine_shard",
+  "minecraft:smooth_stone",
+  "minecraft:slime_ball"
+ ],
+ "result": {
+  "id": "mountain:natural_slide",
+  "count": 4
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "mountain:mountain_hiking"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "mountain:mountain_hiking"
+   }
+  ]
+ }
+}

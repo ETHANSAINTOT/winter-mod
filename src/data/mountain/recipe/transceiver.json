@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " O ",
+  "IRI",
+  " C "
+ ],
+ "key": {
+  "O": "minecraft:orange_dye",
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone",
+  "C": "minecraft:compass"
+ },
+ "result": {
+  "id": "mountain:transceiver"
+ }
+}

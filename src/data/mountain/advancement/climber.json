@@ -1,0 +1,22 @@
+{
+ "display": {
+  "icon": {
+   "id": "mountain:climbing_hold"
+  },
+  "title": {
+   "translate": "Sent it!"
+  },
+  "description": {
+   "translate": "Climb a route to the top"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "mountain:arrival"
+}

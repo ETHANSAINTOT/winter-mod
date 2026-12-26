@@ -1,0 +1,260 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 3,
+    "max": 6
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bread",
+     "weight": 10,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 4
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:baked_potato",
+     "weight": 10,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 5
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:cooked_beef",
+     "weight": 5,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 3
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:honey_bottle",
+     "weight": 4,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:milk_bucket",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:sweet_berries",
+     "weight": 6,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 6
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:mushroom_stew",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:torch",
+     "weight": 8,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 4,
+       "max": 12
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:lantern",
+     "weight": 4,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:rope",
+     "weight": 5,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 6
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:string",
+     "weight": 6,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 6
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather",
+     "weight": 5,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 3
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:map",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:compass",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:snowball",
+     "weight": 4,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 4,
+       "max": 16
+      }
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:down_jacket",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:crampon_boots",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:oxygen_mask",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:hiking_boots",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:mountaineering_bib",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:touring_skis",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:harness",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:paraglider",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:powder_skis",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:axes",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:wingsuit",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:altimeter",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:powder_board",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

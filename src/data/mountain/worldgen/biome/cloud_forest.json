@@ -1,0 +1,128 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "max_delay": 24000,
+    "min_delay": 12000,
+    "sound": "minecraft:music.overworld.jungle"
+   }
+  },
+  "minecraft:gameplay/natural_mob_spawns": {
+   "argument": {
+    "spawn_costs": {},
+    "spawns_by_category": {
+     "creature": [
+      {
+       "type": "minecraft:parrot",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 6
+      },
+      {
+       "type": "minecraft:ocelot",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 2
+      },
+      {
+       "type": "minecraft:rabbit",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+       },
+       "weight": 5
+      },
+      {
+       "type": "minecraft:fox",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 3
+      }
+     ]
+    }
+   },
+   "modifier": "overlay"
+  },
+  "minecraft:visual/ambient_particles": {
+   "argument": [
+    {
+     "particle": {
+      "type": "minecraft:white_ash"
+     },
+     "probability": 0.006
+    }
+   ],
+   "modifier": "append"
+  },
+  "minecraft:visual/fog_color": "#b4c4bf",
+  "minecraft:visual/sky_color": "#9fb4bd",
+  "minecraft:visual/water_fog_color": "#050533"
+ },
+ "carvers": [],
+ "downfall": 1,
+ "effects": {
+  "water_color": "#3f8f86",
+  "grass_color": "#4f9a45",
+  "foliage_color": "#3f8a3f"
+ },
+ "features": [
+  [],
+  [],
+  [
+   "minecraft:amethyst_geode"
+  ],
+  [],
+  [],
+  [],
+  [
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma",
+   "minecraft:disk_sand",
+   "minecraft:disk_clay",
+   "minecraft:disk_gravel",
+   "minecraft:ore_emerald"
+  ],
+  [],
+  [
+   "minecraft:spring_water"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:patch_large_fern",
+   "minecraft:patch_grass_forest",
+   "minecraft:brown_mushroom_taiga",
+   "minecraft:red_mushroom_taiga",
+   "mountain:cloud_trees"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "has_precipitation": true,
+ "temperature": 0.7
+}

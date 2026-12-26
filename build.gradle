@@ -1,0 +1,42 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+version = '5.0.0'
+group = 'fr.mountain'
+base { archivesName = 'mountain-neoforge-26.4.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main {
+    java.srcDirs = ['src/java']
+    resources { srcDirs = ['src']; exclude 'java/**', '**/*.bbmodel' }
+}
+neoForge {
+    version = '26.4.1.5-beta'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        gameTestServer { type = 'gameTestServer' }
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'mountain'
+            gameDirectory = file("build/run/${name}")
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+    mods { mountain { sourceSet(sourceSets.main) } }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '5000', '-Xlint:-removal']
+}
+jar { destinationDirectory = layout.projectDirectory.dir('out') }
+
+// The vehicles alone, for Minecraft Transit Railway: a resource pack which needs nothing of the mod.
+tasks.register('mtrPack', Zip) {
+    archiveFileName = "mountain-mtr-cable-cars-${version}.zip"
+    destinationDirectory = layout.projectDirectory.dir('out')
+    from 'mtr'
+    from('src') { include 'assets/mountain/textures/vehicle/**' }
+}
+build.dependsOn 'mtrPack'
+

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "YYY",
+  "YRY",
+  "YYY"
+ ],
+ "key": {
+  "Y": {
+   "item": "minecraft:yellow_concrete"
+  },
+  "R": {
+   "item": "minecraft:redstone_lamp"
+  }
+ },
+ "result": {
+  "item": "mountain:helipad",
+  "count": 1
+ }
+}

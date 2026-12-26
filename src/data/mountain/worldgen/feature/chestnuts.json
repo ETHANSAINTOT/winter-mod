@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "mountain:chestnut_ok",
+ "features": [
+  {
+   "chance": 0.25,
+   "feature": "mountain:beech_ok"
+  },
+  {
+   "chance": 0.1,
+   "feature": "minecraft:fancy_oak_checked"
+  }
+ ]
+}

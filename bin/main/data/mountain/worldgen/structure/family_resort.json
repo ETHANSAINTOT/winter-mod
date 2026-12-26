@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "family_resort",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

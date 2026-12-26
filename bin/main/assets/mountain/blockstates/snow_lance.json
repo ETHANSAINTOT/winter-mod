@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=south,on=false": {
+   "model": "mountain:block/snow_lance"
+  },
+  "facing=south,on=true": {
+   "model": "mountain:block/snow_lance"
+  },
+  "facing=west,on=false": {
+   "model": "mountain:block/snow_lance",
+   "y": 90
+  },
+  "facing=west,on=true": {
+   "model": "mountain:block/snow_lance",
+   "y": 90
+  },
+  "facing=north,on=false": {
+   "model": "mountain:block/snow_lance",
+   "y": 180
+  },
+  "facing=north,on=true": {
+   "model": "mountain:block/snow_lance",
+   "y": 180
+  },
+  "facing=east,on=false": {
+   "model": "mountain:block/snow_lance",
+   "y": 270
+  },
+  "facing=east,on=true": {
+   "model": "mountain:block/snow_lance",
+   "y": 270
+  }
+ }
+}

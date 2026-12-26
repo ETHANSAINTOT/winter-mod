@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IFI",
+  "IBI",
+  "RIR"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "F": {
+   "item": "minecraft:snow_block"
+  },
+  "B": {
+   "item": "minecraft:water_bucket"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "mountain:snow_gun",
+  "count": 1
+ }
+}

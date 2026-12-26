@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mountain:oxygen_mask"
+    },
+    "title": {
+      "translate": "On foot to the sky"
+    },
+    "description": {
+      "translate": "Climb more than 1,500 m in one go, on foot"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mountain:hiking"
+}

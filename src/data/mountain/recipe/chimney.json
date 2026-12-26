@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S S",
+  "S S",
+  "SFS"
+ ],
+ "key": {
+  "S": "minecraft:stone_bricks",
+  "F": "minecraft:campfire"
+ },
+ "result": {
+  "id": "mountain:chimney",
+  "count": 2
+ }
+}

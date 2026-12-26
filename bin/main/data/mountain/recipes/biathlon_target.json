@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WBW",
+  "IBI"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:white_dye"
+  },
+  "B": {
+   "item": "minecraft:black_concrete"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "mountain:biathlon_target",
+  "count": 1
+ }
+}

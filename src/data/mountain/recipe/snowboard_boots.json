@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "X X",
+  "XYX"
+ ],
+ "key": {
+  "X": "#minecraft:wool",
+  "Y": "minecraft:leather"
+ },
+ "result": {
+  "id": "mountain:snowboard_boots"
+ }
+}

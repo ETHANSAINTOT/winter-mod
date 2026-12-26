@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:bucket",
+  "minecraft:coal",
+  "minecraft:coal",
+  "minecraft:coal"
+ ],
+ "result": {
+  "id": "mountain:jerrycan"
+ }
+}

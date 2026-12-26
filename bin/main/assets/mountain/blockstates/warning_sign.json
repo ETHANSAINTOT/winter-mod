@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "kind=0,facing=south": {
+   "model": "mountain:block/warning_sign_0"
+  },
+  "kind=0,facing=west": {
+   "model": "mountain:block/warning_sign_0",
+   "y": 90
+  },
+  "kind=0,facing=north": {
+   "model": "mountain:block/warning_sign_0",
+   "y": 180
+  },
+  "kind=0,facing=east": {
+   "model": "mountain:block/warning_sign_0",
+   "y": 270
+  },
+  "kind=1,facing=south": {
+   "model": "mountain:block/warning_sign_1"
+  },
+  "kind=1,facing=west": {
+   "model": "mountain:block/warning_sign_1",
+   "y": 90
+  },
+  "kind=1,facing=north": {
+   "model": "mountain:block/warning_sign_1",
+   "y": 180
+  },
+  "kind=1,facing=east": {
+   "model": "mountain:block/warning_sign_1",
+   "y": 270
+  },
+  "kind=2,facing=south": {
+   "model": "mountain:block/warning_sign_2"
+  },
+  "kind=2,facing=west": {
+   "model": "mountain:block/warning_sign_2",
+   "y": 90
+  },
+  "kind=2,facing=north": {
+   "model": "mountain:block/warning_sign_2",
+   "y": 180
+  },
+  "kind=2,facing=east": {
+   "model": "mountain:block/warning_sign_2",
+   "y": 270
+  },
+  "kind=3,facing=south": {
+   "model": "mountain:block/warning_sign_3"
+  },
+  "kind=3,facing=west": {
+   "model": "mountain:block/warning_sign_3",
+   "y": 90
+  },
+  "kind=3,facing=north": {
+   "model": "mountain:block/warning_sign_3",
+   "y": 180
+  },
+  "kind=3,facing=east": {
+   "model": "mountain:block/warning_sign_3",
+   "y": 270
+  },
+  "kind=4,facing=south": {
+   "model": "mountain:block/warning_sign_4"
+  },
+  "kind=4,facing=west": {
+   "model": "mountain:block/warning_sign_4",
+   "y": 90
+  },
+  "kind=4,facing=north": {
+   "model": "mountain:block/warning_sign_4",
+   "y": 180
+  },
+  "kind=4,facing=east": {
+   "model": "mountain:block/warning_sign_4",
+   "y": 270
+  },
+  "kind=5,facing=south": {
+   "model": "mountain:block/warning_sign_5"
+  },
+  "kind=5,facing=west": {
+   "model": "mountain:block/warning_sign_5",
+   "y": 90
+  },
+  "kind=5,facing=north": {
+   "model": "mountain:block/warning_sign_5",
+   "y": 180
+  },
+  "kind=5,facing=east": {
+   "model": "mountain:block/warning_sign_5",
+   "y": 270
+  },
+  "kind=6,facing=south": {
+   "model": "mountain:block/warning_sign_6"
+  },
+  "kind=6,facing=west": {
+   "model": "mountain:block/warning_sign_6",
+   "y": 90
+  },
+  "kind=6,facing=north": {
+   "model": "mountain:block/warning_sign_6",
+   "y": 180
+  },
+  "kind=6,facing=east": {
+   "model": "mountain:block/warning_sign_6",
+   "y": 270
+  },
+  "kind=7,facing=south": {
+   "model": "mountain:block/warning_sign_7"
+  },
+  "kind=7,facing=west": {
+   "model": "mountain:block/warning_sign_7",
+   "y": 90
+  },
+  "kind=7,facing=north": {
+   "model": "mountain:block/warning_sign_7",
+   "y": 180
+  },
+  "kind=7,facing=east": {
+   "model": "mountain:block/warning_sign_7",
+   "y": 270
+  }
+ }
+}

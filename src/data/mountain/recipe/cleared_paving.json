@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "minecraft:stone_bricks",
+  "minecraft:andesite",
+  "minecraft:cobblestone",
+  "minecraft:gravel"
+ ],
+ "result": {
+  "id": "mountain:cleared_paving",
+  "count": 4
+ }
+}

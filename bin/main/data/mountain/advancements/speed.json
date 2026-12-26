@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mountain:speed_skis"
+    },
+    "title": {
+      "translate": "Faster than the wind"
+    },
+    "description": {
+      "translate": "Finish a speed-skiing run"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mountain:slalom"
+}

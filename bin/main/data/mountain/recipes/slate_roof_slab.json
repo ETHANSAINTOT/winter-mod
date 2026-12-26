@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "PPP"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:snow_block"
+  },
+  "P": {
+   "item": "minecraft:deepslate_tiles"
+  }
+ },
+ "result": {
+  "item": "mountain:slate_roof_slab",
+  "count": 6
+ }
+}

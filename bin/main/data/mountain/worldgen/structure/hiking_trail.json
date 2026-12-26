@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "hiking_trail",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

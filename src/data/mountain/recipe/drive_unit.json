@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IRI",
+  "PDP",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone_block",
+  "P": "minecraft:piston",
+  "D": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "mountain:drive_unit"
+ }
+}

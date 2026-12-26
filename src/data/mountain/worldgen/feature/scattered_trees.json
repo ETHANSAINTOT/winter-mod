@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "minecraft:spruce_checked",
+ "features": [
+  {
+   "chance": 0.3,
+   "feature": "mountain:scots_pine_ok"
+  },
+  {
+   "chance": 0.2,
+   "feature": "mountain:mountain_pine_ok"
+  }
+ ]
+}

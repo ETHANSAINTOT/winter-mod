@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mountain:park_board"
+    },
+    "title": {
+      "translate": "Round and round"
+    },
+    "description": {
+      "translate": "Land a big trick"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mountain:piste"
+}

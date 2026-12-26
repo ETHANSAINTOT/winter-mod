@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:snowboard",
+  "minecraft:purple_dye",
+  "minecraft:feather"
+ ],
+ "result": {
+  "id": "mountain:powder_board"
+ }
+}

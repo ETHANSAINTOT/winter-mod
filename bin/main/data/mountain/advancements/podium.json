@@ -1,0 +1,22 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:gold_block"
+  },
+  "title": {
+   "translate": "On the podium"
+  },
+  "description": {
+   "translate": "Finish a heat of at least two in the first three"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "mountain:record"
+}

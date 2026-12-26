@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "mountain:skis",
+  "minecraft:lime_dye",
+  "minecraft:slime_ball"
+ ],
+ "result": {
+  "id": "mountain:park_skis"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "S  ",
+  "PS ",
+  "PPS"
+ ],
+ "key": {
+  "S": "minecraft:snow_block",
+  "P": "minecraft:bricks"
+ },
+ "result": {
+  "id": "mountain:tile_roof",
+  "count": 4
+ }
+}

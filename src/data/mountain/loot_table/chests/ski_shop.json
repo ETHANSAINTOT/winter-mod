@@ -1,0 +1,229 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:skis",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:slalom_skis",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:powder_skis",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:park_skis",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:snowboard",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:slalom_board",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:powder_board",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:park_board",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:touring_skis",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:nordic_skis",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:sled",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:speed_skis",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:jump_skis",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:ski_helmet",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:ski_jacket",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:ski_trousers",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:ski_boots",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:bobble_hat",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:hoodie",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:baggy_trousers",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:snowboard_boots",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:snowmobile",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 5
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 1,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mountain:piste_marker",
+     "weight": 4,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 6
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:red_gate",
+     "weight": 3,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 4
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:blue_gate",
+     "weight": 3,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 4
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:red_giant",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 3
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:blue_giant",
+     "weight": 2,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 3
+      }
+     }
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mountain:safety_net",
+     "weight": 4,
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 3,
+       "max": 8
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

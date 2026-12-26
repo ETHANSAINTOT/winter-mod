@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:groomer",
+  "minecraft:iron_chain",
+  "minecraft:iron_chain",
+  "minecraft:piston"
+ ],
+ "result": {
+  "id": "mountain:winch_groomer"
+ }
+}

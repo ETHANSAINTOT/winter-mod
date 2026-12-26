@@ -1,0 +1,22 @@
+{
+ "display": {
+  "icon": {
+   "id": "mountain:park_skis"
+  },
+  "title": {
+   "translate": "Upside down"
+  },
+  "description": {
+   "translate": "Land a flip"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "mountain:trick"
+}

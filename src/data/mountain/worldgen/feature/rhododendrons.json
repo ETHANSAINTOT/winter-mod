@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "mountain:rhododendron_ok",
+ "features": [
+  {
+   "chance": 0.12,
+   "feature": "mountain:mountain_pine_ok"
+  },
+  {
+   "chance": 0.05,
+   "feature": "mountain:scots_pine_ok"
+  }
+ ]
+}

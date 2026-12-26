@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "mountain:block/tension_unit"
+  },
+  "facing=west": {
+   "model": "mountain:block/tension_unit",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "mountain:block/tension_unit",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "mountain:block/tension_unit",
+   "y": 270
+  }
+ }
+}

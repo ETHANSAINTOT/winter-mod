@@ -1,0 +1,136 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "max_delay": 24000,
+    "min_delay": 12000,
+    "sound": "minecraft:music.overworld.grove"
+   }
+  },
+  "minecraft:gameplay/natural_mob_spawns": {
+   "argument": {
+    "spawn_costs": {},
+    "spawns_by_category": {
+     "creature": [
+      {
+       "type": "minecraft:fox",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+       },
+       "weight": 6
+      },
+      {
+       "type": "minecraft:wolf",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+       },
+       "weight": 4
+      },
+      {
+       "type": "minecraft:rabbit",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+       },
+       "weight": 5
+      },
+      {
+       "type": "minecraft:sheep",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+       },
+       "weight": 5
+      }
+     ],
+     "water_ambient": [
+      {
+       "type": "minecraft:salmon",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 5
+       },
+       "weight": 8
+      },
+      {
+       "type": "minecraft:cod",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 3
+      }
+     ]
+    }
+   },
+   "modifier": "overlay"
+  },
+  "minecraft:visual/fog_color": "#c0d8ff",
+  "minecraft:visual/sky_color": "#7ba8ff",
+  "minecraft:visual/water_fog_color": "#050533"
+ },
+ "carvers": [],
+ "downfall": 0.8,
+ "effects": {
+  "water_color": "#1fa5d8",
+  "grass_color": "#72b45a",
+  "foliage_color": "#55993f"
+ },
+ "features": [
+  [],
+  [],
+  [
+   "minecraft:amethyst_geode"
+  ],
+  [],
+  [],
+  [],
+  [
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma",
+   "minecraft:disk_sand",
+   "minecraft:disk_clay",
+   "minecraft:disk_gravel",
+   "minecraft:ore_emerald"
+  ],
+  [],
+  [
+   "minecraft:spring_water"
+  ],
+  [
+   "mountain:green_bank",
+   "minecraft:flower_default",
+   "minecraft:patch_grass_plain",
+   "minecraft:patch_sugar_cane",
+   "minecraft:seagrass_river"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "has_precipitation": true,
+ "temperature": 2.0
+}

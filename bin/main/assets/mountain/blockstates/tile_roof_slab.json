@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "mountain:block/tile_roof_slab"
+  },
+  "type=top": {
+   "model": "mountain:block/tile_roof_slab_haut"
+  },
+  "type=double": {
+   "model": "mountain:block/tile_roof_slab_double"
+  }
+ }
+}

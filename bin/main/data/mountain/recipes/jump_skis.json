@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "mountain:skis"
+  },
+  {
+   "item": "minecraft:light_blue_dye"
+  },
+  {
+   "item": "minecraft:spruce_planks"
+  }
+ ],
+ "result": {
+  "item": "mountain:jump_skis",
+  "count": 1
+ }
+}

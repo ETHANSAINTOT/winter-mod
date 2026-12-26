@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WWW",
+  "SRS"
+ ],
+ "key": {
+  "W": "minecraft:black_wool",
+  "S": "minecraft:stone",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "mountain:boarding_mat",
+  "count": 6
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "mountain:skis",
+  "minecraft:yellow_dye",
+  "minecraft:iron_ingot"
+ ],
+ "result": {
+  "id": "mountain:speed_skis"
+ }
+}

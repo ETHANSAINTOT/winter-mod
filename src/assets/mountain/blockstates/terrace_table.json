@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "mountain:block/terrace_table"
+  },
+  "facing=west": {
+   "model": "mountain:block/terrace_table",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "mountain:block/terrace_table",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "mountain:block/terrace_table",
+   "y": 270
+  }
+ }
+}

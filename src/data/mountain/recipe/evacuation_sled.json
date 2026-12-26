@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:sled",
+  "minecraft:orange_dye",
+  "minecraft:white_wool"
+ ],
+ "result": {
+  "id": "mountain:evacuation_sled"
+ }
+}

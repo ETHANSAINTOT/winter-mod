@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "top": "minecraft:block/snow",
+  "side": "mountain:block/roof_side_tile",
+  "bottom": "minecraft:block/bricks"
+ }
+}

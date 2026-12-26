@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RWR",
+  "I  "
+ ],
+ "key": {
+  "R": "minecraft:red_wool",
+  "W": "minecraft:white_wool",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "mountain:windsock"
+ }
+}

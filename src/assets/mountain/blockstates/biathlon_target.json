@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "hits=0,facing=south": {
+   "model": "mountain:block/biathlon_target_0"
+  },
+  "hits=0,facing=west": {
+   "model": "mountain:block/biathlon_target_0",
+   "y": 90
+  },
+  "hits=0,facing=north": {
+   "model": "mountain:block/biathlon_target_0",
+   "y": 180
+  },
+  "hits=0,facing=east": {
+   "model": "mountain:block/biathlon_target_0",
+   "y": 270
+  },
+  "hits=1,facing=south": {
+   "model": "mountain:block/biathlon_target_1"
+  },
+  "hits=1,facing=west": {
+   "model": "mountain:block/biathlon_target_1",
+   "y": 90
+  },
+  "hits=1,facing=north": {
+   "model": "mountain:block/biathlon_target_1",
+   "y": 180
+  },
+  "hits=1,facing=east": {
+   "model": "mountain:block/biathlon_target_1",
+   "y": 270
+  },
+  "hits=2,facing=south": {
+   "model": "mountain:block/biathlon_target_2"
+  },
+  "hits=2,facing=west": {
+   "model": "mountain:block/biathlon_target_2",
+   "y": 90
+  },
+  "hits=2,facing=north": {
+   "model": "mountain:block/biathlon_target_2",
+   "y": 180
+  },
+  "hits=2,facing=east": {
+   "model": "mountain:block/biathlon_target_2",
+   "y": 270
+  },
+  "hits=3,facing=south": {
+   "model": "mountain:block/biathlon_target_3"
+  },
+  "hits=3,facing=west": {
+   "model": "mountain:block/biathlon_target_3",
+   "y": 90
+  },
+  "hits=3,facing=north": {
+   "model": "mountain:block/biathlon_target_3",
+   "y": 180
+  },
+  "hits=3,facing=east": {
+   "model": "mountain:block/biathlon_target_3",
+   "y": 270
+  },
+  "hits=4,facing=south": {
+   "model": "mountain:block/biathlon_target_4"
+  },
+  "hits=4,facing=west": {
+   "model": "mountain:block/biathlon_target_4",
+   "y": 90
+  },
+  "hits=4,facing=north": {
+   "model": "mountain:block/biathlon_target_4",
+   "y": 180
+  },
+  "hits=4,facing=east": {
+   "model": "mountain:block/biathlon_target_4",
+   "y": 270
+  },
+  "hits=5,facing=south": {
+   "model": "mountain:block/biathlon_target_5"
+  },
+  "hits=5,facing=west": {
+   "model": "mountain:block/biathlon_target_5",
+   "y": 90
+  },
+  "hits=5,facing=north": {
+   "model": "mountain:block/biathlon_target_5",
+   "y": 180
+  },
+  "hits=5,facing=east": {
+   "model": "mountain:block/biathlon_target_5",
+   "y": 270
+  }
+ }
+}

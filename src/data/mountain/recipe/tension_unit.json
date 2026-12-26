@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IPI",
+  "I I",
+  "IBI"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "P": "minecraft:piston",
+  "B": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "mountain:tension_unit"
+ }
+}

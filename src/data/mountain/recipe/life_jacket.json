@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "O O",
+  "OSO",
+  "OOO"
+ ],
+ "key": {
+  "O": "minecraft:orange_wool",
+  "S": "minecraft:string"
+ },
+ "result": {
+  "id": "mountain:life_jacket"
+ }
+}

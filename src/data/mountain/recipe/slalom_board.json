@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:snowboard",
+  "minecraft:red_dye",
+  "minecraft:iron_nugget"
+ ],
+ "result": {
+  "id": "mountain:slalom_board"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " Y ",
+  "YBY",
+  " I "
+ ],
+ "key": {
+  "Y": "minecraft:yellow_dye",
+  "B": "minecraft:black_dye",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "mountain:warning_sign",
+  "count": 4
+ }
+}

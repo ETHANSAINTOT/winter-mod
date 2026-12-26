@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "minecraft:string",
+  "minecraft:string",
+  "minecraft:string",
+  "minecraft:iron_ingot",
+  "minecraft:leather"
+ ],
+ "result": {
+  "id": "mountain:harness"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:random_selector",
+ "config": {
+  "default": "mountain:mountain_pine_ok",
+  "features": [
+   {
+    "chance": 0.06,
+    "feature": "mountain:dead_tree_ok"
+   }
+  ]
+ }
+}

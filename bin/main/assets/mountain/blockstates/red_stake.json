@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "mountain:block/red_stake"
+  },
+  "facing=west": {
+   "model": "mountain:block/red_stake",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "mountain:block/red_stake",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "mountain:block/red_stake",
+   "y": 270
+  }
+ }
+}

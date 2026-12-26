@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "fr.mountain.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "Ceiling",
+    "Detector",
+    "Frost",
+    "Lit",
+    "Locate",
+    "Packing",
+    "Powder",
+    "Seated",
+    "Sent",
+    "Sketch",
+    "Skies",
+    "TallChunks",
+    "Trust",
+    "Uniform"
+  ],
+  "client": [
+    "Stance",
+    "Swoop"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

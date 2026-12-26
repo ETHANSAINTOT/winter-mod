@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "TTT",
+  "PPP"
+ ],
+ "key": {
+  "T": "minecraft:cobbled_deepslate",
+  "P": "minecraft:spruce_planks"
+ },
+ "result": {
+  "id": "mountain:lauze_roof_slab",
+  "count": 6
+ }
+}

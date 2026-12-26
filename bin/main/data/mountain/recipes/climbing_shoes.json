@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:leather"
+  },
+  {
+   "item": "minecraft:leather"
+  },
+  {
+   "item": "minecraft:rabbit_hide"
+  }
+ ],
+ "result": {
+  "item": "mountain:climbing_shoes",
+  "count": 1
+ }
+}

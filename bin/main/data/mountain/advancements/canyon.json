@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mountain:wetsuit_jacket"
+    },
+    "title": {
+      "translate": "Deep waters"
+    },
+    "description": {
+      "translate": "Go down a whole canyon"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mountain:abseil"
+}

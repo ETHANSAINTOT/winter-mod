@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mountain",
+  "version": "4.0.0",
+  "name": "Mountain",
+  "description": "A whole mountain world from the sea floor to 5,550 m: resorts, lifts to build, skiing, canyoning, rafting, climbing and flying. Works with Minecraft Transit Railway.",
+  "environment": "*",
+  "mixins": ["mountain.mixins.json"],
+  "entrypoints": {
+    "fabric-gametest": ["fr.mountain.AlpineTest","fr.mountain.LiftTest","fr.mountain.RegressionTest"],
+    "main": ["fr.mountain.Mountain"],
+    "client": ["fr.mountain.Glide"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "minecraft": "1.20.4",
+    "java": ">=17",
+    "fabric-api": "*",
+    "mtr": ">=4.0.0"
+  },
+  "breaks": { "winter": "*" }
+}

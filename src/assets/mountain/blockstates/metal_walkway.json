@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "mountain:block/metal_walkway"
+  },
+  "type=top": {
+   "model": "mountain:block/metal_walkway_haut"
+  },
+  "type=double": {
+   "model": "mountain:block/metal_walkway_double"
+  }
+ }
+}

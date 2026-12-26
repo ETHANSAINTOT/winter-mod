@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "base_jump",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

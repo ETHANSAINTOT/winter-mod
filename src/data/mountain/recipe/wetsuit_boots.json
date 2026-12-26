@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "X X",
+  "XYX"
+ ],
+ "key": {
+  "X": "minecraft:dried_kelp",
+  "Y": "minecraft:slime_ball"
+ },
+ "result": {
+  "id": "mountain:wetsuit_boots"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ISI",
+  " R ",
+  " I "
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "S": "minecraft:glass_pane",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "mountain:coaster_desk"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " F ",
+  " I ",
+  "RBR"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "F": "minecraft:snow_block",
+  "B": "minecraft:water_bucket",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "mountain:snow_lance"
+ }
+}

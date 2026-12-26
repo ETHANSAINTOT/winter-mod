@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/snow_height4",
+ "textures": {
+  "texture": "mountain:block/natural_slide",
+  "particle": "mountain:block/natural_slide",
+  "all": "mountain:block/natural_slide"
+ }
+}

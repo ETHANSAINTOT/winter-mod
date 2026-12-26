@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "B  ",
+  "BB ",
+  "IBB"
+ ],
+ "key": {
+  "B": "minecraft:iron_bars",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "mountain:maintenance_stairs",
+  "count": 8
+ }
+}

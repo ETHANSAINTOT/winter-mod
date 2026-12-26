@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "III",
+  " I "
+ ],
+ "key": {
+  "I": "minecraft:ice"
+ },
+ "result": {
+  "id": "mountain:icicles",
+  "count": 6
+ }
+}

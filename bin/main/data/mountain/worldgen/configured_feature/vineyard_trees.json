@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:random_selector",
+ "config": {
+  "default": "mountain:olive_ok",
+  "features": [
+   {
+    "chance": 0.3,
+    "feature": "minecraft:fancy_oak_checked"
+   }
+  ]
+ }
+}

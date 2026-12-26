@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC"
+ ],
+ "key": {
+  "C": "mountain:corduroy"
+ },
+ "result": {
+  "id": "mountain:groomed",
+  "count": 6
+ }
+}

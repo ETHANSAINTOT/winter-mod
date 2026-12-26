@@ -1,0 +1,129 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.9,
+ "downfall": 0.6,
+ "effects": {
+  "sky_color": 7907327,
+  "fog_color": 12638463,
+  "water_color": 4159204,
+  "water_fog_color": 329011,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "music": {
+   "sound": "minecraft:music.overworld.forest",
+   "min_delay": 12000,
+   "max_delay": 24000,
+   "replace_current_music": false
+  },
+  "grass_color": 7189842,
+  "foliage_color": 5938236
+ },
+ "spawners": {
+  "creature": [
+   {
+    "type": "minecraft:fox",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:wolf",
+    "weight": 4,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:rabbit",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:sheep",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:sheep",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:cow",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "water_ambient": [
+   {
+    "type": "minecraft:salmon",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 5
+   },
+   {
+    "type": "minecraft:cod",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 3
+   }
+  ]
+ },
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "minecraft:amethyst_geode",
+   "mountain:erratic_boulder"
+  ],
+  [],
+  [],
+  [],
+  [
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma",
+   "minecraft:disk_sand",
+   "minecraft:disk_clay",
+   "minecraft:disk_gravel",
+   "minecraft:ore_emerald"
+  ],
+  [],
+  [
+   "minecraft:spring_water"
+  ],
+  [
+   "minecraft:patch_large_fern",
+   "mountain:foothill_trees",
+   "minecraft:forest_flowers",
+   "minecraft:patch_grass_forest",
+   "minecraft:patch_berry_common"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}

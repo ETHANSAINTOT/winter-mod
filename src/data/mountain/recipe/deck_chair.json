@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "W  ",
+  "SWS",
+  "S S"
+ ],
+ "key": {
+  "W": "#minecraft:wool",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "mountain:deck_chair",
+  "count": 2
+ }
+}

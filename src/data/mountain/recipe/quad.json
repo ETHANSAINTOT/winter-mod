@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "L S",
+  "III",
+  "M M"
+ ],
+ "key": {
+  "L": "minecraft:lever",
+  "S": "minecraft:saddle",
+  "I": "minecraft:iron_ingot",
+  "M": "minecraft:minecart"
+ },
+ "result": {
+  "id": "mountain:quad"
+ }
+}

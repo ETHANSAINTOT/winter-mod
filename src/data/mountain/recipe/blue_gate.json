@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "minecraft:blue_wool"
+ ],
+ "result": {
+  "id": "mountain:blue_gate",
+  "count": 2
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "mountain:block/safety_net_mat"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "mountain:block/safety_net_toile",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "mountain:block/safety_net_toile",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "mountain:block/safety_net_toile",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "mountain:block/safety_net_toile",
+    "y": 270
+   }
+  }
+ ]
+}

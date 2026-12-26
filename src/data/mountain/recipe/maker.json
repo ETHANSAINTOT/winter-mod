@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:crafting_table",
+  "minecraft:spruce_sign",
+  "minecraft:ink_sac"
+ ],
+ "result": {
+  "id": "mountain:maker"
+ }
+}

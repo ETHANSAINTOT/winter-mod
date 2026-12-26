@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OWB",
+  "SSS",
+  " L "
+ ],
+ "key": {
+  "O": "minecraft:orange_wool",
+  "W": "minecraft:white_wool",
+  "B": "minecraft:light_blue_wool",
+  "S": "minecraft:string",
+  "L": "minecraft:leather"
+ },
+ "result": {
+  "id": "mountain:paraglider"
+ }
+}

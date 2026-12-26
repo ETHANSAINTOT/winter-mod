@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "O",
+  "G",
+  "I"
+ ],
+ "key": {
+  "O": "minecraft:orange_dye",
+  "G": "minecraft:glowstone_dust",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "mountain:light_beacon",
+  "count": 2
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "mountain:block/rail"
+  },
+  "axis=x": {
+   "model": "mountain:block/rail",
+   "y": 90
+  }
+ }
+}

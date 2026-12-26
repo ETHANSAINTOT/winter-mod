@@ -1,0 +1,22 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_chain"
+  },
+  "title": {
+   "translate": "Clipped on"
+  },
+  "description": {
+   "translate": "Fly down a whole zip line"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "fait": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "mountain:arrival"
+}

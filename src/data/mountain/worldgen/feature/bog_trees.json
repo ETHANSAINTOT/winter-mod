@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "mountain:scots_pine_ok",
+ "features": [
+  {
+   "chance": 0.35,
+   "feature": "mountain:dead_tree_ok"
+  },
+  {
+   "chance": 0.3,
+   "feature": "minecraft:birch_checked"
+  }
+ ]
+}

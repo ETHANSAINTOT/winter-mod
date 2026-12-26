@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "rope_tow",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

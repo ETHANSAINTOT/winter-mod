@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "ski_jump",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

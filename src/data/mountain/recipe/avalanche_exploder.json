@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RTR",
+  "IPI",
+  " I "
+ ],
+ "key": {
+  "R": "minecraft:redstone",
+  "T": "minecraft:tnt",
+  "I": "minecraft:iron_ingot",
+  "P": "minecraft:piston"
+ },
+ "result": {
+  "id": "mountain:avalanche_exploder"
+ }
+}

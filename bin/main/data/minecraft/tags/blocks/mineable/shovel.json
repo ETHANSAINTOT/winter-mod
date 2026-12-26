@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "mountain:groomed",
+  "mountain:inrun",
+  "mountain:corduroy"
+ ]
+}

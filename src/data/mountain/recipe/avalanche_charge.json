@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S ",
+  "TR"
+ ],
+ "key": {
+  "S": "minecraft:string",
+  "T": "minecraft:tnt",
+  "R": "minecraft:red_dye"
+ },
+ "result": {
+  "id": "mountain:avalanche_charge",
+  "count": 2
+ }
+}

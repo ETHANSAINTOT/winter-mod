@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mountain:slalom_skis"
+    },
+    "title": {
+      "translate": "Straight down"
+    },
+    "description": {
+      "translate": "Ski a black run to the bottom"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mountain:piste"
+}

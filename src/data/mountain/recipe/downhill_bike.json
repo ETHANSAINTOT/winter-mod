@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "O L",
+  "III",
+  "SLS"
+ ],
+ "key": {
+  "O": "minecraft:orange_dye",
+  "L": "minecraft:leather",
+  "I": "minecraft:iron_ingot",
+  "S": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "mountain:downhill_bike"
+ }
+}

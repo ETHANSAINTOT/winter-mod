@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP"
+ ],
+ "key": {
+  "P": "minecraft:packed_ice"
+ },
+ "result": {
+  "id": "mountain:inrun",
+  "count": 6
+ }
+}

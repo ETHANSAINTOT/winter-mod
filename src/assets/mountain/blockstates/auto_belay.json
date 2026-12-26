@@ -1,0 +1,100 @@
+{
+ "variants": {
+  "facing=south,color=0": {
+   "model": "mountain:block/auto_belay_0",
+   "y": 0
+  },
+  "facing=west,color=0": {
+   "model": "mountain:block/auto_belay_0",
+   "y": 90
+  },
+  "facing=north,color=0": {
+   "model": "mountain:block/auto_belay_0",
+   "y": 180
+  },
+  "facing=east,color=0": {
+   "model": "mountain:block/auto_belay_0",
+   "y": 270
+  },
+  "facing=south,color=1": {
+   "model": "mountain:block/auto_belay_1",
+   "y": 0
+  },
+  "facing=west,color=1": {
+   "model": "mountain:block/auto_belay_1",
+   "y": 90
+  },
+  "facing=north,color=1": {
+   "model": "mountain:block/auto_belay_1",
+   "y": 180
+  },
+  "facing=east,color=1": {
+   "model": "mountain:block/auto_belay_1",
+   "y": 270
+  },
+  "facing=south,color=2": {
+   "model": "mountain:block/auto_belay_2",
+   "y": 0
+  },
+  "facing=west,color=2": {
+   "model": "mountain:block/auto_belay_2",
+   "y": 90
+  },
+  "facing=north,color=2": {
+   "model": "mountain:block/auto_belay_2",
+   "y": 180
+  },
+  "facing=east,color=2": {
+   "model": "mountain:block/auto_belay_2",
+   "y": 270
+  },
+  "facing=south,color=3": {
+   "model": "mountain:block/auto_belay_3",
+   "y": 0
+  },
+  "facing=west,color=3": {
+   "model": "mountain:block/auto_belay_3",
+   "y": 90
+  },
+  "facing=north,color=3": {
+   "model": "mountain:block/auto_belay_3",
+   "y": 180
+  },
+  "facing=east,color=3": {
+   "model": "mountain:block/auto_belay_3",
+   "y": 270
+  },
+  "facing=south,color=4": {
+   "model": "mountain:block/auto_belay_4",
+   "y": 0
+  },
+  "facing=west,color=4": {
+   "model": "mountain:block/auto_belay_4",
+   "y": 90
+  },
+  "facing=north,color=4": {
+   "model": "mountain:block/auto_belay_4",
+   "y": 180
+  },
+  "facing=east,color=4": {
+   "model": "mountain:block/auto_belay_4",
+   "y": 270
+  },
+  "facing=south,color=5": {
+   "model": "mountain:block/auto_belay_5",
+   "y": 0
+  },
+  "facing=west,color=5": {
+   "model": "mountain:block/auto_belay_5",
+   "y": 90
+  },
+  "facing=north,color=5": {
+   "model": "mountain:block/auto_belay_5",
+   "y": 180
+  },
+  "facing=east,color=5": {
+   "model": "mountain:block/auto_belay_5",
+   "y": 270
+  }
+ }
+}

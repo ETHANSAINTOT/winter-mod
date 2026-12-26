@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "PPP"
+ ],
+ "key": {
+  "S": "minecraft:stripped_spruce_log",
+  "P": "minecraft:spruce_planks"
+ },
+ "result": {
+  "id": "mountain:chalet_cladding",
+  "count": 12
+ }
+}

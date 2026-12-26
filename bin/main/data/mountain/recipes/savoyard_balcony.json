@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "LLL",
+  "PPP",
+  "P P"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:stripped_spruce_log"
+  },
+  "P": {
+   "item": "minecraft:spruce_planks"
+  }
+ },
+ "result": {
+  "item": "mountain:savoyard_balcony",
+  "count": 6
+ }
+}

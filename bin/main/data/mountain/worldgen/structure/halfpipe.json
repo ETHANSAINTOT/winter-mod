@@ -1,0 +1,7 @@
+{
+ "type": "mountain:place",
+ "place": "halfpipe",
+ "biomes": [],
+ "step": "surface_structures",
+ "spawn_overrides": {}
+}

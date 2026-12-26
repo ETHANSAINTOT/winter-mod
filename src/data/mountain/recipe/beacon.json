@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:lantern",
+  "minecraft:copper_ingot",
+  "minecraft:snowball"
+ ],
+ "result": {
+  "id": "mountain:beacon"
+ }
+}

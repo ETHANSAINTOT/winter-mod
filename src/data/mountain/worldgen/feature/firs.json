@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "minecraft:spruce_checked",
+ "features": [
+  {
+   "chance": 0.2,
+   "feature": "mountain:giant_fir_ok"
+  },
+  {
+   "chance": 0.2,
+   "feature": "minecraft:pine_checked"
+  }
+ ]
+}

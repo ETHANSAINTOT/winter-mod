@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  "WIW",
+  "M M"
+ ],
+ "key": {
+  "W": "minecraft:white_dye",
+  "I": "minecraft:iron_block",
+  "G": "minecraft:glass_pane",
+  "M": "minecraft:minecart"
+ },
+ "result": {
+  "id": "mountain:shuttle"
+ }
+}

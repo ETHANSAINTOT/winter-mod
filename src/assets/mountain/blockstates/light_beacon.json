@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "mountain:block/light_beacon"
+  },
+  "facing=west": {
+   "model": "mountain:block/light_beacon",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "mountain:block/light_beacon",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "mountain:block/light_beacon",
+   "y": 270
+  }
+ }
+}

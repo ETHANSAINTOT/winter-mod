@@ -1,0 +1,223 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "c": "mountain:block/coaster_screen",
+  "y": "minecraft:block/yellow_concrete",
+  "g": "minecraft:block/gray_concrete",
+  "particle": "mountain:block/coaster_screen"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    25,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.65,
+    0.65,
+    0.65
+   ]
+  },
+  "ground": {
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ]
+  },
+  "fixed": {
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    9,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#g",
+     "uv": [
+      0,
+      0,
+      6,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#g",
+     "uv": [
+      0,
+      0,
+      6,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#g",
+     "uv": [
+      0,
+      0,
+      5,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#g",
+     "uv": [
+      0,
+      0,
+      5,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#g",
+     "uv": [
+      0,
+      0,
+      6,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#g",
+     "uv": [
+      0,
+      0,
+      6,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    8,
+    5
+   ],
+   "to": [
+    13,
+    15,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#y",
+     "uv": [
+      0,
+      0,
+      10,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#y",
+     "uv": [
+      0,
+      0,
+      3,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#y",
+     "uv": [
+      0,
+      0,
+      3,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#y",
+     "uv": [
+      0,
+      0,
+      10,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#y",
+     "uv": [
+      0,
+      0,
+      10,
+      3
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     10,
+     6
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  }
+ ]
+}

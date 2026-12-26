@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:powered_rail",
+  "minecraft:snowball",
+  "minecraft:redstone"
+ ],
+ "result": {
+  "id": "mountain:boost"
+ }
+}

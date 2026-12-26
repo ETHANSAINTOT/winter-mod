@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "minecraft:iron_nugget",
+  "minecraft:red_dye"
+ ],
+ "result": {
+  "id": "mountain:probe"
+ }
+}

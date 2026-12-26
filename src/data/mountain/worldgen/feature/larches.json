@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "mountain:larch_ok",
+ "features": [
+  {
+   "chance": 0.3,
+   "feature": "mountain:tall_larch_ok"
+  },
+  {
+   "chance": 0.12,
+   "feature": "minecraft:spruce_checked"
+  }
+ ]
+}

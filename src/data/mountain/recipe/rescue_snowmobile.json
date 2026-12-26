@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:snowmobile",
+  "minecraft:yellow_dye",
+  "minecraft:white_wool",
+  "minecraft:red_dye"
+ ],
+ "result": {
+  "id": "mountain:rescue_snowmobile"
+ }
+}

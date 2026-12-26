@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ODG",
+  "III",
+  "M M"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:orange_dye"
+  },
+  "D": {
+   "item": "minecraft:iron_door"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "item": "minecraft:iron_block"
+  },
+  "M": {
+   "item": "minecraft:minecart"
+  }
+ },
+ "result": {
+  "item": "mountain:snowplough",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GLG",
+  "IRI",
+  "III"
+ ],
+ "key": {
+  "G": "minecraft:glass_pane",
+  "L": "minecraft:lever",
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "mountain:control_desk"
+ }
+}

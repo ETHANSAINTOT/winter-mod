@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:stick",
+  "minecraft:stick",
+  "#minecraft:planks",
+  "minecraft:black_dye"
+ ],
+ "result": {
+  "id": "mountain:direction_board",
+  "count": 2
+ }
+}

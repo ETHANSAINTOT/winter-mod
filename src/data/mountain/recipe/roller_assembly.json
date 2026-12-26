@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ISI",
+  "KKK"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "S": "minecraft:iron_bars",
+  "K": "minecraft:dried_kelp"
+ },
+ "result": {
+  "id": "mountain:roller_assembly",
+  "count": 2
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "parts": [
+  {
+   "names": [
+    "body"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR"
+  },
+  {
+   "names": [
+    "floor"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "type": "FLOOR"
+  },
+  {
+   "names": [
+    "doorway"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "type": "DOORWAY"
+  }
+ ],
+ "modelYOffset": -5
+}

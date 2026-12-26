@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:random_selector",
+ "default": "mountain:umbrella_pine_ok",
+ "features": [
+  {
+   "chance": 0.4,
+   "feature": "mountain:scots_pine_ok"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:skis",
+  "minecraft:pink_dye",
+  "minecraft:iron_ingot"
+ ],
+ "result": {
+  "id": "mountain:giant_skis"
+ }
+}

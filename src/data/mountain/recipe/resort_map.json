@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:map",
+  "minecraft:snowball",
+  "minecraft:red_dye"
+ ],
+ "result": {
+  "id": "mountain:resort_map"
+ }
+}

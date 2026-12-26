@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "mountain:downhill_bike",
+  "minecraft:redstone_block",
+  "minecraft:copper_ingot"
+ ],
+ "result": {
+  "id": "mountain:electric_bike"
+ }
+}

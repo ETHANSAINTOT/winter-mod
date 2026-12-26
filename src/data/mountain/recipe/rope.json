@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:string",
+  "minecraft:string",
+  "minecraft:stick",
+  "minecraft:orange_dye"
+ ],
+ "result": {
+  "id": "mountain:rope",
+  "count": 4
+ }
+}

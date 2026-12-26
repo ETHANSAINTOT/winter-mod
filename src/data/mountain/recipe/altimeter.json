@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:compass",
+  "minecraft:copper_ingot",
+  "minecraft:glass"
+ ],
+ "result": {
+  "id": "mountain:altimeter"
+ }
+}

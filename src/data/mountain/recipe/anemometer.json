@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "W W",
+  " R ",
+  " I "
+ ],
+ "key": {
+  "W": "minecraft:white_dye",
+  "R": "minecraft:redstone",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "mountain:anemometer"
+ }
+}

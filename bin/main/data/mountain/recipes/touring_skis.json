@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "mountain:skis"
+  },
+  {
+   "item": "minecraft:leather"
+  },
+  {
+   "item": "minecraft:string"
+  }
+ ],
+ "result": {
+  "item": "mountain:touring_skis",
+  "count": 1
+ }
+}

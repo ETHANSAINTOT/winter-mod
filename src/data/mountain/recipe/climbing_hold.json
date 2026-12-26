@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:clay_ball",
+  "minecraft:clay_ball",
+  "minecraft:stone_button"
+ ],
+ "result": {
+  "id": "mountain:climbing_hold",
+  "count": 8
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "mountain:mountain_oxygen"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "mountain:mountain_oxygen"
+   }
+  ]
+ }
+}

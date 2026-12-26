@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "XYX",
+  "X X",
+  "X X"
+ ],
+ "key": {
+  "X": "#minecraft:wool",
+  "Y": "minecraft:leather"
+ },
+ "result": {
+  "id": "mountain:baggy_trousers"
+ }
+}

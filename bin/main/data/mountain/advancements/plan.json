@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mountain:resort_map"
+    },
+    "title": {
+      "translate": "Plan in hand"
+    },
+    "description": {
+      "translate": "Print the plan of a resort"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "mountain:arrival"
+}
