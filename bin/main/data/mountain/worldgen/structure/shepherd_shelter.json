@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "shepherd_shelter",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

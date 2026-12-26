@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "cairn",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

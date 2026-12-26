@@ -114,6 +114,38 @@ final class ResortLifts {
 
     private boolean asked;
 
+    /** The lift of a stadium lands above all its starts, and a groomed way goes from there to each of them. */
+    Resort.Lift stadium(int[] v, double half, String name, List<Resort.Path> lanes) {
+        int d = v[2], u = (int) half + 40;
+        double fx = Resort.DIR[d][0], fz = Resort.DIR[d][1], first = 1e9, high = 0, least = 1e18, tx = 0, tz = 0;
+        for (Resort.Path p : lanes) {
+            first = min(first, (p.x[0] - resort.cx) * fx + (p.z[0] - resort.cz) * fz);
+            high = max(high, p.y[0]);
+        }
+        double x = v[0] - fx * 66 - fz * u, z = v[1] - fz * 66 + fx * u;
+        for (double q = first - 24; q > 84; q -= 12) {
+            for (double w = half + 26; w < half + 130; w += 12) {
+                double qx = resort.cx + fx * q - fz * w, qz = resort.cz + fz * q + fx * w, top = resort.shape.broad(qx, qz), len = hypot(qx - x, qz - z);
+                double cost = (first - q) * .35 + abs(w - u) * .25 + max(0, high + 7 - top) * 30 + max(0, top - high - 30) * .8
+                    + abs(resort.shape.mount(qx, qz) - top) * 3;
+                for (double s = 20; s < len && cost < least; s += 12) {
+                    double t = s / len;
+                    cost += max(0, resort.shape.mount(mix(qx, x, t), mix(qz, z, t)) - mix(top, resort.yb, t) - 8) * .6;
+                }
+                if (cost < least) {
+                    least = cost;
+                    tx = qx;
+                    tz = qz;
+                }
+            }
+        }
+        boolean calm = resort.kind == Resort.Kind.NORDIC || resort.kind == Resort.Kind.FAMILY || resort.kind == Resort.Kind.BEGINNER;
+        raise(name, calm ? LiftKind.FIXED_CHAIR : LiftKind.CHAIR, 4, 14, v, u, -66, tx, tz);
+        Resort.Lift made = resort.lifts.get(resort.lifts.size() - 1);
+        resort.ways.starts(made, lanes);
+        return made;
+    }
+
     /** Every resort has its own mix of lifts: the way up, the hamlet, the stadium, the beginners, the sunny side. */
     void layLifts(int m, int h, int w, double stadium, double annexe) {
         int turn = floorMod(resort.i * 3 + resort.j, 3);
@@ -142,7 +174,7 @@ final class ResortLifts {
             default -> LiftKind.CHAIR;
         };
         // Whichever side it comes from, the second lift never lands on the first one, nor under its cables.
-        int[] far = (h - m & 3) == 1 ? resort.villagePlans.crown(14, 26) : resort.villagePlans.crown(-36, -26);
+        int[] far = (h - m & 3) == 1 ? resort.villagePlans.crown(14, 26) : resort.villagePlans.crown(-42, -26);
         lift(
             T.pack(side == LiftKind.MIXED ? "%s Combi Lift" : "%s Chairlift",
                 Resort.RUN_NAMES[floorMod(resort.i + resort.j, Resort.RUN_NAMES.length)]),
@@ -158,12 +190,6 @@ final class ResortLifts {
             tow("Snowflake Drag Lift", LiftKind.BUTTON_REEL, 1, 1, resort.villages[1], 150, .3, annexe + 16);
             return;
         }
-        double mid = resort.radius * .42;
-        lift("Stadium Chairlift",
-            resort.kind == Resort.Kind.NORDIC || resort.kind == Resort.Kind.FAMILY ? LiftKind.FIXED_CHAIR : LiftKind.CHAIR, 4, 14,
-            resort.villages[0],
-            (int) stadium + 40, -66, resort.cx + Resort.DIR[m][0] * mid - Resort.DIR[m][1] * (stadium + 44),
-            resort.cz + Resort.DIR[m][1] * mid + Resort.DIR[m][0] * (stadium + 44));
         // The sunny side: an old funicular climbs to the balcony where the paths start.
         if (resort.kind == Resort.Kind.CLASSIC || resort.kind == Resort.Kind.GLACIER) {
             railway(T.pack("%s Funicular", resort.name), LiftKind.FUNICULAR, resort.kind == Resort.Kind.GLACIER ? 160 : 80,
@@ -258,7 +284,7 @@ final class ResortLifts {
                             }
                         }
                         for (Resort.Lift o : resort.lifts) {
-                            if (o.near((int) p[k][0], (int) p[k][1], 16)) {
+                            if (o.near((int) p[k][0], (int) p[k][1], 24)) {
                                 cost += 90;
                                 break;
                             }
@@ -290,17 +316,13 @@ final class ResortLifts {
         resort.pads.add(new Resort.Pad(b[0] + .5, b[2] + .5, 9, b[1], 14, 0));
         resort.lifts.add(new Resort.Lift(name, car, seats, color, a[0], a[1], a[2], b[0], b[1], b[2]));
         int f = ResortDraft.facing(b[0] - a[0], b[2] - a[2]);
-        resort.structs.add(new Resort.Struct("lift_station", a[0], a[1], a[2], f, resort.lifts.size() * 2 - 2, name, 22));
-        resort.structs.add(new Resort.Struct("lift_station", b[0], b[1], b[2], (f + 2) & 3, resort.lifts.size() * 2 - 1, name, 22));
+        resort.structs.add(new Resort.Struct("lift_station", a[0], a[1], a[2], f, resort.lifts.size() * 2 - 2, name, 28));
+        resort.structs.add(new Resort.Struct("lift_station", b[0], b[1], b[2], (f + 2) & 3, resort.lifts.size() * 2 - 1, name, 28));
     }
 
     void lift(String name, LiftKind car, int seats, int color, int[] v, int u, int back, double tx, double tz) {
-        int d = v[2], ya = resort.yb;
+        int d = v[2];
         int x = v[0] + Resort.DIR[d][0] * back - Resort.DIR[d][1] * u, z = v[1] + Resort.DIR[d][1] * back + Resort.DIR[d][0] * u;
-        // Beyond the flat ground of the village the station stands on the slope as it is.
-        if (abs(u) > 110) {
-            ya = (int) max(resort.yb, min(resort.yb + 24, resort.shape.broad(x, z)));
-        }
         if (hypot(tx - resort.cx, tz - resort.cz) >= 60 && !car.ground()) {
             // Half-way up, the top station looks around for a shoulder: never at the foot of a cliff the line would have to jump.
             double least = 1e18, bx = tx, bz = tz;
@@ -324,6 +346,16 @@ final class ResortLifts {
                                 cost += 300;
                             }
                         }
+                        for (Resort.Path o : resort.paths) {
+                            if (cost < least && (o.type.straight() || o.type == Resort.Type.LUGE)) {
+                                for (int s = 0; s < o.x.length; s += 2) {
+                                    if (hypot(qx - o.x[s], qz - o.z[s]) < o.half + 34) {
+                                        cost += 200;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
                         if (cost < least) {
                             least = cost;
                             bx = qx;
@@ -335,11 +367,22 @@ final class ResortLifts {
             tx = bx;
             tz = bz;
         }
+        raise(name, car, seats, color, v, u, back, tx, tz);
+    }
+
+    /** Both stations of a lift, the ground they stand on, and the snow from the village to its gates. */
+    private void raise(String name, LiftKind car, int seats, int color, int[] v, int u, int back, double tx, double tz) {
+        int d = v[2], ya = resort.yb;
+        int x = v[0] + Resort.DIR[d][0] * back - Resort.DIR[d][1] * u, z = v[1] + Resort.DIR[d][1] * back + Resort.DIR[d][0] * u;
+        // Beyond the flat ground of the village the station stands on the slope as it is.
+        if (abs(u) > 110) {
+            ya = (int) max(resort.yb, min(resort.yb + 24, resort.shape.broad(x, z)));
+        }
         int ty = (int) floor(hypot(tx - resort.cx, tz - resort.cz) < 60 ? resort.yp : resort.shape.broad(tx, tz));
         int hx = (int) floor(tx), hz = (int) floor(tz);
-        resort.pads.add(new Resort.Pad(x + .5, z + .5, 13, ya, car.ground() ? 18 : 34, 1));
+        resort.pads.add(new Resort.Pad(x + .5, z + .5, 18, ya, car.ground() ? 18 : 32, 1));
         if (ty != resort.yp) {
-            resort.pads.add(new Resort.Pad(hx + .5, hz + .5, 15, ty, 26, 1));
+            resort.pads.add(new Resort.Pad(hx + .5, hz + .5, 19, ty, 26, 1));
         }
         // Two blocks above the snow at the top: riders leave a chair down a ramp.
         int rise = car.family == LiftKind.Family.CHAIR ? 2 : 0;
@@ -362,8 +405,8 @@ final class ResortLifts {
             resort.draft.add(Resort.Type.TOW, name, 0, 0, p.toArray(new double[0][]), level);
         }
         int f = ResortDraft.facing(hx - x, hz - z);
-        resort.structs.add(new Resort.Struct("lift_station", x, ya, z, f, resort.lifts.size() * 2 - 2, name, 22));
-        resort.structs.add(new Resort.Struct("lift_station", hx, ty + rise, hz, (f + 2) & 3, resort.lifts.size() * 2 - 1, name, 22));
+        resort.structs.add(new Resort.Struct("lift_station", x, ya, z, f, resort.lifts.size() * 2 - 2, name, 28));
+        resort.structs.add(new Resort.Struct("lift_station", hx, ty + rise, hz, (f + 2) & 3, resort.lifts.size() * 2 - 1, name, 28));
     }
 
     /** Kinds of lift found in the resorts. */

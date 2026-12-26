@@ -2,3 +2,5 @@ work/
 out/
 build/
 .gradle/
+bin/
+logs/

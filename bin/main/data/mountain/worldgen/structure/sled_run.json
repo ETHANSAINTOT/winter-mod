@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "sled_run",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

@@ -31,7 +31,7 @@ public final class Atmosphere {
     }
 
     static void tick(Minecraft mc) {
-        if (mc.level == null || !mc.gameRenderer.mainCamera().isInitialized() || !Settings.client.fog || !Weather.ours(mc.level)) {
+        if (mc.level == null || !mc.gameRenderer.mainCamera().isInitialized() || !Settings.client.fog || !Zones.zoned(mc.level)) {
             fog = sea = 0;
             return;
         }
@@ -39,7 +39,7 @@ public final class Atmosphere {
         fog += ((float) Weather.fog(mc.level, eye.x, eye.y, eye.z) - fog) * .04f;
         double want = Weather.cloudTop(mc.level, eye.x, eye.z);
         top = Math.abs(want - top) > 60 ? want : top + (want - top) * .02;
-        sea += ((float) Weather.at(mc.level).sea() - sea) * .03f;
+        sea += ((float) Weather.at(mc.level, eye.x, eye.z).sea() - sea) * .03f;
         if (Settings.client.windParticles && !mc.isPaused()) {
             drift(mc, eye);
         }
@@ -47,11 +47,11 @@ public final class Atmosphere {
 
     /** Snow lifted from the ridges and thrown across the view. */
     private static void drift(Minecraft mc, Vec3 eye) {
-        double wind = Weather.wind(mc.level, eye.y);
-        if (wind < 42 || eye.y < 900 || mc.level.getBiome(net.minecraft.core.BlockPos.containing(eye)).value().getBaseTemperature() > .3) {
+        double wind = Weather.wind(mc.level, eye);
+        if (wind < 42 || eye.y < 900 && mc.level.dimension() == Mountain.WORLD || mc.level.getBiome(net.minecraft.core.BlockPos.containing(eye)).value().getBaseTemperature() > .3) {
             return;
         }
-        double a = Weather.heading(mc.level), v = Units.pace(wind);
+        double a = Weather.heading(mc.level, eye.x, eye.z), v = Units.pace(wind);
         int n = (int) ((wind - 34) * .35 * Settings.client.spray());
         RandomSource r = mc.level.getRandom();
         for (int k = 0; k < n; k++) {

@@ -394,6 +394,8 @@ public final class Resort {
         if (!summerKind()) {
             double stadium = runPlans.stadium(villages[0], runPlans.mainStadium()),
                 annexe = runPlans.stadium(villages[1], runPlans.smallStadium());
+            liftPlans.stadium(villages[0], stadium, "Stadium Chairlift", runPlans.lanes.get(0));
+            Lift upper = liftPlans.stadium(villages[1], annexe, "Training Chairlift", runPlans.lanes.get(1));
             int n = 1;
             int[] main = switch (kind) {
                 case FAMILY -> new int[] {0, 0, 1, 1, 1, 2};
@@ -437,7 +439,7 @@ public final class Resort {
                 runPlans.piste(m, (((h - m) & 3) == 1 ? -1 : 1) * (1.05 + k * .16), .62, 3, n++, villages[0], stadium);
             }
             if (kind == Kind.FAMILY || kind == Kind.CLASSIC || kind == Kind.BEGINNER) {
-                runPlans.luge(h, n++, annexe);
+                runPlans.luge(villages[1], n++, annexe, upper);
             }
             if (kind == Kind.NORDIC) {
                 for (int k = 0; k < 3; k++) {
@@ -483,6 +485,7 @@ public final class Resort {
         liftPlans.findCoaster();
         Zipline.plan(this);
         villagePlans.top();
+        ways.finish();
     }
 
     volatile Map<Long, List<Slopeside.Piece>> slopeside;
@@ -658,6 +661,8 @@ public final class Resort {
     final ResortRuns runPlans = new ResortRuns(this);
     /** Places the lifts of a resort, and finds room for its sled on rails. */
     final ResortLifts liftPlans = new ResortLifts(this);
+    /** Joins every start, station and deck to the rest of the mountain. */
+    final ResortWays ways = new ResortWays(this);
     /** Lays out the villages of a resort and what stands on its summits. */
     final ResortVillages villagePlans = new ResortVillages(this);
     /** Canyons and rivers of a resort, their ways in and out. */

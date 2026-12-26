@@ -98,7 +98,7 @@ final class FittingRenderer extends Drawing.Fixture<Fittings.FittingEntity> {
     }
 
     private static void wind(Draw d, PoseStack pose, boolean sock, Fittings.FittingEntity e, Level l, float part) {
-        double now = l.getGameTime() + part, y = e.getBlockPos().getY(), blow = Weather.gust(l, y, now), a = Weather.heading(l);
+        double now = l.getGameTime() + part, blow = Weather.gust(l, e.getBlockPos(), now), a = Weather.heading(l, e.getBlockPos());
         if (!sock) {
             pose.pushPose();
             pose.translate(0, 1.02, 0);

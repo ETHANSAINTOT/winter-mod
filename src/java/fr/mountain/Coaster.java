@@ -361,11 +361,11 @@ final class Coaster {
                     if (px < x0 - 8 || px >= x0 + 24 || pz < z0 - 8 || pz >= z0 + 24) {
                         continue;
                     }
-                    for (int h = (int) y[i] - 8; h < y[i] + 14; h++) {
+                    for (int h = (int) y[i] - 8; h <= y[i] + 14; h++) {
                         BlockState s = level.getBlockState(p.set(px, h, pz));
                         // Snow that lay on the branches goes with them.
                         boolean hanging = s.is(Blocks.SNOW) && level.getBlockState(p.below()).isAir();
-                        if (hanging || s.is(BlockTags.LEAVES) || s.is(BlockTags.OVERWORLD_NATURAL_LOGS)) {
+                        if (hanging || h < (int) y[i] + 14 && s.is(BlockTags.LEAVES) || h < (int) y[i] + 14 && s.is(BlockTags.OVERWORLD_NATURAL_LOGS)) {
                             level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                         }
                     }

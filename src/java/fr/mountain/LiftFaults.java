@@ -68,7 +68,7 @@ final class LiftFaults {
         }
         s.wear = Math.min(1, s.wear + 1 / LIFE);
         if (l.getRandom().nextDouble() < chance(s.wear)) {
-            s.fault = pick(w, Weather.at(l).sky(), l.getRandom());
+            s.fault = pick(w, Weather.at(l, w.heads[0].x(), w.heads[0].z()).sky(), l.getRandom());
             tell(l, w, T.pack("%s: %s", w.name, s.fault.label));
             var h = w.heads[0];
             l.playSound(null, BlockPos.containing(h.x(), h.y(), h.z()), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 3, .6f);

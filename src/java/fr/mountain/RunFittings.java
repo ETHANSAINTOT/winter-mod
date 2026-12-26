@@ -220,7 +220,7 @@ final class RunFittings {
 
         public InteractionResult useItemOn(ItemStack held, BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
             if (player instanceof ServerPlayer sp) {
-                Mountain.info(sp, T.pack("Wind %s km/h", Math.round(Weather.gust(l, p.getY(), l.getGameTime()))));
+                Mountain.info(sp, T.pack("Wind %s km/h", Math.round(Weather.gust(l, p, l.getGameTime()))));
             }
             return InteractionResult.SUCCESS;
         }
@@ -228,7 +228,7 @@ final class RunFittings {
         public void work(Level l, BlockPos p, BlockState s, Fittings.FittingEntity e) {
             if (l.isClientSide()) {
                 e.turnO = e.turn;
-                e.turn += sock ? 0 : (float) Weather.gust(l, p.getY(), l.getGameTime()) * .5f;
+                e.turn += sock ? 0 : (float) Weather.gust(l, p, l.getGameTime()) * .5f;
             } else if (!sock && l.getGameTime() % 40 == 0) {
                 l.updateNeighbourForOutputSignal(p, this);
             }
@@ -240,7 +240,7 @@ final class RunFittings {
 
         /** One step every seven km/h: a comparator can stop a lift, or light a warning. */
         public int getAnalogOutputSignal(BlockState s, Level l, BlockPos p, net.minecraft.core.Direction side) {
-            return (int) Math.min(15, Weather.gust(l, p.getY(), l.getGameTime()) / 7);
+            return (int) Math.min(15, Weather.gust(l, p, l.getGameTime()) / 7);
         }
     }
 

@@ -51,29 +51,59 @@ final class ResortRuns {
         dress(path, 210);
     }
 
+    /** Height of the slope across the width of a course. */
+    private double even(double q, double u, double half, int f) {
+        double sum = 0;
+        for (int k = -1; k <= 1; k++) {
+            double w = u + k * half * .7;
+            sum += resort.shape.mount(resort.cx + Resort.DIR[f][0] * q - Resort.DIR[f][1] * w, resort.cz + Resort.DIR[f][1] * q + Resort.DIR[f][0] * w) / 3;
+        }
+        return sum;
+    }
+
+    /** A course takes the slope it finds, within what its kind allows. */
+    private static double pitch(Resort.Type type, double slope, double drop, double length) {
+        return switch (type) {
+            case JUMP, AIR -> 1;
+            case SPEED -> max(.8, min(1.6, -drop / klY(length)));
+            default -> max(slope * .75, min(slope * 1.6, drop / length));
+        };
+    }
+
+    private static double profile(Resort.Type type, double pitch, double s) {
+        return switch (type) {
+            case JUMP -> jumpY(s);
+            case SPEED -> klY(s) * pitch;
+            case AIR -> airY(s);
+            default -> -pitch * s;
+        };
+    }
+
     /** A straight course on the main face; picks the stretch of slope closest to the wanted drop. */
     private Resort.Path lane(Resort.Type type, String name, double u, double length, double slope, int[] v) {
         int f = v[2];
-        double fx = Resort.DIR[f][0], fz = Resort.DIR[f][1], best = 1e9, v0 = 0;
-        for (double q = resort.radius * .24; q <= resort.radius - 85 - length; q += 8) {
-            double drop = resort.shape.broad(resort.cx + fx * q - fz * u, resort.cz + fz * q + fx * u)
-                - resort.shape.broad(resort.cx + fx * (q + length) - fz * u, resort.cz + fz * (q + length) + fx * u);
-            double cost = abs(drop - slope * length) + (resort.radius - q - length) * .05;
+        double fx = Resort.DIR[f][0], fz = Resort.DIR[f][1], best = 1e18, v0 = 0, fall = slope;
+        u = round(u);
+        // The stretch of slope that asks for the least earthwork: neither a trench at the start nor a wall at the finish.
+        for (double q = resort.radius * .24; q <= resort.radius - 122 - length; q += 8) {
+            double top = even(q, u, type.half, f), drop = top - even(q + length, u, type.half, f), pitch = pitch(type, slope, drop, length);
+            double cost = abs(drop - slope * length) * .4 + (resort.radius - q - length) * .05, worst = 0;
+            for (int k = 1; k <= 6; k++) {
+                double e = abs(even(q + length * k / 6, u, type.half, f) - top - profile(type, pitch, length * k / 6));
+                cost += e * .7;
+                worst = max(worst, e);
+            }
+            cost += max(0, worst - 4) * 3;
+            // And from its finish a gentle way must lead to the village, without swinging across the other courses.
+            cost += max(0, (top + profile(type, pitch, length) - resort.yb) / (resort.radius - 46 - q - length) - .45) * 400;
             if (cost < best) {
                 best = cost;
                 v0 = q;
+                fall = pitch;
             }
         }
         v0 = round(v0);
-        u = round(u);
-        // A course takes the slope it finds, within what its kind allows.
-        if (type != Resort.Type.JUMP && type != Resort.Type.SPEED && type != Resort.Type.AIR) {
-            double drop = resort.shape.broad(resort.cx + fx * v0 - fz * u, resort.cz + fz * v0 + fx * u)
-                - resort.shape.broad(resort.cx + fx * (v0 + length) - fz * u, resort.cz + fz * (v0 + length) + fx * u);
-            slope = max(slope * .8, min(slope * 1.5, drop / length));
-        }
-        double fall = slope;
-        double ya = floor(resort.shape.broad(resort.cx + fx * v0 - fz * u, resort.cz + fz * v0 + fx * u));
+        double ya = floor(even(v0, u, type.half, f)), steep = fall;
         int n = (int) (length / 4) + 1;
         double[][] p = new double[n][];
         double[] y = new double[n];
@@ -81,12 +111,7 @@ final class ResortRuns {
             double s = k * length / (n - 1),
                 w = type == Resort.Type.CROSS ? (22 * sin(2 * PI * s / 150) + 6 * sin(2 * PI * s / 53)) * smooth(s / 40) : 0;
             p[k] = new double[] {resort.cx + fx * (v0 + s) - fz * (u + w) + .5, resort.cz + fz * (v0 + s) + fx * (u + w) + .5};
-            y[k] = ya - switch (type) {
-                case JUMP -> -jumpY(s);
-                case SPEED -> -klY(s);
-                case AIR -> -airY(s);
-                default -> fall * s;
-            };
+            y[k] = ya + profile(type, steep, s);
         }
         Resort.Path path = resort.draft.add(type, name, 0, 2, p, y);
         path.dir = f;
@@ -104,17 +129,19 @@ final class ResortRuns {
         int f = v[2];
         double fx = Resort.DIR[f][0], fz = Resort.DIR[f][1], goal = resort.radius - 46;
         double[] e = from.point(from.length());
+        // A winding course does not end on its axis.
+        u = -(e[0] - .5 - resort.cx) * fz + (e[2] - .5 - resort.cz) * fx;
         double drop = e[1] - resort.yb, far = goal - at;
-        if (far < 24 || drop < 4) {
+        if (far < 12) {
             return;
         }
         // Too steep to be groomed straight down: swing out and back.
         double swing = drop / far < .6 ? 0 : sqrt(max(0, ResortShape.sq(drop / .6) - far * far)) * .55;
         int n = max(4, (int) ((far + swing * 2) / 6));
         double[][] p = new double[n + 1][];
-        double sign = u >= 0 ? 1 : -1;
+        double sign = u >= 0 ? 1 : -1, home = max(-64, min(64, u * .6));
         for (int k = 0; k <= n; k++) {
-            double t = k / (double) n, w = u + sign * swing * sin(PI * t) - u * .25 * smooth(t);
+            double t = k / (double) n, w = mix(u, home, smooth(t)) + sign * swing * sin(PI * t);
             p[k] = new double[] {resort.cx + fx * (at + far * t) - fz * w + .5, resort.cz + fz * (at + far * t) + fx * w + .5};
         }
         double[] y = new double[n + 1], left = new double[n + 1];
@@ -236,8 +263,13 @@ final class ResortRuns {
         };
     }
 
+    /** Courses of each stadium. */
+    final List<List<Resort.Path>> lanes = new ArrayList<>();
+
     /** Lanes of a stadium side by side; returns its half width. */
     double stadium(int[] v, Object[][] want) {
+        List<Resort.Path> mine = new ArrayList<>();
+        lanes.add(mine);
         double total = 0;
         for (Object[] o : want) {
             total += span((Resort.Type) o[0]) * 2 + 20;
@@ -246,7 +278,7 @@ final class ResortRuns {
         for (Object[] o : want) {
             Resort.Type t = (Resort.Type) o[0];
             u += span(t) + 10;
-            lane(t, (String) o[1], u, (Integer) o[2], (Double) o[3], v);
+            mine.add(lane(t, (String) o[1], u, (Integer) o[2], (Double) o[3], v));
             u += span(t) + 10;
         }
         return total / 2 + 18;
@@ -256,10 +288,12 @@ final class ResortRuns {
         return t == Resort.Type.CROSS ? 34 : t.half;
     }
 
-    void luge(int face, int number, double stadium) {
-        double a = atan2(Resort.DIR[face][1], Resort.DIR[face][0]) - .3;
-        double[][] p = ResortDraft.relax(resort.draft.march(resort.cx + resort.radius * .45 * cos(a),
-            resort.cz + resort.radius * .45 * sin(a), .17, 95, face, .3, .95, stadium, .1, -.3), 4);
+    /** The sled run leaves from the lift of the second stadium and ends in the village it came from. */
+    void luge(int[] v, int number, double stadium, Resort.Lift lift) {
+        int face = v[2];
+        double fx = Resort.DIR[face][0], fz = Resort.DIR[face][1], x = lift.x2() + fx * 8 - fz * 30, z = lift.z2() + fz * 8 + fx * 30;
+        double[][] p = ResortDraft.relax(resort.draft.join(resort.draft.march(x, z, .17, 95, face, .3, .93, stadium, .1, .3),
+            v[0] - fx * 52 - fz * 66, v[1] - fz * 52 + fx * 66), 4);
         resort.draft.add(Resort.Type.LUGE, "Sled Run", number, 0, p, resort.draft.heights(p, 4, .4, .05, resort.yb));
         resort.structs
             .add(new Resort.Struct("start_hut", (int) p[0][0] + 4, -999, (int) p[0][1] + 4, face, resort.paths.size() - 1, "Sled Run", 4));

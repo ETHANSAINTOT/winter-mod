@@ -97,7 +97,7 @@ final class LiftNetwork extends SavedData {
         }
     }
 
-    private void gone(ServerLevel l, BlockPos id) {
+    void gone(ServerLevel l, BlockPos id) {
         lifts.remove(id);
         cursor.remove(id);
         setDirty();
@@ -195,6 +195,9 @@ final class LiftNetwork extends SavedData {
         Head[] heads = left.toArray(new Head[0]);
         if (wheel || LiftBuilder.unfit(w.kind, heads) != null) {
             r.gone(l, w.id);
+            if (w.kit) {
+                LiftKit.takeDown(l, w.id, null);
+            }
             return;
         }
         Ropeway n = w.copy(heads);
@@ -249,10 +252,10 @@ final class LiftNetwork extends SavedData {
         if (!s.hour(l.getOverworldClockTime())) {
             return Halt.HOURS;
         }
-        if (l.isThundering() && w.kind.family != LiftKind.Family.RAIL && w.kind.family != LiftKind.Family.BELT) {
+        if (Weather.thundering(l, w.heads[0].x(), w.heads[0].z()) && w.kind.family != LiftKind.Family.RAIL && w.kind.family != LiftKind.Family.BELT) {
             return Halt.STORM;
         }
-        return s.wind > 0 && Weather.wind(l, w.track.maxY) > s.wind ? Halt.WIND : Halt.NONE;
+        return s.wind > 0 && Weather.wind(l, w.heads[0].x(), w.track.maxY, w.heads[0].z()) > s.wind ? Halt.WIND : Halt.NONE;
     }
 
     /** Sets the pace that suits the situation; true when it changed. */
@@ -260,7 +263,7 @@ final class LiftNetwork extends SavedData {
         Halt why = reason(l, w);
         double rate = switch (why) {
             case NONE -> {
-                boolean breeze = w.service.wind > 0 && Weather.wind(l, w.track.maxY) > w.service.wind * .75;
+                boolean breeze = w.service.wind > 0 && Weather.wind(l, w.heads[0].x(), w.track.maxY, w.heads[0].z()) > w.service.wind * .75;
                 yield w.service.mode == Mode.SLOWED || breeze ? .5 : 1;
             }
             case EMERGENCY, OBSTACLE -> 0;
@@ -336,7 +339,7 @@ final class LiftNetwork extends SavedData {
                     if (reason(l, w) != Halt.NONE || breaks) {
                         change(l, w, n -> {
                             if (breaks) {
-                                n.service.fault = LiftFaults.pick(n, Weather.at(l).sky(), l.getRandom());
+                                n.service.fault = LiftFaults.pick(n, Weather.at(l, n.heads[0].x(), n.heads[0].z()).sky(), l.getRandom());
                                 LiftFaults.tell(l, n, T.pack("%s: %s", n.name, n.service.fault.label));
                             }
                         });
@@ -414,9 +417,10 @@ final class LiftNetwork extends SavedData {
 
     /** Settings sent by a panel; what a player may not decide is left alone. */
     static void read(Ropeway n, CompoundTag t) {
-        LiftKind kind = LiftKind.of(t.getStringOr("Car", ""));
-        n.kind = kind;
-        n.seats = t.getIntOr("Seats", 0);
+        if (!n.kit) {
+            n.kind = LiftKind.of(t.getStringOr("Car", ""));
+            n.seats = t.getIntOr("Seats", 0);
+        }
         n.color = Math.floorMod(t.getIntOr("Color", 0), 16);
         n.doors = Math.floorMod(t.getIntOr("Doors", 0), Ropeway.DOORS.length);
         n.cover = t.getBooleanOr("Cover", false);

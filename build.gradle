@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.151'
 }
-version = '5.0.0'
+version = '5.1.0'
 group = 'fr.mountain'
 base { archivesName = 'mountain-neoforge-26.4.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)

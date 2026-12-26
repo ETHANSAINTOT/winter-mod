@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/slab",
- "textures": {
-  "top": "mountain:block/grating",
-  "side": "mountain:block/steel",
-  "bottom": "mountain:block/grating"
- }
-}

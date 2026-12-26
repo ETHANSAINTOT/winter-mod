@@ -431,24 +431,30 @@ final class Landmarks {
 
     static void place(WorldGenLevel level, int x0, int z0, long seed, Site s) {
         Building b = new Building(level, x0, z0, s.x(), s.y(), s.z(), s.dir(), seed);
-        String name = place(s.id());
-        switch (s.kind()) {
-            case HUT -> MountainHuts.refuge(b, name, s.y());
+        raise(b, s.kind(), s.id(), s.y(), s.drop());
+        b.finish();
+    }
+
+    /** Puts one building up; the id chooses its name and its looks. */
+    static void raise(Building b, Kind kind, long id, int y, int drop) {
+        String name = place(id);
+        switch (kind) {
+            case HUT -> MountainHuts.refuge(b, name, y);
             case CHALET -> {
                 b.plot(-6, -7, 11, 8, 6, 16, Blocks.DIRT);
-                Houses.chalet(b, 5, 5, (int) (s.id() & 3), false);
+                Houses.chalet(b, 5, 5, (int) (id & 3), false);
                 MountainHuts.pen(b);
             }
-            case BIVOUAC -> MountainHuts.bivouac(b, name, s.y());
-            case CROSS_SITE -> SummitSites.cross(b, T.pack("%s Point", name), s.y());
+            case BIVOUAC -> MountainHuts.bivouac(b, name, y);
+            case CROSS_SITE -> SummitSites.cross(b, T.pack("%s Point", name), y);
             case TAKEOFF_SITE -> SummitSites.takeoff(b, name);
             case TARGET_SITE -> SummitSites.target(b);
-            case EXIT -> SummitSites.exit(b, s.drop(), name);
+            case EXIT -> SummitSites.exit(b, drop, name);
             case CHAPEL -> MountainHuts.chapel(b, name);
             case IGLOO -> MountainHuts.igloo(b);
             case SHELTER -> MountainHuts.orri(b);
             case BARRIERS -> SummitSites.barriers(b);
-            case OBSERVATORY -> SummitSites.observatory(b, s.y());
+            case OBSERVATORY -> SummitSites.observatory(b, y);
             case CAIRN -> SummitSites.cairn(b);
             case RUIN -> SummitSites.ruin(b, name);
             case TREEHOUSE -> MountainHuts.treehouse(b, name);
@@ -470,7 +476,6 @@ final class Landmarks {
             case FISHERMAN -> SeaSites.cabanon(b, name);
             case CASTLE -> Sites.castle(b, name);
         }
-        b.finish();
     }
 
     static void ladder(WorldGenLevel level, int x0, int z0, int[] l) {

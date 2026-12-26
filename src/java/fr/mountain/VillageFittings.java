@@ -76,7 +76,7 @@ final class VillageFittings {
 
         public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
             if (Weather.temperature(l, p) < 12) {
-                double g = Weather.wind(l, p.getY()) * .0008, a = Weather.heading(l);
+                double g = Weather.wind(l, p) * .0008, a = Weather.heading(l, p);
                 l.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, p.getX() + .5, p.getY() + 1.1, p.getZ() + .5,
                     Math.cos(a) * g, .05, Math.sin(a) * g);
             }

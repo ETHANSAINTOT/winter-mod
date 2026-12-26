@@ -26,6 +26,37 @@ final class Building {
     /** Local materials and colours, null for the plain ones. */
     Style style;
     private final Set<BlockPos> joints = new LinkedHashSet<>();
+    /** Ground of the place, when it is not one of our mountains, and what is told of every block changed; null for both in the generation. */
+    private java.util.function.IntBinaryOperator land;
+    private Notes notes;
+
+    /** Told of every block that takes the place of another. */
+    interface Notes {
+        void changed(BlockPos p, BlockState was, BlockState now);
+    }
+
+    /** Work done in a world being played: no chunk limits it, and it is written down so that it can be undone. */
+    static Building live(net.minecraft.server.level.ServerLevel level, BlockPos floor, int dir, boolean snowy, java.util.function.IntBinaryOperator land, Notes notes) {
+        Building b = new Building(level, floor, dir, snowy);
+        b.land = land;
+        b.notes = notes;
+        return b;
+    }
+
+    private Building(WorldGenLevel level, BlockPos floor, int dir, boolean snowy) {
+        this.level = level;
+        x0 = z0 = 0;
+        ox = floor.getX();
+        oy = floor.getY();
+        oz = floor.getZ();
+        this.dir = dir & 3;
+        seed = 0;
+        this.snowy = snowy;
+    }
+
+    private int land(int x, int z) {
+        return land == null ? Landmarks.ground(seed, x, z) : land.applyAsInt(x, z);
+    }
 
     Building(WorldGenLevel level, int x0, int z0, int ox, int oy, int oz, int dir, long seed) {
         this.level = level;
@@ -58,8 +89,11 @@ final class Building {
     }
 
     boolean in(BlockPos p) {
-        return p.getX() >= x0 && p.getX() < x0 + 16 && p.getZ() >= z0 && p.getZ() < z0 + 16 && !level.isOutsideBuildHeight(p);
+        return (land != null || p.getX() >= x0 && p.getX() < x0 + 16 && p.getZ() >= z0 && p.getZ() < z0 + 16) && !level.isOutsideBuildHeight(p);
     }
+
+    /** Width added to the banks round what is built in a world being played. */
+    static final int BANK = 6;
 
     private static boolean joins(BlockState s) {
         var b = s.getBlock();
@@ -82,6 +116,13 @@ final class Building {
         }
         if (style != null) {
             s = style.of(s);
+        }
+        if (notes != null) {
+            BlockState was = level.getBlockState(p);
+            if (was == s) {
+                return;
+            }
+            notes.changed(p, was, s);
         }
         level.setBlock(p, s, 2);
         if (joins(s)) {
@@ -164,7 +205,7 @@ final class Building {
 
     int ground(int x, int z) {
         BlockPos p = at(x, 0, z);
-        return Landmarks.ground(seed, p.getX(), p.getZ());
+        return land(p.getX(), p.getZ());
     }
 
     /**
@@ -172,13 +213,15 @@ final class Building {
      * so that the door always opens on the ground and no wall of earth or snow stands against the house.
      */
     void plot(int x1, int z1, int x2, int z2, int skirt, int height, Block base) {
+        // On ground that nothing has shaped beforehand, longer banks.
+        skirt = land == null ? skirt : skirt + BANK;
         for (int x = x1 - skirt; x <= x2 + skirt; x++) {
             for (int z = z1 - skirt; z <= z2 + skirt; z++) {
                 BlockPos p = at(x, 0, z);
                 if (!in(p)) {
                     continue;
                 }
-                int g = Landmarks.ground(seed, p.getX(), p.getZ());
+                int g = land(p.getX(), p.getZ());
                 int d = Math.max(Math.max(x1 - x, x - x2), Math.max(z1 - z, z - z2));
                 int hi = oy + Math.max(0, d), lo = oy - Math.max(0, d), y = Math.max(lo, Math.min(hi, g));
                 BlockPos top = new BlockPos(p.getX(), g, p.getZ());
@@ -192,11 +235,15 @@ final class Building {
                 if (g > y) {
                     raw(top.atY(y), skin);
                 }
+                boolean white = land != null && d > 0 && y != g && level.getBlockState(top.above()).is(Blocks.SNOW);
                 int above = d <= 0 ? oy + height : Math.max(g + 3, y + 3);
                 for (int q = y + 1; q <= above; q++) {
                     if (!level.getBlockState(top.atY(q)).isAir()) {
                         raw(top.atY(q), Blocks.AIR.defaultBlockState());
                     }
+                }
+                if (white) {
+                    raw(top.atY(y + 1), Blocks.SNOW.defaultBlockState());
                 }
             }
         }
@@ -371,6 +418,10 @@ final class Building {
         }
         var s = Mountain.blocks.get("direction_board").defaultBlockState().setValue(TallSign.FACE, face)
             .setValue(DirectionBoard.COLOR, color).rotate(Landmarks.ROT[dir]);
+        if (notes != null) {
+            notes.changed(p, level.getBlockState(p), s);
+            notes.changed(p.above(), level.getBlockState(p.above()), s);
+        }
         level.setBlock(p, s, 2);
         level.setBlock(p.above(), s.setValue(TallSign.HALF, DoubleBlockHalf.UPPER), 2);
         if (level.getBlockEntity(p.above()) instanceof DirectionBoard.BoardText t) {

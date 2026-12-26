@@ -47,6 +47,25 @@ final class LiftGates {
         return best;
     }
 
+    /** Whether somebody has walked into a cabin that stands open at a boarding line. */
+    static boolean within(ServerPlayer p, Place at) {
+        Ropeway w = at.lift;
+        if (!w.kind.closed()) {
+            return false;
+        }
+        double now = p.level().getGameTime();
+        for (int i : w.around(at.stop.distance(), w.reach(), now)) {
+            double d = w.distance(i, now);
+            if (w.travels(i, now) && w.boarding(d) == at.stop) {
+                Spot q = w.floor(i, d);
+                if (q.flat(p.getX(), p.getZ()) < Math.min(w.width(i), w.depth(i)) / 2 + .5 && Math.abs(q.y() - p.getY()) < 1.6) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Somebody asks for a seat at a gate. */
     static void ask(ServerPlayer p, BlockPos gate) {
         Place at = nearest(p, 14);

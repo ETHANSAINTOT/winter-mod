@@ -48,8 +48,8 @@ final class LiftSwing {
             case TWO -> .5;
             default -> 1;
         };
-        double across = Math.sin(Weather.heading(l) - Math.toRadians(s.yaw()));
-        double gust = Weather.gust(l, s.y(), now + i * 37);
+        double across = Math.sin(Weather.heading(l, s.x(), s.z()) - Math.toRadians(s.yaw()));
+        double gust = Weather.gust(l, s.x(), s.y(), s.z(), now + i * 37);
         return cover * hold * (gust * .13 * across + Math.sin(now * .085 + i * 1.7) * Math.min(2.5, gust * .05));
     }
 }

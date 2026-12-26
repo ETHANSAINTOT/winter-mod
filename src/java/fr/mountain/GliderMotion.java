@@ -82,7 +82,7 @@ final class GliderMotion extends Motion {
         speed = speed.lerp(Ride.heading(ride.getYRot(), 0).scale(pace).add(drift()), .08);
         fly += (sink + lift - fly) * .12;
         // Rough air under a thunderstorm or in a gale throws the wing about.
-        double rough = max(0, Weather.wind(ride.level(), ride.getY()) - 38) / 60;
+        double rough = max(0, Weather.wind(ride.level(), ride.position()) - 38) / 60;
         if (rough > 0) {
             fly += (ride.random().nextDouble() - .5) * .09 * rough;
             ride.lean += (float) ((ride.random().nextDouble() - .5) * 26 * rough);
@@ -108,7 +108,7 @@ final class GliderMotion extends Motion {
 
     /** The air mass itself moves. */
     private Vec3 drift() {
-        double a = Weather.heading(ride.level()), w = Units.pace(min(60, Weather.wind(ride.level(), ride.getY())));
+        double a = Weather.heading(ride.level(), ride.blockPosition()), w = Units.pace(min(60, Weather.wind(ride.level(), ride.position())));
         return new Vec3(cos(a) * w * .55, 0, sin(a) * w * .55);
     }
 
@@ -121,7 +121,7 @@ final class GliderMotion extends Motion {
         Level l = ride.level();
         int x = ride.getBlockX(), z = ride.getBlockZ(), ground = l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
         double above = ride.getY() - ground, lift = 0;
-        if (l.isBrightOutside() && !l.isRaining()) {
+        if (l.isBrightOutside() && !Weather.raining(l, x, z)) {
             boolean warm = l.getBiome(ride.blockPosition()).value().getBaseTemperature() > .3;
             int ci = Math.floorDiv(x, Ride.THERMAL), cj = Math.floorDiv(z, Ride.THERMAL);
             for (int i = ci - 1; i <= ci + 1; i++) {
@@ -140,7 +140,7 @@ final class GliderMotion extends Motion {
             }
         }
         // Ridge lift on the slopes facing the wind of the day.
-        double wind = Weather.heading(l);
+        double wind = Weather.heading(l, x, z);
         int up = l.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) round(x - cos(wind) * 12), (int) round(z - sin(wind) * 12));
         double slope = ground - up;
         if (slope > 3 && above < 40) {

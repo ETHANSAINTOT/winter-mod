@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "cable_car",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

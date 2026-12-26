@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "chairlift",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

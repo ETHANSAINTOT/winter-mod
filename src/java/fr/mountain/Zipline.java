@@ -18,9 +18,11 @@ import net.minecraft.world.phys.AABB;
 final class Zipline {
     static final String HARNESS = "zipline_harness";
     /** Height of the cable over the deck it leaves from, and of the cable over the rider. */
-    static final double MAST = 4.6, HANG = 2.7;
+    static final double MAST = 5.6, HANG = 2.7;
     /** Least room under the rider, away from the two ends. */
-    private static final double ROOM = 7;
+    private static final double ROOM = 8;
+    /** Half width of the mound under a deck, and length of its banks. */
+    private static final double EDGE = 3, FADE = 5;
 
     /** One point per metre of cable, from the top to the bottom. */
     final double[] x, y, z;
@@ -41,7 +43,7 @@ final class Zipline {
         for (int k = 0; k < n; k++) {
             double t = k / (n - 1.0);
             x[k] = Alps.mix(from[0], to[0], t) + .5;
-            y[k] = Alps.mix(from[1], to[1], t) + 1 + MAST - flat * .16 * t * (1 - t);
+            y[k] = Alps.mix(from[1], to[1], t) + 1 + MAST - flat * .08 * t * (1 - t);
             z[k] = Alps.mix(from[2], to[2], t) + .5;
         }
     }
@@ -67,6 +69,19 @@ final class Zipline {
 
     /** The longest cable that clears the mountain on each face that may have one. */
     static void plan(Resort d) {
+        // Embankments of the runs and trails stand above the natural slope.
+        Map<Long, Double> raised = new java.util.HashMap<>();
+        for (Resort.Path p : d.paths) {
+            for (double s = 0; s < p.length(); s += 4) {
+                double[] q = p.point(s);
+                double r = p.half + 7;
+                for (double a = -r; a <= r; a += 3) {
+                    for (double b = -r; b <= r; b += 3) {
+                        raised.merge(Resort.key((int) floor((q[0] + a) / 4), (int) floor((q[2] + b) / 4)), q[1], Math::max);
+                    }
+                }
+            }
+        }
         int most = d.summerKind() ? 2 : 1;
         for (int v = 0; v < 3 && d.zips.size() < most; v++) {
             int[] w = d.villages[v];
@@ -78,7 +93,7 @@ final class Zipline {
                     if (d.draft.crowded(ex, ez, null, -4) && d.draft.crowded(ex, ez, null, 6)) {
                         continue;
                     }
-                    int[] foot = {(int) floor(ex), (int) floor(max(d.yb, d.shape.mount(ex, ez))), (int) floor(ez)};
+                    int[] foot = {(int) floor(ex), (int) floor(max(d.yb, d.shape.bare(ex, ez))), (int) floor(ez)};
                     for (double t = .2; t < .7; t += .05) {
                         for (double o = .25; o <= 1.8; o += .25) {
                             double sx = d.cx + fx * d.radius * t - fz * u * side * o, sz = d.cz + fz * d.radius * t + fx * u * side * o;
@@ -86,8 +101,8 @@ final class Zipline {
                                 continue;
                             }
                             var line = new Zipline(NAMES[(d.zips.size() + floorMod(d.i + d.j, 3)) % 3],
-                                new int[] {(int) floor(sx), (int) floor(d.shape.mount(sx, sz)), (int) floor(sz)}, foot);
-                            if ((best == null || line.length() > best.length()) && line.free(d)) {
+                                new int[] {(int) floor(sx), (int) floor(d.shape.mount(sx, sz)) + 5, (int) floor(sz)}, foot);
+                            if ((best == null || line.length() > best.length()) && line.free(d, raised)) {
                                 best = line;
                             }
                         }
@@ -100,30 +115,63 @@ final class Zipline {
             d.zips.add(best);
             for (int e = 0; e < 2; e++) {
                 int[] p = e == 0 ? best.from : best.to;
-                d.pads.add(new Resort.Pad(p[0] + .5, p[2] + .5, 5, p[1], 10, 3));
+                d.pads.add(new Resort.Pad(p[0] + .5, p[2] + .5, EDGE, p[1], FADE, 3));
                 d.structs.add(new Resort.Struct(e == 0 ? "zip_top" : "zip_foot", p[0], p[1], p[2], best.dir, d.zips.size() - 1, best.name, 8));
             }
         }
     }
 
     /** Over the ground everywhere, and never across a lift. */
-    private boolean free(Resort d) {
-        if (from[1] - to[1] < length() * .14) {
+    private boolean free(Resort d, Map<Long, Double> raised) {
+        if (from[1] - to[1] < length() * .12) {
             return false;
         }
+        double az = (to[0] - from[0]) / length(), ax = (to[2] - from[2]) / length();
         for (Resort.Lift l : d.lifts) {
             if (!l.car().ground() && (l.near(from[0], from[2], 16) || l.near(to[0], to[2], 16)
                 || cross(l.x1(), l.z1(), l.x2(), l.z2(), from[0], from[2], to[0], to[2]))) {
                 return false;
             }
         }
-        for (int k = 14; k < x.length - 14; k += 9) {
-            double room = min(ROOM, 2 + min(k, x.length - k) * .16);
-            if (y[k] - HANG - d.shape.mount(x[k], z[k]) < room) {
-                return false;
+        // Coarsely first, since most lines are refused; then every other metre, on both sides of the rider.
+        for (int step : new int[] {9, 2}) {
+            for (int k = 4; k < x.length - 6; k += step) {
+                double room = min(ROOM, .8 + min(k, x.length - k) * .11);
+                for (int side = step == 9 ? 0 : -1; side <= (step == 9 ? 0 : 1); side++) {
+                    double px = x[k] - ax * side * 2, pz = z[k] + az * side * 2;
+                    if (y[k] - HANG - max(land(d, px, pz), step == 9 ? -999 : max(roof(d, px, pz), k > 5 && k < x.length - 9 ? raised.getOrDefault(Resort.key((int) floor(px / 4), (int) floor(pz / 4)), -999.0) : -999)) < room) {
+                        return false;
+                    }
+                }
             }
         }
         return true;
+    }
+
+    /** Top of a building already placed there; those that follow the ground are all low. */
+    private static double roof(Resort d, double px, double pz) {
+        double top = -999;
+        for (Resort.Struct s : d.structs) {
+            if (s.y() != -999 && s.reach() >= 8 && max(abs(s.x() - px), abs(s.z() - pz)) < s.reach() * .62 + 1) {
+                top = max(top, s.y() + (s.kind().equals("hotel") || s.kind().equals("town_hall") ? 26 : 16));
+            }
+        }
+        return top;
+    }
+
+    /** The mountain with both decks levelled, and the walls raised for climbing. */
+    private double land(Resort d, double px, double pz) {
+        // Down there the mountain already gives way to the country around it.
+        double h = hypot(px - d.cx, pz - d.cz) > d.radius - 150 ? d.shape.bare(px, pz) : d.shape.mount(px, pz);
+        for (int[] e : new int[][] {from, to}) {
+            h = Alps.mix(h, e[1], Alps.smooth(1 - (hypot(px - e[0] - .5, pz - e[2] - .5) - EDGE) / FADE));
+        }
+        for (Resort.Crag q : d.crags) {
+            if (hypot(px - q.x(), pz - q.z()) < q.half() + 50) {
+                h = max(h, q.y() + q.height() + 4);
+            }
+        }
+        return h;
     }
 
     private static boolean cross(double ax, double az, double bx, double bz, double cx, double cz, double dx, double dz) {
@@ -212,12 +260,12 @@ final class Zipline {
         b.plot(-3, -3, 3, 3, 4, 6, Blocks.STONE);
         b.box(-3, 0, -3, 3, 0, 3, Blocks.SPRUCE_PLANKS);
         for (int x : new int[] {-2, 2}) {
-            b.box(x, 1, 0, x, 6, 0, Blocks.STRIPPED_SPRUCE_LOG);
+            b.box(x, 1, 0, x, 7, 0, Blocks.STRIPPED_SPRUCE_LOG);
             b.box(x, 1, top ? -3 : 3, x, 1, top ? -3 : 3, Blocks.SPRUCE_FENCE);
             b.lamp(x, 1, top ? -2 : 2);
         }
         for (int x = -2; x <= 2; x++) {
-            b.log(x, 6, 0, Blocks.STRIPPED_SPRUCE_LOG, Direction.Axis.X);
+            b.log(x, 7, 0, Blocks.STRIPPED_SPRUCE_LOG, Direction.Axis.X);
         }
         if (top) {
             b.set(3, 1, 0, Mountain.blocks.get("coaster_desk").defaultBlockState().setValue(Fittings.FACE, Direction.WEST));

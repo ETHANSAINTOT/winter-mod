@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "fixed_chair",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

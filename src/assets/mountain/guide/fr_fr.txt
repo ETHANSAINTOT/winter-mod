@@ -1,0 +1,175 @@
+# pass|Bienvenue
+Mountain ajoute un monde de montagne entier : stations, remontées mécaniques, neige vivante, météo par zone et une vingtaine de sports. Un bloc vaut un mètre.
+== Premiers pas
+- pass | Forfait montagne : clic droit pour partir en montagne, clic droit pour revenir. Maj + clic droit choisit une autre station.
+- skis | Clic droit au sol pose le matériel, clic droit dessus pour monter, Maj pour descendre. Maj + clic droit le range.
+- lift_kit | Kit de remontée : ta première remontée en deux clics.
+- weather_tablet | Tablette météo : change le temps de la zone où tu es.
+! Tout se joue avec tes touches habituelles : déplacement, saut, sprint.
+== Où aller ensuite
+Pour jouer dans ton monde normal, ouvre le chapitre «Dans l'overworld». Pour fabriquer un objet, le dernier chapitre dessine toutes les recettes.
+# altimeter|Monde et neige
+Du fond marin à −128 m jusqu'au Toit du Monde à 5 550 m. La graine décide de tout : côtes, chaînes, biomes, stations et pistes.
+== La neige suit l'altitude
+/ Sous 1 200 m | Jamais de neige
+/ 1 200 à 3 200 m | Selon la région : hiver, été, ou fonte de printemps
+/ Au-dessus de 3 200 m | Toujours, sauf sur les parois
+Au-dessus de 3 500 m, porte un masque à oxygène.
+== Les stations
+Les villages sont entre 1 200 et 3 800 m, souvent vers 2 150 m. Hiver : débutants, familiale, nordique, ski, freestyle, freeride, glacier. Été : randonnée, bike park, eaux vives.
+Une station d'hiver et une station d'été sont toujours éloignées : une région garde sa saison sur des milliers de blocs.
+Stades, luges, tyroliennes et falaises sont reliés au village : une remontée ou un chemin y monte, une piste en redescend. Suis les panneaux «Accès».
+# resort_map|Se repérer
+- resort_map | Plan du domaine : pistes, remontées, sentiers et villages. Tu peux l'imprimer sur une carte ou en affiche.
+- phone | Téléphone : plan, remontées, pistes, itinéraire, météo, webcams, amis, et appel des secours.
+- altimeter | Altimètre : altitude et lieux remarquables autour de toi.
+- terminal | Borne d'information, dans les villages.
+== Commandes
+/ \mountain around | Les stations autour de toi
+/ \mountain locate <lieu> | Le lieu le plus proche, cliquable
+/ \mountain lifts | Les remontées et leur état
+/ \mountain map | Imprime le plan de la station
+/ \locate biome mountain:<biome> | Trouve un paysage
+# lift_kit|Le kit de remontée
+Le kit construit tout : gares, pylônes, câble et véhicules. Il marche en montagne comme dans l'overworld.
+== En trois gestes
+/ 1 | Clic dans le vide : choisis la remontée, le nombre de places et la couleur
+/ 2 | Clic au sol : la première gare
+/ 3 | Clic au sol plus loin : la deuxième gare. Le tracé s'affiche avant de construire
+Maj + clic recommence. En survie, le kit est consommé.
+== Quelle remontée choisir ?
+- boarding_mat | Tapis : court, pour débuter. Pente douce.
+- skis | Tire-fesses : le moins cher, reste au sol. La piste de montée est aplanie toute seule.
+- lift_gate | Télésiège, 2 à 10 places : la remontée passe-partout.
+- bullwheel | Télécabine, 4 à 16 places : à l'abri, pour les longues lignes.
+- drive_unit | Téléphérique : une ou deux très grandes cabines, pour monter très haut ou changer de vallée.
+! Si le tracé est refusé, le message dit pourquoi : trop court, trop raide, ou un bâtiment sur le passage. Déplace la gare de quelques blocs.
+== La démonter
+Clic droit sur une grande roue ou sur le pupitre de la cabine, puis «Démonter la remontée». Le terrain revient comme avant.
+# control_desk|Régler et monter
+Clic droit sur une grande roue, ou sur le pupitre : le panneau règle les places, la couleur, l'espacement, la vitesse, les horaires, la limite de vent et le garage.
+== Monter
+- boarding_mat | Télésiège, téléski et tapis : garde tes skis, avance sur le tapis d'embarquement, le siège te prend.
+- lift_gate | Cabine : entre par les portes. Tes skis se rangent tout seuls.
+Maj pour sauter. Une protection évite la chute mortelle.
+== Elle s'arrête ?
+/ Vent | Chaque remontée a sa limite ; la tablette peut calmer le vent
+/ Orage | Les câbles s'arrêtent
+/ Obstacle | Un bloc gêne la ligne : clic sur la roue pour savoir où
+/ Redstone | Un signal sur une roue l'arrête
+== Options du serveur
+- lift_pass | «passes» : les portillons demandent un forfait, vendu à la borne contre des émeraudes.
+- toolbox | «breakdowns» : usure et pannes, à réparer avec la caisse à outils et des pépites de fer.
+# haul_cable|Pièce par pièce
+Pour décider de chaque détail, construis tout à la main. Le kit reste plus simple.
+/ 1 | Une poulie motrice à chaque bout, sur la structure de ton choix
+/ 2 | Des têtes de pylône au sommet des piliers
+/ 3 | Le câble porteur : clique la première poulie, chaque appui, puis la dernière
+- bullwheel | Poulie motrice : le début et la fin.
+- pylon_tube | Tube de pylône : monte aussi haut que tu veux.
+- pylon_head | Tête de pylône : porte le câble.
+- compression_head | Tête en compression : retient le câble dans un creux.
+- station_wheel | Roues de guidage : une gare au milieu, où la ligne peut tourner.
+- boarding_mat | Tapis d'embarquement : là où l'on monte.
+! 96 appuis au plus. Mets de la neige au sol dans les gares où l'on arrive skis aux pieds.
+# weather_tablet|Météo et tablette
+Le monde est découpé en zones, une autour de chaque station. Chacune a son temps, qui se fond dans celui de la voisine.
+== La tablette météo
+Clic droit : à gauche, le temps de ta zone et les prévisions. À droite, tes réglages. «Zones voisines» affiche la carte.
+/ 1 | Choisis un des quatorze ciels
+/ 2 | Ajuste pluie, orage, vent, direction, rafales, température, brouillard, mer de nuages
+/ 3 | Choisis la durée, puis «Changer la météo de cette zone»
+Le nouveau temps s'installe en quelques secondes, pour toutes les personnes de la zone. «Revenir au naturel» rend la main au mod.
+! Tout le monde peut s'en servir. Un serveur peut la réserver aux opérateurs avec «sharedWeather».
+== Ce que le temps change
+Le vent ferme les remontées et pousse les parapentes. La neige fraîche s'accumule zone par zone, et charge les pentes. Le froid fait marcher les canons à neige.
+/ \mountain bulletin | Temps, vent, neige et avalanches
+/ \mountain snow | L'état de la neige sous tes pieds
+/ \mountain weather <temps> | Le même temps partout (opérateurs) ; «auto» pour l'arrêter
+# snowboard|Sports d'hiver
+== Skis et snowboard
+/ Avancer, reculer | Pousser, freiner
+/ Gauche, droite | Tourner ; en l'air, rotations
+/ Saut | Maintiens puis relâche ; en l'air, maintiens pour attraper
+/ Sprint | Recherche de vitesse
+- powder_skis | Poudreuse, piste, slalom, géant, vitesse, saut, freestyle, fond et randonnée : à chaque pratique son matériel.
+- sled | Luge : pousse, tourne, et sprint pour t'allonger.
+- coaster_desk | Luge sur rails : clique le guichet, avance pour accélérer, recule pour freiner.
+- axes | Cascade de glace : piolets en main, contre la glace.
+== Les stades
+Slalom, boardercross, half-pipe, big air, snowpark, kilomètre lancé : un télésiège monte au-dessus des départs, et chaque arrivée redescend au village.
+- biathlon_rifle | Biathlon : skie jusqu'au pas de tir, arrête-toi un instant, puis tire.
+# paraglider|Sports d'été
+- paraglider | Parapente : cours et saute depuis un décollage. Reculer freine, sprint descend en spirale. L'air chaud et le vent sur les pentes te font monter.
+- wingsuit | Wingsuit : saute d'une falaise, dirige avec le regard, saut pour ouvrir le parachute.
+- raft | Raft : jusqu'à quatre, avancer pagaie.
+- harness | Canyon et rappel : clic droit sur le relais, puis descends la corde.
+- climbing_shoes | Escalade : clic droit sur l'assureur au pied de la voie. Les prises d'une même couleur forment la voie. Maintiens saut et relâche dans le vert pour un jeté.
+- downhill_bike | VTT : du haut des pistes de terre jusqu'au village.
+- zipline_harness | Tyrolienne : clique la borne de la plateforme, en haut. Sprint pour te grouper, recule pour freiner.
+# snowmobile|Engins
+Les engins roulent au carburant : clique dessus avec un jerrican ou du charbon.
+- snowmobile | Motoneige : gaz, frein, petit saut.
+- groomer | Dameuse : saut pour la fraise, sprint pour la lame. Elle prépare de vraies pistes.
+- snowplough | Chasse-neige : saut pour l'étrave.
+- quad | Quad, navette et camion de maintenance.
+- helicopter | Hélicoptère : saut monte, sprint descend. Pose-le sur une hélistation.
+- jerrycan | Jerrican : fais le plein.
+# event_board|Compétitions
+- event_board | Tableau des compétitions : slalom, géant, descente, cross, slopestyle, saut, vitesse, biathlon, luge, VTT, freeride. Ton meilleur passage redescend à côté de toi.
+/ \logbook | Tes points par sport et ton niveau
+== Créer ton parcours
+/ 1 | Pose un portique de départ, des portes et un portique d'arrivée
+/ 2 | Avec le traceur, clique-les dans l'ordre
+/ 3 | Franchis le départ : le chrono part
+- wand | Traceur : 64 portes au plus.
+- red_gate | Rouge : passe à droite. Bleu : passe à gauche. Une porte manquée coûte 2 secondes.
+- direction_board | Panneau de piste : tiens-le et tape \piste red 12 Les Chamois
+# transceiver|Avalanches
+Hors piste, une pente raide et chargée peut partir. Lis le bulletin : à 4 sur 5, reste sur les pistes ouvertes.
+- transceiver | Détecteur, sonde et pelle : à prendre toujours ensemble pour chercher quelqu'un sous la neige.
+- phone | Téléphone : appelle les pisteurs.
+- avalanche_charge | Charge de déclenchement et exploseur : font partir la pente avant les skieurs.
+- evacuation_sled | Traîneau d'évacuation et motoneige de secours : une place est réservée à la personne blessée.
+# minecraft:grass_block|Dans l'overworld
+Presque tout marche dans ton monde normal. Voici comment y faire ta station.
+== 1. La remontée
+Prends un kit de remontée et clique le sol à deux endroits. Il s'adapte au terrain et coupe les arbres gênants.
+== 2. La neige
+- weather_tablet | Avec la tablette, choisis «Chutes de neige», «Neige légère», «Jour blanc» ou «Blizzard» : il neige vraiment, même en plaine, et la neige tient au sol. Une zone fait 1 024 blocs de côté.
+- snow_gun | Canon et perche à neige : ils tournent quand il fait froid. Baisse la température avec la tablette : ils démarrent sous −1,5 °C.
+== 3. La piste
+- corduroy | Neige damée et couche de neige damée : la meilleure glisse. La dameuse en fabrique en roulant.
+- piste_marker | Balises, jalons, filets et panneaux bordent la piste.
+- rail | Rails, portes, départ et arrivée : un snowpark ou un slalom, avec chrono.
+Les skis glissent aussi sur la neige, la glace et la neige normale du jeu.
+== 4. Les bâtiments
+/ \mountain build <bâtiment> | Construit devant toi, porte de ton côté : chalet, hut, chapel, igloo, castle, garage, helipad… (opérateurs)
+/ \mountain build undo | Enlève le dernier
+Tous les blocs du décor se posent partout : toits, balcons, bancs, lanternes.
+== 5. Le reste
+Engins, parapente, wingsuit, escalade avec prises et assureur, VTT et téléphone marchent partout.
+== Seulement en montagne
+Avalanches, neige qui se transforme, compétitions des stations, luge sur rails et tyroliennes toutes faites.
+! Commande utile : \execute in mountain:world run tp @s 0 1600 0 t'emmène en montagne sans forfait (opérateurs).
+# snowy_roof|Décor et village
+- snowy_roof | Toits et faîtages : enneigés, ardoise, tuiles, lauze.
+- savoyard_balcony | Balcon savoyard, volets, bardage, cheminée.
+- bench | Bancs, tables, transats, parasols, brasero, poubelles.
+- street_lamp | Lanternes, garde-corps, passerelles et escaliers.
+- ski_rack | Râteliers et casiers à skis.
+- shop_sign | Enseigne : clique avec un objet renommé à l'enclume pour écrire dessus.
+- windsock | Manche à air et anémomètre : ils suivent le vent. L'anémomètre parle à la redstone.
+- helipad | Hélistation : en montagne, un clic offre un vol vers les sommets.
+- maker | Atelier de panneaux.
+# control_room|Réglages
+== Fichiers
+/ config\mountain-server.json | Règles : météo, neige, avalanches, forfaits, pannes, carburant, droits
+/ config\mountain-client.json | Affichage : distances, brouillard, particules
+== Commandes utiles
+/ \mountainview modest | Graphismes allégés
+/ \mountain pregen resort | Prépare la station à l'avance
+/ \mountain inspect | Cherche ce qui gêne les remontées
+/ \mountain building <sorte> | Où est ce bâtiment dans la station
+/ \mountain reload | Relit les règles du serveur
+! Un monde créé avec ce mod doit toujours être ouvert avec lui.

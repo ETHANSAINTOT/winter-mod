@@ -42,7 +42,7 @@ final class LiftPlanner {
     /** Height of the cable above the floor block of a station. */
     static double dock(LiftKind k, double hang) {
         return switch (k.family) {
-            case TOW -> 5;
+            case TOW -> 5.25;
             case BELT -> 1;
             case RAIL -> .6;
             default -> 1.15 + hang;
@@ -61,10 +61,20 @@ final class LiftPlanner {
         };
     }
 
+    /** What a line is drawn over: a mountain of the mod, or whatever ground somebody builds on. */
+    interface Land {
+        /** Height of the first free block above everything that stands there, trees apart. */
+        double top(double x, double z);
+
+        /** May a pylon stand here? */
+        default boolean free(int x, int z) {
+            return true;
+        }
+    }
+
     /** The line of one lift as it is being drawn: supports by distance from the lower station, and what lies below. */
     private static final class Draft {
-        final long seed;
-        final Resort d;
+        final Land land;
         final Resort.Lift l;
         final double length, dx, dz, half, hang, zone;
         final List<double[]> at = new ArrayList<>();
@@ -74,9 +84,8 @@ final class LiftPlanner {
         final int[] axis;
         double first;
 
-        Draft(long seed, Resort d, Resort.Lift l, Ropeway sample) {
-            this.seed = seed;
-            this.d = d;
+        Draft(Land land, Resort.Lift l, Ropeway sample) {
+            this.land = land;
             this.l = l;
             length = l.length();
             dx = (l.x2() - l.x1()) / length;
@@ -114,7 +123,7 @@ final class LiftPlanner {
                 double[] at = point(i * 3);
                 for (int k = -1; k <= 1; k++) {
                     double x = at[0] - dz * half * k, z = at[1] + dx * half * k;
-                    best = Math.max(best, Math.max(d.roof(x, z), Alps.sample(seed, (int) Math.floor(x), (int) Math.floor(z)).top() + 1));
+                    best = Math.max(best, land.top(x, z));
                 }
                 top[i] = best;
             }
@@ -143,12 +152,28 @@ final class LiftPlanner {
     }
 
     static Head[] plan(long seed, Resort resort, Resort.Lift l) {
+        return plan((x, z) -> Math.max(resort.roof(x, z), Alps.sample(seed, (int) Math.floor(x), (int) Math.floor(z)).top() + 1), l);
+    }
+
+    /** Nearest place to a distance along the line where a pylon may stand. */
+    private static double foot(Draft p, double s) {
+        for (int k = 0; k <= 12; k++) {
+            double t = s + (k % 2 == 0 ? -2 : 2) * ((k + 1) / 2);
+            double[] at = p.point(t);
+            if (t > p.zone + 3 && t < p.length - p.zone - 3 && p.land.free((int) Math.floor(at[0]), (int) Math.floor(at[1]))) {
+                return t;
+            }
+        }
+        return s;
+    }
+
+    static Head[] plan(Land land, Resort.Lift l) {
         Ropeway sample = new Ropeway(null, new Head[] {new Head(0, 0, 0, Role.END), new Head(0, 0, 100, Role.END)}, true);
         LiftKind kind = l.car();
         sample.kind = kind;
         sample.seats = l.seats();
         sample.build();
-        Draft p = new Draft(seed, resort, l, sample);
+        Draft p = new Draft(land, l, sample);
         double dock = dock(kind, p.hang);
         boolean flying = !kind.ground() && kind.family != LiftKind.Family.TOW;
         double first = flying ? p.zone + (spacing(kind) > 100 ? 18 : 9)
@@ -158,6 +183,7 @@ final class LiftPlanner {
         p.at.add(new double[] {0, l.y1() + dock});
         for (int k = 0; k <= n; k++) {
             double s = first + (p.length - 2 * first) * k / n;
+            s = kind.ground() ? s : foot(p, s);
             double above = flying ? p.hang + (k == 0 || k == n ? 3 : air(kind))
                 : kind.family == LiftKind.Family.TOW ? 5.4 : kind == LiftKind.CARPET ? .06 : .6;
             p.at.add(new double[] {s, p.top(s - 2, s + 2) + above});
@@ -184,6 +210,10 @@ final class LiftPlanner {
                 // A mast is made of whole blocks: the cables pass exactly in its middle.
                 at[0] = Math.floor(at[0]) + .5;
                 at[1] = Math.floor(at[1]) + .5;
+            }
+            if (role != Role.END && !kind.ground()) {
+                // Whole blocks upwards too: arms and rollers meet the masts at the same place everywhere.
+                c[1] = Math.ceil(c[1] - .25) + .25;
             }
             heads[k] = new Head(at[0], c[1], at[1], role);
         }
@@ -258,7 +288,7 @@ final class LiftPlanner {
                 return;
             }
             // Closer to the station than to the next pylon: it is the first bump that calls for it.
-            double s = Alps.mix(p.at.get(span)[0], p.at.get(span + 1)[0], span == 1 ? .4 : .6);
+            double s = foot(p, Alps.mix(p.at.get(span)[0], p.at.get(span + 1)[0], span == 1 ? .4 : .6));
             base.add(span + 1, new double[] {s, p.top(s - 2, s + 2) + p.hang + air(kind)});
             p.at.clear();
             for (double[] q : base) {

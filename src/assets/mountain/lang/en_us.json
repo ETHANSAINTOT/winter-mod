@@ -245,5 +245,8 @@
  "biome.mountain.boulder_garden": "Boulder Garden",
  "biome.mountain.spring_thaw": "Spring Thaw",
  "item.mountain.zipline_harness": "Zip line harness",
- "sport.biking": "Mountain biking"
+ "sport.biking": "Mountain biking",
+ "item.mountain.lift_kit": "Lift Kit",
+ "item.mountain.weather_tablet": "Weather Tablet",
+ "item.mountain.guide_book": "Mountain Guide"
 }

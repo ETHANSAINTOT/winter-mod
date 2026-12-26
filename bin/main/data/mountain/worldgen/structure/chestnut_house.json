@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "chestnut_house",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

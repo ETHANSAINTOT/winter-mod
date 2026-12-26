@@ -1,8 +1,8 @@
-# Mountain 5.0
+# Mountain 5.1
 
 *Version française : [README.fr.md](README.fr.md)*
 
-A whole mountain world for Minecraft Java 26.4.1 (NeoForge), from the sea floor at −128 m to summits at 5,550 m. One block is one metre. Resorts, eighteen kinds of lifts you build yourself, weather and snow that change, and some twenty sports.
+A whole mountain world for Minecraft Java 26.4.1 (NeoForge), from the sea floor at −128 m to summits at 5,550 m. One block is one metre. Resorts, eighteen kinds of lifts you build yourself, weather you can set zone by zone, snow that changes, and some twenty sports.
 
 The game is in English; players whose game is set to French see everything in French, signs and boards included.
 
@@ -10,17 +10,19 @@ The game is in English; players whose game is set to French see everything in Fr
 
 In the `mods` folder of a **NeoForge 26.4.1** instance (client, and server for multiplayer), put a single file:
 
-- `out/mountain-neoforge-26.4.1-5.0.0.jar`
+- `out/mountain-neoforge-26.4.1-5.1.0.jar`
 
 You need **NeoForge 26.4.1.5-beta or later** and no other mod: neither MTR nor any API.
 
-**Start a new world.** Version 5 changes the game version, the loader and the terrain: a 4.0 world will not open properly. The first time you reopen a world, the game warns that its dimension is "experimental"; this is normal and is not shown again.
+**Start a new world.** 5.1 redraws the resorts and their lifts: in a 5.0 world, places already visited will not match the new ones. A 4.0 world will not open properly. The first time you reopen a world, the game warns that its dimension is "experimental"; this is normal and is not shown again.
 
 ## First steps
 
 1. Craft a **Mountain Pass**. Right-click: you arrive in the village of the first resort, on a plateau at about 1,500 m whatever the seed. Right-click again from there to go home. Sneak + right-click picks another resort.
 2. **Right-click the ground** to lay your gear down, **right-click it** to get on, **sneak** to get off. Sneak + right-click puts it away.
 3. Every action uses the keys you already have: movement, jump and sprint.
+
+A **booklet** is given to you the first time you log in. It explains the whole mod, in English and in French (button at the top right), and draws every recipe.
 
 `/logbook` shows your points per sport and your level. Each new level gives emeralds.
 
@@ -66,7 +68,25 @@ There are 66 biomes: larch and chestnut woods, blueberry moors, lavender plateau
 
 ## Lifts
 
-### Build your own
+### Build it with the kit
+
+The **Lift Kit** builds stations, pylons, cable and vehicles by itself, in the mountains and in the overworld alike.
+
+1. **Click in the air**: choose the family, the model, the places and the colour.
+2. **Click the ground**: the first station.
+3. **Click the ground further on**: the second station. The line is shown before it is built.
+
+| Family | Places | What for |
+| --- | --- | --- |
+| Carpet | — | Beginners, on a gentle slope |
+| Drag lift | 1 or 2 | The cheapest; its track is levelled by itself |
+| Chairlift | 2 to 10 | Good for everything |
+| Gondola | 4 to 16 | Sheltered, on long lines |
+| Cable car | 20 to 200 | One or two very large cabins, to climb very high or cross to another valley |
+
+When a line is refused, the message says why. **Right-click a big wheel or the desk** to set the lift up or take it down: the ground comes back as it was. If the game closes during the works, the ground is restored and the kit given back.
+
+### Build it piece by piece
 
 1. Place a **Bullwheel** at each end, on whatever structure you like: the mod adds no building.
 2. Place **Pylon Heads** in between, on top of any pillar: the **Pylon Tube** goes as high as you want. The **Compression Pylon Head** holds the cable down from above, in a hollow. At most 96 supports.
@@ -99,7 +119,7 @@ Only whoever laid the lift, their staff and operators can change its settings.
 ### Getting on and off
 
 - **Chairlift, drag lift, carpet**: keep your skis on, move onto the **Boarding Mat**, the seat picks you up.
-- **Cabin**: your skis are stowed once your seat is certain, and you leave on the side of the doors.
+- **Cabin**: walk in through the open doors, or click the gate. Your skis are stowed once your seat is certain, and you leave on the side of the doors.
 - **Lift Gate**: it gives you a number in the queue, per station and per direction.
 - **Sneak** to jump off. High above the ground, a protection prevents a deadly fall.
 - An obstacle on the line or a redstone signal on a bullwheel **stops the lift**.
@@ -113,7 +133,7 @@ Two server options, off at first:
 
 ### For Minecraft Transit Railway
 
-The mod no longer uses MTR. The vehicles made for it are in a separate resource pack: `out/mountain-mtr-cable-cars-5.0.0.zip`.
+The mod no longer uses MTR. The vehicles made for it are in a separate resource pack: `out/mountain-mtr-cable-cars-5.1.0.zip`.
 
 It goes in the `resourcepacks` folder of a **1.20.4 game with MTR 4**, without this mod. It adds 72 vehicles to the **cable car** list of the depot:
 
@@ -139,7 +159,7 @@ Villages lie between 1,200 and 3,800 m, half of them around 2,150 m.
 | White-water massif | Summer | Canyons, rivers, cliffs and trails |
 | Giant | Both | One huge mountain with camps and huts up to its summit |
 
-Runs, canyons, rivers and trails always lead somewhere: back to a village, to a lift, or out by a path or a ladder.
+Runs, canyons, rivers and trails always lead somewhere: back to a village, to a lift, or out by a path or a ladder. Stadiums, luges, zip lines and crags have a lift or a path up, and a run or a path back down to the village: follow the “Way to” signs.
 
 **Slalom.** Pass red poles on the right, blue ones on the left. You may knock them with a shoulder. A missed gate costs 2 seconds.
 
@@ -155,13 +175,17 @@ Runs, canyons, rivers and trails always lead somewhere: back to a village, to a 
 
 ## Weather and snow
 
-Ten kinds of weather follow one another, from the sea of clouds to the blizzard. Wind closes the lifts, each at its own limit. Snow packs down under traffic and turns hard, icy, heavy or bumpy, and the resorts groom at night. Away from the runs a steep, loaded slope can go: read the **bulletin** first.
+The world is cut into zones: one around each resort, and squares of 1,024 blocks elsewhere. Each zone has its own weather, which melts into the next one. Fourteen kinds of weather follow one another, from the sea of clouds to the blizzard.
+
+**Weather tablet.** Right-click: you see the weather and the forecast of your zone, and you change them. Pick a sky, adjust rain, thunder, wind, direction, gusts, temperature, fog and sea of clouds, then how long it lasts. Everybody can use it; `sharedWeather: false` keeps it for operators. It works in the overworld too, where a snowy sky really makes it snow and freeze, even on plains.
+
+Wind closes the lifts, each at its own limit. Snow packs down under traffic and turns hard, icy, heavy or bumpy, and the resorts groom at night. Away from the runs a steep, loaded slope can go: read the **bulletin** first.
 
 | Command | What it does |
 | --- | --- |
 | `/mountain bulletin` | Weather, wind, fresh snow and avalanche danger |
 | `/mountain snow` | State of the snow under your feet |
-| `/mountain weather <name>` or `auto` | Forces a weather, or gives it back to the mod (operators) |
+| `/mountain weather <name>` or `auto` | Forces a weather everywhere, or gives it back to the mod and clears what the tablets set (operators) |
 
 **Rescue.** Take a **transceiver**, a **probe** and a **shovel** to find somebody under the snow. The **Mountain Phone** calls the ski patrol, and shows the plan, lifts, runs, route, weather, webcams and friends. The **Avalanche Charge** and the **Avalanche Exploder** release a slope before the skiers do.
 
@@ -192,11 +216,23 @@ Canyons need a harness for their abseils: right-click the anchor. To climb, righ
 
 Place a start, gates and a finish. With the **tracer**, click them in order (64 gates at most). For a run sign, hold a direction board or a spruce sign and type `/piste red 12 The Wall`.
 
+## In the overworld
+
+| Thing | How |
+| --- | --- |
+| Lift | The kit, two clicks on the ground |
+| Snow | The weather tablet, and snow guns and lances when it is cold |
+| Run | Groomed snow, markers, nets, signs, gates, rails, start and finish; the groomer works too |
+| Buildings | `/mountain build <building>` in front of you, `/mountain build undo` to take the last one down (operators): `chalet`, `hut`, `chapel`, `igloo`, `castle`, `garage`, `helipad`… |
+| Sports and machines | Skis, sled, snowmobile, paraglider, wingsuit, bikes, climbing with holds and a belay |
+
+Only in the mountains: avalanches, snow that changes, the contests of the resorts, sleds on rails and zip lines.
+
 ## Settings and performance
 
 | File | Content |
 | --- | --- |
-| `config/mountain-server.json` | Weather, living snow, grooming, avalanches, fatigue, bindings, passes, breakdowns, fuel, rights over the lifts |
+| `config/mountain-server.json` | Weather (with `sharedWeather`), booklet at the start (`guideAtStart`), living snow, grooming, avalanches, fatigue, bindings, passes, breakdowns, fuel, rights over the lifts |
 | `config/mountain-client.json` | Drawing distances, swing, fog, particles, ghosts, lighter graphics |
 
 | Command | What it does |
@@ -215,7 +251,7 @@ Place a start, gates and a finish. With the **tracer**, click them in order (64 
 - To go above y = 2031 the mod repacks block positions. In exchange **every world** is limited to ±16.7 million blocks in X and Z instead of ±30 million.
 - A world made with this mod must be opened with this mod.
 - New areas take a few seconds to load the first time. `/mountain pregen` does it in advance.
-- **Compatibility**: 5.0 has only been tried on its own, with NeoForge. Rendering and optimisation mods are untested. The dimension is 5,888 blocks high: Distant Horizons may not show it.
+- **Compatibility**: 5.1 has only been tried on its own, with NeoForge. Rendering and optimisation mods are untested. The dimension is 5,888 blocks high: Distant Horizons may not show it.
 
 ## Build
 
@@ -225,6 +261,9 @@ Place a start, gates and a finish. With the **tracer**, click them in order (64 
 
 `/` separates rows and `·` is an empty slot.
 
+- **Lift Kit** × 1 — `CIC / IRI / PPP` where C = `iron_chain`, I = `iron_block`, R = `redstone_block`, P = `#planks`
+- **Weather Tablet** × 1 — `CGC / GRG / CGC` where C = `copper_ingot`, G = `glass_pane`, R = `redstone`
+- **Mountain Guide** × 1 — `book`, `snowball`
 - **Abseil Anchor** × 2 — `iron_ingot`, `iron_chain`
 - **All-Mountain Piste Skis** × 1 — `spruce_planks`, `spruce_planks`, `stick`, `stick`, `iron_ingot`
 - **All-Mountain Skis** × 1 — All-Mountain Piste Skis, `lime_dye`, `iron_nugget`

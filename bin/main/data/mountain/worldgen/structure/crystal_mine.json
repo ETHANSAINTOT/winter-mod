@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "crystal_mine",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

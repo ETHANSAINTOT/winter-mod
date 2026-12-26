@@ -19,6 +19,8 @@ import fr.mountain.LiftService.Mode;
 final class Panel extends Screen {
     /** Ticks without a new change after which the changes are sent. */
     private static final int PAUSE = 8;
+    /** Height of a row of buttons. */
+    private static final int ROW = 22;
 
     private final BlockPos id;
     /** What the server last said, and what the player is making of it. */
@@ -27,6 +29,8 @@ final class Panel extends Screen {
     /** Text in the name box, kept from one layout to the next; null as long as nobody typed. */
     private String typed;
     private int page, ticks, asked = -1;
+    /** The first of the two clicks that take a lift down. */
+    private boolean sure;
 
     Panel(Ropeway w) {
         super(T.of("Lift controls"));
@@ -83,7 +87,7 @@ final class Panel extends Screen {
     }
 
     protected void init() {
-        int x = width / 2 - 155, y = height / 2 - 96;
+        int x = width / 2 - 155, y = height / 2 - 104;
         name = new EditBox(font, x, y, 206, 20, T.of("Name"));
         name.setMaxLength(40);
         name.setValue(typed != null ? typed : T.of(draft.name).getString());
@@ -95,7 +99,7 @@ final class Panel extends Screen {
         Mode m = draft.service.mode;
         var state = T.of(MODES[m.ordinal()]).withStyle(m == Mode.OPEN ? ChatFormatting.GREEN : m == Mode.SLOWED ? ChatFormatting.YELLOW : ChatFormatting.RED);
         button(x + 210, y, 100, state, () -> draft.service.mode = Mode.values()[step(m.ordinal(), MODES.length)]);
-        y += 24;
+        y += ROW;
         for (int k = 0; k < 2; k++) {
             int to = k;
             var tab = addRenderableWidget(Button.builder(T.of(k == 0 ? "Vehicles" : "Operation"), b -> {
@@ -105,55 +109,102 @@ final class Panel extends Screen {
             tab.active = page != k;
         }
         if (page == 0) {
-            vehicles(x, y + 24);
+            vehicles(x, y + ROW);
         } else {
-            operation(x, y + 24);
+            operation(x, y + ROW);
         }
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 60, height / 2 + 92, 120, 20).build());
     }
 
     static final String[] MODES = {"Open", "Slowed down", "Closed", "Maintenance"};
 
+    /** The large sorts of lifts, each with its models. */
+    private enum Sort {
+        CARPET("Carpet"), DRAG("Drag lift"), CHAIR("Chairlift"), GONDOLA("Gondola"), CABLE_CAR("Cable car"), RAIL("Railway");
+
+        final String label;
+
+        Sort(String label) {
+            this.label = label;
+        }
+
+        static Sort of(LiftKind k) {
+            return switch (k.family) {
+                case BELT -> CARPET;
+                case TOW -> DRAG;
+                case CHAIR -> CHAIR;
+                case RAIL -> RAIL;
+                case CABIN -> k == LiftKind.CABLE_CAR ? CABLE_CAR : GONDOLA;
+            };
+        }
+
+        List<LiftKind> models() {
+            return java.util.Arrays.stream(LiftKind.values()).filter(k -> of(k) == this).toList();
+        }
+    }
+
+    private void become(LiftKind k) {
+        draft.kind = k;
+        draft.seats = k.usualSeats();
+        draft.gap = k.usualGap();
+        draft.speed = k.speed * 1.4;
+        draft.cover = false;
+    }
+
     private void vehicles(int x, int y) {
         LiftKind kind = draft.kind;
-        button(x, y, 152, T.of(kind.label), () -> {
-            var all = LiftKind.values();
-            draft.kind = all[step(kind.ordinal(), all.length)];
-            draft.seats = draft.kind.usualSeats();
-            draft.gap = draft.kind.usualGap();
-            draft.speed = draft.kind.speed * 1.4;
-            draft.cover = false;
-        });
-        button(x + 158, y, 20, Component.literal("−"), () -> draft.seats -= kind.step).active = draft.seats > kind.min;
+        Sort sort = Sort.of(kind);
+        List<LiftKind> models = sort.models();
+        // The stations of a kit suit its vehicles alone.
+        button(x, y, 152, line("Type", sort.label), () -> become(Sort.values()[step(sort.ordinal(), Sort.values().length)].models().getFirst())).active = !draft.kit;
+        button(x + 158, y, 152, T.of(kind.label), () -> become(models.get(step(models.indexOf(kind), models.size())))).active = !draft.kit && models.size() > 1;
+        y += ROW;
+        button(x, y, 20, Component.literal("−"), () -> draft.seats -= kind.step).active = !draft.kit && draft.seats > kind.min;
         var seats = addRenderableWidget(Button.builder(T.of("%s places", draft.seats), b -> {
-        }).bounds(x + 180, y, 108, 20).build());
+        }).bounds(x + 22, y, 108, 20).build());
         seats.active = false;
-        button(x + 290, y, 20, Component.literal("+"), () -> draft.seats += kind.step).active = draft.seats < kind.max;
-        y += 24;
-        button(x, y, 152, line("Colour", Component.translatable("color.minecraft." + DyeColor.byId(draft.color))), () -> draft.color = step(draft.color, 16));
+        button(x + 132, y, 20, Component.literal("+"), () -> draft.seats += kind.step).active = !draft.kit && draft.seats < kind.max;
+        button(x + 158, y, 152, line("Colour", Component.translatable("color.minecraft." + DyeColor.byId(draft.color))), () -> draft.color = step(draft.color, 16));
+        y += ROW;
         String option = kind.family == LiftKind.Family.CHAIR ? "Bubble" : kind == LiftKind.CARPET ? "Gallery" : kind == LiftKind.FUNICULAR ? "Double track" : null;
-        if (option != null) {
-            button(x + 158, y, 152, line(option, draft.cover ? "Yes" : "No"), () -> draft.cover = !draft.cover);
+        if (kind == LiftKind.CABLE_CAR) {
+            button(x, y, 152, T.of(draft.cover ? "One large cabin" : "Two large cabins"), () -> draft.cover = !draft.cover);
+        } else if (option != null) {
+            button(x, y, 152, line(option, draft.cover ? "Yes" : "No"), () -> draft.cover = !draft.cover);
         } else {
-            button(x + 158, y, 152, line("Doors", Ropeway.DOORS[draft.doors]), () -> draft.doors = step(draft.doors, Ropeway.DOORS.length)).active = kind.closed();
+            button(x, y, 152, line("Doors", Ropeway.DOORS[draft.doors]), () -> draft.doors = step(draft.doors, Ropeway.DOORS.length)).active = kind.closed();
         }
-        y += 24;
-        addRenderableWidget(new Slide(x, y, "Speed: %s m/s", kind.speed * .4, kind.limit, draft.speed, 20, v -> draft.speed = v));
+        addRenderableWidget(new Slide(x + 158, y, "Speed: %s m/s", kind.speed * .4, kind.limit, draft.speed, 20, v -> draft.speed = v));
+        y += ROW;
         boolean pulsed = kind.motion == LiftKind.Motion.PULSED;
-        var gap = pulsed ? new Slide(x + 158, y, "Cabins in a group: %s", 2, 8, 640 / draft.gap, 1, v -> draft.gap = 640 / Math.round(v))
-                : new Slide(x + 158, y, "Spacing: %s m", draft.leastGap(), Math.max(draft.leastGap() + 1, 150), draft.gap, 1, v -> draft.gap = v);
+        var gap = pulsed ? new Slide(x, y, "Cabins in a group: %s", 2, 8, 640 / draft.gap, 1, v -> draft.gap = 640 / Math.round(v))
+                : new Slide(x, y, "Spacing: %s m", draft.leastGap(), Math.max(draft.leastGap() + 1, 150), draft.gap, 1, v -> draft.gap = v);
         gap.active = kind.loop() || kind == LiftKind.CARPET;
         addRenderableWidget(gap);
+        if (draft.kit) {
+            addRenderableWidget(Button.builder(T.of(sure ? "Click again to take it down" : "Take the lift down").withStyle(ChatFormatting.RED), b -> {
+                if (!sure) {
+                    sure = true;
+                    rebuildWidgets();
+                    return;
+                }
+                var buf = Wire.sheet();
+                buf.writeBlockPos(id);
+                Wire.ask(LiftKit.DISMANTLE, buf);
+                asked = -1;
+                onClose();
+            }).bounds(x + 158, y, 152, 20).build());
+        }
     }
 
     private void operation(int x, int y) {
         LiftService s = draft.service;
         addRenderableWidget(new Slide(x, y, "Opens at %s h", 0, 24, s.opens, 1, v -> s.opens = (int) Math.round(v)));
         addRenderableWidget(new Slide(x + 158, y, "Closes at %s h", 0, 24, s.closes, 1, v -> s.closes = (int) Math.round(v)));
-        y += 24;
+        y += ROW;
         addRenderableWidget(new Slide(x, y, "Wind limit: %s km/h", 0, 150, s.wind, 1, v -> s.wind = (int) Math.round(v)));
         addRenderableWidget(new Slide(x + 158, y, "Seats offered: %s", 10, 100, s.flow, 1, v -> s.flow = (int) Math.round(v)));
-        y += 24;
+        y += ROW;
         button(x, y, 152, line("Backup engine", s.backup ? "Yes" : "No"), () -> s.backup = !s.backup);
         List<Integer> middle = new ArrayList<>();
         for (int k = 1; k < draft.heads.length - 1; k++) {
@@ -162,7 +213,7 @@ final class Panel extends Screen {
             }
         }
         middle.add(0);
-        var sections = button(x, y + 24, 152, line("In service", s.last == 0 ? "The whole line" : T.pack("Up to station %s", middle.indexOf(s.last) + 1)),
+        var sections = button(x, y + ROW, 152, line("In service", s.last == 0 ? "The whole line" : T.pack("Up to station %s", middle.indexOf(s.last) + 1)),
                 () -> s.last = middle.get(step(Math.max(0, middle.indexOf(s.last)), middle.size())));
         sections.active = middle.size() > 1;
         // The common choices; anything finer is a matter of commands.
@@ -173,7 +224,7 @@ final class Panel extends Screen {
             set = sets[k] == s.passes ? k : set;
         }
         int now = set;
-        button(x + 158, y + 24, 152, line("Passes", names[set]), () -> s.passes = sets[step(now, sets.length)]);
+        button(x + 158, y + ROW, 152, line("Passes", names[set]), () -> s.passes = sets[step(now, sets.length)]);
         button(x + 158, y, 152, line("Wind limit", s.wind == 0 ? "None" : "Usual"), () -> s.wind = s.wind == 0 ? draft.kind.wind : 0);
     }
 
@@ -227,11 +278,11 @@ final class Panel extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g) {
         super.extractRenderState(g);
         int mx = g.mouseX(), my = g.mouseY();
-        Ink.centred(g, font, title, width / 2, height / 2 - 112, 0xffffff);
-        int x = width / 2 - 150, y = height / 2 + (page == 0 ? 28 : 44);
+        Ink.centred(g, font, title, width / 2, height / 2 - 117, 0xffffff);
+        int x = width / 2 - 150, y = height / 2 + 32;
         for (Component c : page == 0 ? facts() : facts().subList(2, facts().size() - 1)) {
             Ink.text(g, font, c, x, y, 0xd8e8f4);
-            y += 12;
+            y += 11;
         }
     }
 

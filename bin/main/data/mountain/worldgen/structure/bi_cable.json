@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "bi_cable",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

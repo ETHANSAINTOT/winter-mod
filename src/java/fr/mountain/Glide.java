@@ -81,6 +81,9 @@ public final class Glide implements Ride.RideDisplay {
                 SkiPass.today = SkiPass.today(Minecraft.getInstance().level);
             }
             Minecraft mc = Minecraft.getInstance();
+            if (mc.level != null && mc.player != null) {
+                Weather.look(mc.level, mc.player.getX(), mc.player.getZ());
+            }
             Atmosphere.tick(mc);
             GhostView.tick(mc);
             if (mc.player != null && !mc.isPaused()) {
@@ -98,6 +101,10 @@ public final class Glide implements Ride.RideDisplay {
             Settings.rules = Settings.server;
             if (!Minecraft.getInstance().hasSingleplayerServer()) {
                 Weather.forced = null;
+                Weather.still = Long.MIN_VALUE;
+                Weather.hide();
+                Zones.client.orders.clear();
+                Zones.version++;
             }
         });
         game.addListener(SubmitCustomGeometryEvent.class, e -> {
@@ -133,6 +140,9 @@ public final class Glide implements Ride.RideDisplay {
         EventBoard.open = ContestScreen::open;
         SkiPass.shop = p -> show(new TicketScreen(p));
         Plan.Leaflet.open = p -> Poster.open();
+        GuideBook.screen = () -> show(new GuideScreen());
+        Zones.screen = p -> show(new WeatherScreen());
+        LiftKit.screen = p -> show(new KitScreen(p.getMainHandItem().getItem() instanceof LiftKit.Kit ? p.getMainHandItem() : p.getOffhandItem()));
         Support.panel = ControlDesk.open = w -> show(new Panel(w));
         hear();
     }
@@ -150,13 +160,17 @@ public final class Glide implements Ride.RideDisplay {
         Wire.onClient(Mountain.RULES, (mc, buf) -> {
             String s = buf.readUtf();
             int sky = buf.readByte();
+            long still = buf.readLong();
             mc.execute(() -> {
                 if (!mc.hasSingleplayerServer()) {
                     Settings.rules = Settings.decode(s);
                     Weather.forced = sky < 0 ? null : Weather.Sky.values()[sky];
+                    Weather.still = still;
+                    Zones.version++;
                 }
             });
         });
+        Wire.onClient(Zones.PACKET, (mc, buf) -> mc.execute(Zones.received(buf)));
         Wire.onClient(SnowCover.PACKET, (mc, buf) -> mc.execute(SnowCover.received(buf)));
         Wire.onClient(ControlRoom.TELL, (mc, buf) -> {
             var t = buf.readNbt();

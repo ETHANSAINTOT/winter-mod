@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "mountain:item/wetsuit_trousers"
- }
-}

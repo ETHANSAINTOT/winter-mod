@@ -79,20 +79,20 @@ final class Snow {
         }
         BlockPos p = BlockPos.containing(x, y, z);
         SnowCover cover = SnowCover.of(l);
-        Weather.State s = Weather.at(l);
+        Weather.State s = Weather.at(l, x, z);
         double hour = Weather.hour(l), warmth = Weather.warmth(l, p);
         // The light of the day, stronger on the slopes that fall away to the south.
         double light = Math.max(0, Math.sin((hour - 6) / 12 * Math.PI)) * (1 - s.rain()) * (1 - .5 * s.fog());
         double sun = Math.max(-1, Math.min(1, -south * 1.8 + .15)) * light;
         // The wind strips one side of a ridge and loads the other.
-        double a = Weather.heading(l), lee = -(east * Math.cos(a) + south * Math.sin(a));
+        double a = Weather.heading(l, x, z), lee = -(east * Math.cos(a) + south * Math.sin(a));
         double fresh = cover.fresh(l, p.getX(), p.getZ(), run);
         if (!run && s.wind() > 40) {
             fresh *= 1 + Math.max(-.7, Math.min(.7, lee * 1.4));
         }
         double wear = Math.min(100, cover.wear(l, p.getX(), p.getZ()) + (run ? crowd(l, p.getX(), p.getZ(), hour) : 0));
         double air = Weather.temperature(y, warmth, hour, s), noon = Weather.temperature(y, warmth, 14, s);
-        return judge(new Look(run, air, noon, sun, hour, fresh, wear, Math.hypot(east, south), Weather.wind(l, y), s.rain() > .3));
+        return judge(new Look(run, air, noon, sun, hour, fresh, wear, Math.hypot(east, south), Weather.wind(l, x, y, z), s.rain() > .3));
     }
 
     /** Has a machine smoothed this snow: on a run, after a groomer, or on the apron of a station? */

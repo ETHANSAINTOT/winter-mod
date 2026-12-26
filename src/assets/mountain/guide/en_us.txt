@@ -1,0 +1,175 @@
+# pass|Welcome
+Mountain adds a whole alpine world: resorts, ski lifts, living snow, weather by zone and some twenty sports. One block is one metre.
+== First steps
+- pass | Mountain pass: right-click to leave for the mountains, right-click to come back. Sneak + right-click picks another resort.
+- skis | Right-click the ground to put your gear down, right-click it to get on, sneak to get off. Sneak + right-click packs it away.
+- lift_kit | Lift kit: your first lift in two clicks.
+- weather_tablet | Weather tablet: changes the weather of the zone you are in.
+! Everything uses your usual keys: movement, jump, sprint.
+== Where to go next
+To play in your normal world, open the chapter “In the overworld”. To craft something, the last chapter draws every recipe.
+# altimeter|World and snow
+From the sea bed at −128 m to the Roof of the World at 5,550 m. The seed decides everything: coasts, ranges, biomes, resorts and runs.
+== Snow follows the altitude
+/ Below 1,200 m | Never any snow
+/ 1,200 to 3,200 m | By region: winter, summer, or a spring thaw
+/ Above 3,200 m | Always, except on cliffs
+Above 3,500 m, wear an oxygen mask.
+== The resorts
+Villages stand between 1,200 and 3,800 m, often near 2,150 m. Winter: beginners, family, nordic, ski, freestyle, freeride, glacier. Summer: hiking, bike park, white water.
+A winter resort and a summer resort are always far apart: a region keeps its season over thousands of blocks.
+Stadiums, luges, zip lines and crags are joined to the village: a lift or a path goes up, a run comes back down. Follow the “Way to” signs.
+# resort_map|Finding your way
+- resort_map | Resort map: runs, lifts, trails and villages. Print it on a map or as a poster.
+- phone | Phone: map, lifts, runs, route, weather, webcams, friends, and a call to the patrol.
+- altimeter | Altimeter: altitude and landmarks around you.
+- terminal | Information terminal, in the villages.
+== Commands
+/ \mountain around | The resorts around you
+/ \mountain locate <place> | The nearest place, clickable
+/ \mountain lifts | The lifts and their state
+/ \mountain map | Prints the map of the resort
+/ \locate biome mountain:<biome> | Finds a landscape
+# lift_kit|The lift kit
+The kit builds everything: stations, pylons, cable and vehicles. It works in the mountains and in the overworld alike.
+== In three steps
+/ 1 | Click in the air: choose the lift, its places and its colour
+/ 2 | Click the ground: the first station
+/ 3 | Click the ground further on: the second station. The line is shown before it is built
+Sneak + click starts again. In survival the kit is used up.
+== Which lift?
+- boarding_mat | Carpet: short, for beginners. Gentle slope.
+- skis | Drag lift: the cheapest, stays on the ground. Its track is levelled by itself.
+- lift_gate | Chairlift, 2 to 10 places: good for everything.
+- bullwheel | Gondola, 4 to 16 places: sheltered, for long lines.
+- drive_unit | Cable car: one or two very large cabins, to climb very high or cross to another valley.
+! When a line is refused, the message says why: too short, too steep, or a building in the way. Move the station a few blocks.
+== Taking it down
+Right-click a big wheel or the desk in the cabin, then “Take the lift down”. The ground comes back as it was.
+# control_desk|Settings and riding
+Right-click a big wheel, or the desk: the panel sets places, colour, spacing, speed, opening hours, wind limit and garage.
+== Getting on
+- boarding_mat | Chairlift, drag lift and carpet: keep your skis on, move onto the boarding mat, the chair takes you.
+- lift_gate | Cabin: walk in through the doors. Your skis are put away by themselves.
+Sneak to jump off. A protection prevents a deadly fall.
+== It stopped?
+/ Wind | Every lift has its limit; the tablet can calm the wind
+/ Storm | Cables stop
+/ Obstacle | A block is in the way: click the wheel to learn where
+/ Redstone | A signal on a wheel stops it
+== Server options
+- lift_pass | “passes”: the gates ask for a pass, sold for emeralds at the ticket machine.
+- toolbox | “breakdowns”: wear and failures, mended with the toolbox and iron nuggets.
+# haul_cable|Lifts piece by piece
+To decide every detail, build it all by hand. The kit stays simpler.
+/ 1 | A bullwheel at each end, on any structure you like
+/ 2 | Pylon heads on top of the pillars
+/ 3 | The haul cable: click the first wheel, every support, then the last wheel
+- bullwheel | Bullwheel: the start and the end.
+- pylon_tube | Pylon tube: goes as high as you want.
+- pylon_head | Pylon head: carries the cable.
+- compression_head | Compression head: holds the cable down in a hollow.
+- station_wheel | Guide wheels: a station in the middle, where the line can turn.
+- boarding_mat | Boarding mat: where people get on.
+! 96 supports at most. Put snow on the ground in the stations people reach on skis.
+# weather_tablet|Weather and tablet
+The world is cut into zones, one around each resort. Each has its own weather, which melts into the next one.
+== The weather tablet
+Right-click: on the left, the weather of your zone and its forecast. On the right, your settings. “Zones around” shows the map.
+/ 1 | Pick one of the fourteen skies
+/ 2 | Adjust rain, thunder, wind, direction, gusts, temperature, fog, sea of clouds
+/ 3 | Pick how long it lasts, then “Change the weather here”
+The new weather settles in within seconds, for everybody in the zone. “Back to the forecast” hands it back to the mod.
+! Everybody can use it. A server can keep it for operators with “sharedWeather”.
+== What the weather changes
+Wind closes lifts and pushes paragliders. Fresh snow piles up zone by zone and loads the slopes. Cold lets the snow guns run.
+/ \mountain bulletin | Weather, wind, snow and avalanches
+/ \mountain snow | The state of the snow under your feet
+/ \mountain weather <sky> | The same weather everywhere (operators); “auto” to stop it
+# snowboard|Winter sports
+== Skis and snowboard
+/ Forward, back | Push, brake
+/ Left, right | Turn; in the air, spin
+/ Jump | Hold, then let go; in the air, hold to grab
+/ Sprint | Tuck for speed
+- powder_skis | Powder, piste, slalom, giant slalom, speed, jumping, freestyle, nordic and touring: a pair for every practice.
+- sled | Sled: push, steer, and sprint to lie down.
+- coaster_desk | Sled on rails: click the desk, forward to speed up, back to brake.
+- axes | Ice climbing: axes in hand, against the ice.
+== The stadiums
+Slalom, boardercross, half-pipe, big air, snowpark, speed skiing: a chairlift climbs above the starts, and every finish comes back down to the village.
+- biathlon_rifle | Biathlon: ski to the range, stand still a moment, then shoot.
+# paraglider|Summer sports
+- paraglider | Paraglider: run and jump from a take-off. Back brakes, sprint spirals down. Warm air and wind on the slopes lift you.
+- wingsuit | Wingsuit: jump off a cliff, steer with your eyes, jump to open the parachute.
+- raft | Raft: up to four people, forward paddles.
+- harness | Canyoning and abseiling: right-click the anchor, then go down the rope.
+- climbing_shoes | Climbing: right-click the belay at the foot of a route. Holds of one colour make the route. Hold jump and let go in the green for a dyno.
+- downhill_bike | Mountain bike: from the top of the dirt trails down to the village.
+- zipline_harness | Zip line: click the desk on the platform, at the top. Sprint to tuck, back to brake.
+# snowmobile|Machines
+Machines run on fuel: click them with a jerrycan or coal.
+- snowmobile | Snowmobile: throttle, brake, small hop.
+- groomer | Groomer: jump for the tiller, sprint for the blade. It makes real runs.
+- snowplough | Snowplough: jump for the plough.
+- quad | Quad, shuttle and maintenance truck.
+- helicopter | Helicopter: jump climbs, sprint descends. Land it on a helipad.
+- jerrycan | Jerrycan: fill it up.
+# event_board|Contests
+- event_board | Event board: slalom, giant slalom, downhill, cross, slopestyle, jumping, speed, biathlon, luge, mountain bike, freeride. Your best run comes down beside you.
+/ \logbook | Your points by sport and your level
+== Make your own course
+/ 1 | Put down a start, some gates and a finish
+/ 2 | With the course wand, click them in order
+/ 3 | Cross the start: the clock runs
+- wand | Course wand: 64 gates at most.
+- red_gate | Red: pass on the right. Blue: pass on the left. A missed gate costs 2 seconds.
+- direction_board | Run sign: hold it and type \piste red 12 Les Chamois
+# transceiver|Avalanches
+Off the runs, a steep loaded slope can let go. Read the bulletin: at 4 out of 5, stay on the open runs.
+- transceiver | Transceiver, probe and shovel: always take all three to look for someone under the snow.
+- phone | Phone: calls the patrol.
+- avalanche_charge | Avalanche charge and exploder: bring the slope down before the skiers come.
+- evacuation_sled | Evacuation sled and rescue snowmobile: one place is kept for the injured person.
+# minecraft:grass_block|In the overworld
+Almost everything works in your normal world. Here is how to make your own resort there.
+== 1. The lift
+Take a lift kit and click the ground in two places. It follows the terrain and cuts the trees in its way.
+== 2. The snow
+- weather_tablet | On the tablet, pick “Snowfall”, “Light snow”, “Whiteout” or “Blizzard”: it really snows, even on plains, and the snow stays on the ground. A zone is 1,024 blocks wide.
+- snow_gun | Snow gun and snow lance: they run when it is cold. Lower the temperature on the tablet: they start below −1.5 °C.
+== 3. The run
+- corduroy | Groomed snow, as a block or a layer: the best glide. The groomer makes it as it drives.
+- piste_marker | Markers, stakes, nets and signs line the run.
+- rail | Rails, gates, start and finish: a snowpark or a slalom, with its clock.
+Skis also glide on the snow and the ice of the normal game.
+== 4. The buildings
+/ \mountain build <building> | Builds in front of you, door on your side: chalet, hut, chapel, igloo, castle, garage, helipad… (operators)
+/ \mountain build undo | Takes the last one down
+Every decoration block can be placed anywhere: roofs, balconies, benches, lamps.
+== 5. The rest
+Machines, paraglider, wingsuit, climbing with holds and a belay, bikes and the phone work everywhere.
+== Only in the mountains
+Avalanches, snow that changes, the contests of the resorts, ready-made rail sleds and zip lines.
+! A useful command: \execute in mountain:world run tp @s 0 1600 0 takes you to the mountains without a pass (operators).
+# snowy_roof|Decoration
+- snowy_roof | Roofs and ridges: snowy, slate, tiles, stone.
+- savoyard_balcony | Savoyard balcony, shutters, cladding, chimney.
+- bench | Benches, tables, deck chairs, parasols, brazier, bins.
+- street_lamp | Lamps, railings, walkways and stairs.
+- ski_rack | Ski racks and lockers.
+- shop_sign | Shop sign: click it with an item renamed on an anvil to write on it.
+- windsock | Windsock and anemometer: they follow the wind. The anemometer talks to redstone.
+- helipad | Helipad: in the mountains, a click offers a flight to the summits.
+- maker | Sign workshop.
+# control_room|Settings
+== Files
+/ config\mountain-server.json | Rules: weather, snow, avalanches, passes, breakdowns, fuel, rights
+/ config\mountain-client.json | Display: distances, fog, particles
+== Useful commands
+/ \mountainview modest | Lighter graphics
+/ \mountain pregen resort | Prepares the resort in advance
+/ \mountain inspect | Looks for what blocks the lifts
+/ \mountain building <kind> | Where this building is in the resort
+/ \mountain reload | Reads the server rules again
+! A world made with this mod must always be opened with it.

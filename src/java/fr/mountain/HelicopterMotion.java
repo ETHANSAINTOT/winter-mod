@@ -38,7 +38,7 @@ final class HelicopterMotion extends Motion {
         Vec3 nose = Ride.heading(ride.getYRot(), 0);
         double pull = ground || rotor < .8 ? 0 : ride.forward ? machine.power() : ride.back ? -machine.power() * .5 : 0;
         speed = speed.add(nose.scale(pull)).scale(ground ? .8 : ride.forward ? .9885 : .97);
-        double wind = Weather.wind(ride.level(), y), a = Weather.heading(ride.level());
+        double wind = Weather.wind(ride.level(), ride.position()), a = Weather.heading(ride.level(), ride.blockPosition());
         if (!ground && wind > 25) {
             double push = (wind - 25) * .00005, rough = Math.max(0, wind - 50) * .0006;
             speed = speed.add(Math.cos(a) * push, 0, Math.sin(a) * push);

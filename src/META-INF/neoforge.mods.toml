@@ -4,7 +4,7 @@ license = "All Rights Reserved"
 
 [[mods]]
 modId = "mountain"
-version = "5.0.0"
+version = "5.1.0"
 displayName = "Mountain"
 description = "A whole mountain world from the sea floor to 5,550 m: winter and summer resorts, lifts to build and ride, skiing, canyoning, rafting, climbing and flying."
 

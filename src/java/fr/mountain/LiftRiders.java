@@ -48,11 +48,12 @@ final class LiftRiders {
         }
         BlockPos at = p.blockPosition();
         boolean mat = l.getBlockState(at).is(Mountain.mat) || l.getBlockState(at.below()).is(Mountain.mat);
-        if (!mat || p.isShiftKeyDown() || l.getGameTime() % 4 != 0) {
+        boolean walks = !mat && p.onGround() && p.getLastClientInput().forward();
+        if (!mat && !walks || p.isShiftKeyDown() || l.getGameTime() % 4 != 0) {
             return;
         }
-        LiftGates.Place near = LiftGates.nearest(p, 5);
-        if (near == null) {
+        LiftGates.Place near = LiftGates.nearest(p, mat ? 5 : 14);
+        if (near == null || walks && !LiftGates.within(p, near)) {
             return;
         }
         if (near.lift().halt != Halt.NONE) {

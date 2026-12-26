@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CIC",
+  "IRI",
+  "PPP"
+ ],
+ "key": {
+  "C": "minecraft:iron_chain",
+  "I": "minecraft:iron_block",
+  "R": "minecraft:redstone_block",
+  "P": "#minecraft:planks"
+ },
+ "result": {
+  "id": "mountain:lift_kit"
+ }
+}

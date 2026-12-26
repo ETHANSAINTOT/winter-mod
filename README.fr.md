@@ -1,8 +1,8 @@
-# Mountain 5.0
+# Mountain 5.1
 
 *English version: [README.md](README.md)*
 
-Un monde de montagne entier pour Minecraft Java 26.4.1 (NeoForge), du fond marin à −128 m jusqu’aux sommets à 5 550 m. Un bloc vaut un mètre. Des stations, dix-huit sortes de remontées à construire soi-même, une météo et une neige qui changent, et une vingtaine de sports.
+Un monde de montagne entier pour Minecraft Java 26.4.1 (NeoForge), du fond marin à −128 m jusqu’aux sommets à 5 550 m. Un bloc vaut un mètre. Des stations, dix-huit sortes de remontées à construire soi-même, une météo réglable zone par zone, une neige qui change, et une vingtaine de sports.
 
 Le mod est en anglais ; si ton jeu est réglé en français, tout passe en français, pancartes et panneaux compris.
 
@@ -10,17 +10,19 @@ Le mod est en anglais ; si ton jeu est réglé en français, tout passe en fran�
 
 Dans le dossier `mods` d’une instance **NeoForge 26.4.1** (client, et serveur en réseau), mets un seul fichier :
 
-- `out/mountain-neoforge-26.4.1-5.0.0.jar`
+- `out/mountain-neoforge-26.4.1-5.1.0.jar`
 
 Il faut **NeoForge 26.4.1.5-beta ou plus récent**, et aucun autre mod : ni MTR, ni API.
 
-**Commence un nouveau monde.** La version 5 change de jeu, de chargeur et de relief : un monde de la 4.0 ne s’ouvrira pas correctement. À la première réouverture d’un monde, le jeu avertit que la dimension est « expérimentale » ; c’est normal, et il ne le redit plus.
+**Commence un nouveau monde.** La 5.1 redessine les stations et leurs remontées : dans un monde de la 5.0, les zones déjà visitées ne se raccorderont pas aux nouvelles. Un monde de la 4.0 ne s’ouvrira pas correctement. À la première réouverture d’un monde, le jeu avertit que la dimension est « expérimentale » ; c’est normal, et il ne le redit plus.
 
 ## Démarrer
 
 1. Fabrique un **Forfait montagne**. Clic droit : tu arrives au village de la première station, sur un plateau à environ 1 500 m quelle que soit la graine. Nouveau clic droit depuis là-haut : retour. Maj + clic droit : choisir une autre station.
 2. **Clic droit au sol** pour poser ton matériel, **clic droit dessus** pour monter, **Maj** pour descendre. Maj + clic droit le range.
 3. Tout utilise tes touches habituelles : déplacement, saut et sprint.
+
+Un **livret** t’est donné à ta première connexion. Il explique tout le mod, en français et en anglais (bouton en haut à droite), et dessine toutes les recettes.
 
 `/logbook` affiche tes points par sport et ton niveau. Chaque niveau rapporte des émeraudes.
 
@@ -66,7 +68,25 @@ Il y a 66 biomes : mélèzes, landes à myrtilles, plateaux de lavande, lacs gel
 
 ## Remontées
 
-### Construire la tienne
+### La construire avec le kit
+
+Le **Kit de remontée** construit tout seul gares, pylônes, câble et véhicules, en montagne comme dans l’overworld.
+
+1. **Clic dans le vide** : choisis la famille, le modèle, les places et la couleur.
+2. **Clic au sol** : la première gare.
+3. **Clic au sol plus loin** : la seconde gare. Le tracé s’affiche avant de construire.
+
+| Famille | Places | Pour quoi faire |
+| --- | --- | --- |
+| Tapis | — | Débuter, sur une pente douce |
+| Téléski (tire-fesses) | 1 ou 2 | Le moins cher ; la piste de montée est aplanie toute seule |
+| Télésiège | 2 à 10 | La remontée passe-partout |
+| Télécabine | 4 à 16 | À l’abri, sur de longues lignes |
+| Téléphérique | 20 à 200 | Une ou deux très grandes cabines, pour monter très haut ou changer de vallée |
+
+Si le tracé est refusé, le message dit pourquoi. **Clic droit sur une grande roue ou sur le pupitre** pour régler la remontée ou la démonter : le terrain redevient comme avant. Si le jeu se ferme pendant le chantier, le terrain est remis en état et le kit rendu.
+
+### La construire pièce par pièce
 
 1. Pose une **Poulie motrice** à chaque bout, sur la structure de ton choix : le mod n’impose aucun bâtiment.
 2. Pose des **Têtes de pylône** entre les deux, au sommet de n’importe quel pilier : le **Tube de pylône** monte aussi haut que tu veux. La **Tête de pylône en compression** retient le câble par le dessus, dans un creux. 96 appuis au plus.
@@ -99,7 +119,7 @@ Seuls la personne qui a posé la remontée, son équipe et les opérateurs peuve
 ### Monter et descendre
 
 - **Télésiège, téléski, tapis** : garde tes skis, avance sur le **Tapis d’embarquement**, le siège te prend.
-- **Cabine** : tes skis se rangent quand ta place est sûre, et tu descends du côté des portes.
+- **Cabine** : entre en marchant par les portes ouvertes, ou clique le portillon. Tes skis se rangent quand ta place est sûre, et tu descends du côté des portes.
 - **Portillon** : il te donne un numéro dans la file, par gare et par sens.
 - **Maj** pour sauter. Au-dessus du vide, une protection évite la chute mortelle.
 - Un obstacle sur la ligne ou un signal de redstone sur une poulie **arrête la remontée**.
@@ -113,7 +133,7 @@ Deux options du serveur, éteintes au départ :
 
 ### Pour Minecraft Transit Railway
 
-Le mod n’utilise plus MTR. Les véhicules créés pour lui sont dans un pack de ressources à part : `out/mountain-mtr-cable-cars-5.0.0.zip`.
+Le mod n’utilise plus MTR. Les véhicules créés pour lui sont dans un pack de ressources à part : `out/mountain-mtr-cable-cars-5.1.0.zip`.
 
 Il se place dans le dossier `resourcepacks` d’un jeu **1.20.4 avec MTR 4**, sans ce mod. 72 véhicules s’ajoutent à la liste **cable car** du dépôt :
 
@@ -139,7 +159,7 @@ Les villages se trouvent entre 1 200 et 3 800 m, la moitié autour de 2 150 m.
 | Massif des eaux vives | Été | Canyons, rivières, falaises et sentiers |
 | Géant | Les deux | Une montagne immense, avec camps et refuges jusqu’au sommet |
 
-Pistes, canyons, rivières et sentiers mènent toujours quelque part : un village, une remontée, ou une sortie par un chemin ou une échelle.
+Pistes, canyons, rivières et sentiers mènent toujours quelque part : un village, une remontée, ou une sortie par un chemin ou une échelle. Stades, luges, tyroliennes et falaises ont une remontée ou un chemin pour y monter, et une piste ou un chemin qui redescend au village : suis les panneaux « Accès ».
 
 **Slalom.** Piquets rouges par la droite, bleus par la gauche. L’épaule peut les toucher. Une porte manquée coûte 2 secondes.
 
@@ -155,13 +175,17 @@ Pistes, canyons, rivières et sentiers mènent toujours quelque part : un villag
 
 ## Météo et neige
 
-Dix temps se succèdent, de la mer de nuages au blizzard. Le vent ferme les remontées, chacune à sa limite. La neige se tasse sous les passages, devient dure, glacée, lourde ou en bosses, et les stations dament la nuit. Hors piste, une pente raide et chargée peut partir : lis le **bulletin** avant.
+Le monde est découpé en zones : une autour de chaque station, et des carrés de 1 024 blocs ailleurs. Chaque zone a son propre temps, qui se fond dans celui de la voisine. Quatorze temps se succèdent, de la mer de nuages au blizzard.
+
+**Tablette météo.** Clic droit : tu vois le temps et les prévisions de ta zone, et tu les changes. Choisis un ciel, ajuste pluie, orage, vent, direction, rafales, température, brouillard et mer de nuages, puis la durée. Tout le monde peut s’en servir ; `sharedWeather: false` la réserve aux opérateurs. Elle marche aussi dans l’overworld, où un ciel de neige fait vraiment neiger et geler, même en plaine.
+
+Le vent ferme les remontées, chacune à sa limite. La neige se tasse sous les passages, devient dure, glacée, lourde ou en bosses, et les stations dament la nuit. Hors piste, une pente raide et chargée peut partir : lis le **bulletin** avant.
 
 | Commande | Effet |
 | --- | --- |
 | `/mountain bulletin` | Temps, vent, neige fraîche et danger d’avalanche |
 | `/mountain snow` | L’état de la neige sous tes pieds |
-| `/mountain weather <temps>` ou `auto` | Imposer un temps, ou rendre la main au mod (opérateurs) |
+| `/mountain weather <temps>` ou `auto` | Imposer un temps partout, ou rendre la main au mod et effacer les réglages des tablettes (opérateurs) |
 
 **Secours.** Prends un **détecteur**, une **sonde** et une **pelle** pour chercher quelqu’un sous la neige. Le **Téléphone de montagne** appelle les pisteurs, et montre plan, remontées, pistes, itinéraire, météo, webcams et amis. La **Charge de déclenchement** et l’**Exploseur** font partir une pente avant les skieurs.
 
@@ -192,11 +216,23 @@ Les canyons demandent un baudrier pour les rappels : clic droit sur le relais. P
 
 Pose un départ, des portes et une arrivée. Avec le **traceur**, clique-les dans l’ordre (64 portes au plus). Pour un panneau de piste, tiens un panneau de direction ou une pancarte en sapin et tape `/piste red 12 Les Chamois`.
 
+## Dans l’overworld
+
+| Élément | Comment |
+| --- | --- |
+| Remontée | Le kit, deux clics au sol |
+| Neige | La tablette météo, les canons et perches à neige quand il fait froid |
+| Piste | Neige damée, balises, filets, panneaux, portes, rails, départ et arrivée ; la dameuse travaille aussi |
+| Bâtiments | `/mountain build <bâtiment>` devant toi, `/mountain build undo` pour enlever le dernier (opérateurs) : `chalet`, `hut`, `chapel`, `igloo`, `castle`, `garage`, `helipad`… |
+| Sports et engins | Skis, luge, motoneige, parapente, wingsuit, VTT, escalade avec prises et assureur |
+
+Restent propres à la montagne : avalanches, neige qui se transforme, compétitions des stations, luge sur rails et tyroliennes.
+
 ## Réglages et performances
 
 | Fichier | Contenu |
 | --- | --- |
-| `config/mountain-server.json` | Météo, neige vivante, damage, avalanches, fatigue, fixations, forfaits, pannes, carburant, droits sur les remontées |
+| `config/mountain-server.json` | Météo (dont `sharedWeather`), livret au départ (`guideAtStart`), neige vivante, damage, avalanches, fatigue, fixations, forfaits, pannes, carburant, droits sur les remontées |
 | `config/mountain-client.json` | Distances d’affichage, balancement, brouillard, particules, fantômes, graphismes allégés |
 
 | Commande | Effet |
@@ -215,7 +251,7 @@ Pose un départ, des portes et une arrivée. Avec le **traceur**, clique-les dan
 - Pour dépasser y = 2031, le mod réorganise le codage des positions. En échange, **tous les mondes** sont limités à ±16,7 millions de blocs en X et Z au lieu de ±30 millions.
 - Un monde créé avec ce mod doit être ouvert avec ce mod.
 - Le premier chargement d’une zone neuve prend quelques secondes. `/mountain pregen` le fait à l’avance.
-- **Compatibilité** : la 5.0 n’a été essayée que seule, avec NeoForge. Les mods de rendu et d’optimisation ne sont pas testés. La dimension fait 5 888 blocs de haut : Distant Horizons risque de ne pas l’afficher.
+- **Compatibilité** : la 5.1 n’a été essayée que seule, avec NeoForge. Les mods de rendu et d’optimisation ne sont pas testés. La dimension fait 5 888 blocs de haut : Distant Horizons risque de ne pas l’afficher.
 
 ## Compiler
 
@@ -225,6 +261,9 @@ Pose un départ, des portes et une arrivée. Avec le **traceur**, clique-les dan
 
 `/` sépare les lignes et `·` est une case vide.
 
+- **Kit de remontée** × 1 — `CIC / IRI / PPP` où C = `iron_chain`, I = `iron_block`, R = `redstone_block`, P = `#planks`
+- **Tablette météo** × 1 — `CGC / GRG / CGC` où C = `copper_ingot`, G = `glass_pane`, R = `redstone`
+- **Livret de Mountain** × 1 — `book`, `snowball`
 - **Accélérateur** × 1 — `powered_rail`, `snowball`, `redstone`
 - **Altimètre et guide des Alpes** × 1 — `compass`, `copper_ingot`, `glass`
 - **Anémomètre** × 1 — `W·W / ·R· / ·I·` où W = `white_dye`, R = `redstone`, I = `iron_ingot`

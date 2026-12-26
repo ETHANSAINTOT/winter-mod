@@ -53,6 +53,10 @@ final class LiftClearance {
         };
         Set<BlockPos> seen = new HashSet<>();
         for (double q = from; q <= to && found.size() < LIMIT; q += .9) {
+            if (w.kind.motion == LiftKind.Motion.JIG_BACK && q > w.track.top && q < w.track.back) {
+                // The two cabins never go round: each keeps to its own track.
+                continue;
+            }
             Spot s = w.floor(0, q);
             if (!l.isLoaded(BlockPos.containing(s.x(), s.y(), s.z()))) {
                 unseen++;

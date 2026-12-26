@@ -14,6 +14,10 @@ final class Settings {
     static final class Server {
         /** Own weather of the mountain dimension, with its forecast. */
         boolean mountainWeather = true;
+        /** Everybody finds the booklet in their bag the first time. */
+        boolean guideAtStart = true;
+        /** Everybody holding a weather tablet may change the weather of a zone; otherwise operators only. */
+        boolean sharedWeather = true;
         /** Snow that changes with the weather, the hour and the skiers. */
         boolean livingSnow = true;
         /** The resorts groom their runs every night. */

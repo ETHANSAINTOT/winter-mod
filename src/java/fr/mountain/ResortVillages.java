@@ -210,8 +210,10 @@ final class ResortVillages {
     /** Walls to climb half-way up, clear of everything else. */
     private void crags(int f, double a, String[] titles, int most) {
         int n = 0;
-        for (double o : new double[] {-.62, -.05, .66, .2, -.25}) {
-            for (double t : new double[] {.7, .55, .42}) {
+        // First where the ground in front is even, then wherever there is room.
+        for (int pass = 0; pass < 15 * 3; pass++) {
+            double o = new double[] {-.62, -.05, .66, .2, -.25}[pass % 15 / 3], t = new double[] {.7, .55, .42}[pass % 3];
+            {
                 if (n >= most) {
                     break;
                 }
@@ -220,7 +222,18 @@ final class ResortVillages {
                 if (resort.draft.crowded(x, z, null, half + 16)) {
                     continue;
                 }
-                int y = (int) floor(resort.shape.broad(x, z));
+                double low = 1e9, up = -1e9, sum = 0;
+                for (int s = -1; s <= 1; s++) {
+                    double g = resort.shape.mount(x + Resort.DIR[f][0] * 8 - Resort.DIR[f][1] * half * s * .8,
+                        z + Resort.DIR[f][1] * 8 + Resort.DIR[f][0] * half * s * .8);
+                    low = min(low, g);
+                    up = max(up, g);
+                    sum += g / 3;
+                }
+                if (up - low > 12 + 14 * (pass / 15)) {
+                    continue;
+                }
+                int y = (int) floor(sum);
                 resort.crags.add(new Resort.Crag((int) floor(x), y, (int) floor(z), f, half, height, titles[n] + " • " + resort.name));
                 resort.structs
                     .add(new Resort.Struct("crag", (int) floor(x), y, (int) floor(z), f, resort.crags.size() - 1, titles[n], half + 4));

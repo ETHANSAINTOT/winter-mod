@@ -1,7 +1,0 @@
-{
- "type": "mountain:place",
- "place": "chalet",
- "biomes": [],
- "step": "surface_structures",
- "spawn_overrides": {}
-}

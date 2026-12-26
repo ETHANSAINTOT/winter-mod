@@ -23,6 +23,8 @@ public final class Ropeway {
     /** Which side of a cabin opens, seen by somebody looking the way it goes. */
     static final String[] DOORS = {"Right", "Left", "Both sides", "Front"};
     private static final int FORMAT = 2, GROUPS = 2;
+    /** From the middle of a mast to the nearest side of a vehicle. */
+    private static final double ROOM = 3;
 
     /** A place in a vehicle, in its own frame: to the right, up, forward. */
     record Seat(double right, double up, double forward, boolean backwards) {
@@ -34,7 +36,7 @@ public final class Ropeway {
     LiftKind kind = LiftKind.CHAIR;
     int seats = 4, color, doors;
     double gap = 26;
-    /** Bubble on the chairs, gallery over a carpet, second track of a funicular. */
+    /** Bubble on the chairs, gallery over a carpet, second track of a funicular, a single cabin on a cable car. */
     boolean cover;
     /** Cruising speed in blocks per tick. */
     double speed = LiftKind.CHAIR.speed;
@@ -42,6 +44,8 @@ public final class Ropeway {
     LiftService service = new LiftService();
     LiftService.Halt halt = LiftService.Halt.NONE;
     boolean powered, obstructed;
+    /** Built at once from a kit: its stations suit these vehicles alone, and it can be taken down in one go. */
+    boolean kit;
     LiftClock clock = new LiftClock();
     /** Number of the fleet: riders keep to the one they boarded while the next one leaves the garage. */
     int fleet;
@@ -118,7 +122,8 @@ public final class Ropeway {
             case TOW -> 3.2;
             case BELT, RAIL -> kind.family == LiftKind.Family.BELT ? -.05 : -.45;
             case CHAIR -> 3.1;
-            case CABIN -> kind == LiftKind.CABLE_CAR ? decks() == 2 ? 7.1 : 4.6 : kind == LiftKind.TRI_CABLE ? 4.2 : kind.rope == LiftKind.Rope.MONO ? 3.1 : 3.7;
+            // Whole blocks from one kind to the next: every wheel then sits at the same place in its block.
+            case CABIN -> kind == LiftKind.CABLE_CAR ? decks() == 2 ? 7.1 : 5.1 : kind.rope == LiftKind.Rope.MONO ? 3.1 : 4.1;
         };
     }
 
@@ -137,10 +142,11 @@ public final class Ropeway {
         speed = Math.max(kind.speed * .4, Math.min(kind.limit, speed));
         double half = width() / 2;
         gauge = switch (kind.family) {
-            case TOW -> 1.6;
+            case TOW -> 2.4;
             case BELT -> 0;
             case RAIL -> half + .5;
-            default -> Math.max(2.4, half + 1.15);
+            // Two blocks and a half of air between a mast and the side of the vehicles.
+            default -> half + ROOM;
         };
         double shortest = 1e9;
         for (int i = 1; i < heads.length; i++) {
@@ -152,7 +158,7 @@ public final class Ropeway {
         track = new LiftTrack(kind, heads, gauge, zone, cover);
         group = 1;
         switch (kind.motion) {
-            case JIG_BACK -> count = 2;
+            case JIG_BACK -> count = kind == LiftKind.CABLE_CAR && cover ? 1 : 2;
             case SHUTTLE -> count = 1;
             case PULSED -> {
                 gap = Math.max(80, Math.min(320, gap));
@@ -486,6 +492,7 @@ public final class Ropeway {
         n.putDouble("Gap", gap);
         n.putString("Name", name);
         n.putBoolean("Powered", powered);
+        n.putBoolean("Kit", kit);
         n.putBoolean("Obstructed", obstructed);
         n.putString("Halt", halt.name());
         n.put("Clock", clock.save());
@@ -523,6 +530,7 @@ public final class Ropeway {
         r.gap = n.getDoubleOr("Gap", 0);
         r.name = n.getStringOr("Name", "");
         r.powered = n.getBooleanOr("Powered", false);
+        r.kit = n.getBooleanOr("Kit", false);
         r.speed = n.getDoubleOr("Speed", 0);
         if (n.getIntOr("Format", 0) < 2) {
             // Lifts of version 3 kept the time itself; a bubble was a kind of door.
@@ -561,6 +569,7 @@ public final class Ropeway {
         out.speed = r.speed;
         out.name = r.name;
         out.powered = r.powered;
+        out.kit = r.kit;
         out.obstructed = r.obstructed;
         out.halt = r.halt;
         out.clock = r.clock;

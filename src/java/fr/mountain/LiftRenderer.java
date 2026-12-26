@@ -301,12 +301,14 @@ final class LiftRenderer {
                 pose.pushPose();
                 pose.translate(h.x(), h.y(), h.z());
                 if (h.role() == Role.END) {
-                    wheel(d);
+                    wheel(d, h);
                 }
-                pose.rotate(Axis.YP, (float) yaw);
-                if (h.role() == Role.STATION) {
+                pose.rotate(Axis.YP, (float) (k == n - 1 ? yaw + Math.PI : yaw));
+                if (h.role() == Role.END) {
+                    chassis(d, h);
+                } else if (h.role() == Role.STATION) {
                     guides(d);
-                } else if (h.role() != Role.END) {
+                } else {
                     arm(d, h.role() == Role.COMPRESSION, away < detail() * detail());
                 }
                 pose.popPose();
@@ -316,21 +318,57 @@ final class LiftRenderer {
             }
         }
 
-        private void wheel(Draw d) {
+        /** Distance from a point up to the first thing built above it, or down to what stands below; -1 when there is nothing within reach. */
+        private static double held(double x, double y, double z, int way, int reach) {
+            Level l = Minecraft.getInstance().level;
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+            int from = (int) Math.floor(way > 0 ? y + .3 : y - .3);
+            for (int k = 0; k < reach; k++) {
+                var s = l.getBlockState(p.set(Math.floor(x), from + way * k, Math.floor(z)));
+                if (!(s.getBlock() instanceof Support) && !s.getCollisionShape(l, p).isEmpty()) {
+                    return way > 0 ? Math.max(0, from + k - y) : Math.max(0, y - from + k - 1);
+                }
+            }
+            return -1;
+        }
+
+        /** The great wheel, its shaft between the post below and whatever is built above it. */
+        private void wheel(Draw d, Head h) {
             double rim = r.gauge - .12;
             boolean jig = !r.kind.loop();
             double turn = jig ? r.track.distance(Math.min(r.track.period, 0)) : spin(r.gauge);
+            double up = held(h.x(), h.y(), h.z(), 1, 12), down = held(h.x(), h.y(), h.z(), -1, up < 0 ? 12 : 3);
+            double high = up < 0 ? DECK : up, low = Math.max(0, down);
+            d.box(Blocks.CONCRETE.gray(), 0, (high - low) / 2, 0, .5, high + low + .02, .5);
+            d.box(Blocks.CONCRETE.lightGray(), 0, .34, 0, 1.3, .16, 1.3);
             pose.pushPose();
             pose.rotate(Axis.YP, (float) turn);
-            for (int q = 0; q < 16; q++) {
-                double a = q * Math.PI / 8;
-                d.tilt(q % 4 == 0 ? Blocks.CONCRETE.red() : Blocks.CONCRETE.yellow(), rim * Math.cos(a), 0, rim * Math.sin(a), .2, .26, rim * .41, 0, -Math.toDegrees(a), 0);
+            // One flat ring of twenty-four pieces, each a little longer than its share: no daylight between them.
+            int n = rim > 3 ? 24 : 16;
+            double piece = 2 * (rim + .14) * Math.tan(Math.PI / n) + .02;
+            for (int q = 0; q < n; q++) {
+                double a = q * 2 * Math.PI / n;
+                d.tilt(q % (n / 4) == 0 ? Blocks.CONCRETE.red() : Blocks.CONCRETE.yellow(), rim * Math.cos(a), 0, rim * Math.sin(a), .28, .3, piece, 0, -Math.toDegrees(a), 0);
             }
             for (int q = 0; q < 4; q++) {
-                d.tilt(Blocks.CONCRETE.gray(), 0, 0, 0, rim * 2, .12, .18, 0, q * 45, 0);
+                d.tilt(Blocks.CONCRETE.gray(), 0, 0, 0, rim * 2, .16, .24, 0, q * 45, 0);
             }
-            d.box(Blocks.IRON_BLOCK, 0, .1, 0, .7, .5, .7);
+            d.box(Blocks.CONCRETE.yellow(), 0, 0, 0, 1.1, .46, 1.1);
+            d.tilt(Blocks.CONCRETE.yellow(), 0, 0, 0, 1.1, .45, 1.1, 0, 45, 0);
             pose.popPose();
+        }
+
+        /** Height of the frame of a station over the cable, where no building carries it. */
+        private static final double DECK = .95;
+
+        /** Frame of an open station: a beam in the axis of the line, from which the rails and the wheel hang. */
+        private void chassis(Draw d, Head h) {
+            if (held(h.x(), h.y(), h.z(), 1, 12) >= 0) {
+                return;
+            }
+            double front = r.kind.motion == LiftKind.Motion.DETACHABLE || r.kind.motion == LiftKind.Motion.PULSED ? r.zone : r.gauge * .55, back = r.gauge * .55;
+            d.box(Blocks.CONCRETE.gray(), 0, DECK, (front - back) / 2, .6, .4, front + back);
+            d.box(LiftModels.PAINT[r.color], 0, DECK + .32, 0, 1.5, .34, 1.5);
         }
 
         /** Half-way station: a beam and two pairs of guide wheels, one for each side. */
@@ -348,39 +386,57 @@ final class LiftRenderer {
             }
         }
 
-        /** Cross-arm of a pylon, with its walkway and its rollers turning under the cable, or over it. */
+        /** Cross-arm of a pylon, braced from the mast, with its rollers turning under the cable, or over it. */
         private void arm(Draw d, boolean compression, boolean near) {
-            double g = r.gauge, side = compression ? .16 : -.14;
-            d.box(Blocks.CONCRETE.lightGray(), 0, .62, 0, g * 2 + .5, .26, .3);
-            int rollers = compression ? 6 : r.kind.family == LiftKind.Family.TOW ? 2 : 4;
-            double half = r.kind.rope == LiftKind.Rope.DOUBLE ? r.width() * .52 : 0;
+            Block steel = Blocks.CONCRETE.lightGray();
+            boolean tow = r.kind.family == LiftKind.Family.TOW;
+            double g = r.gauge, side = compression ? .16 : -.14, half = r.kind.rope == LiftKind.Rope.DOUBLE ? r.width() * .52 : 0, end = g + half + .34;
+            // One beam from end to end through the head of the mast, and two struts that carry it.
+            d.box(steel, 0, .92, 0, end * 2, .36, .42);
             for (int s = -1; s <= 1; s += 2) {
-                d.box(Blocks.CONCRETE.lightGray(), s * (g + .16), .34, 0, .1, .6, .24);
-                if (r.kind.rope == LiftKind.Rope.TWO || r.kind.rope == LiftKind.Rope.THREE) {
+                double far = Math.min(end - .4, tow ? 1.6 : 2.4);
+                d.line(steel, new Vec3(s * .4, .92 - far * .7, 0), new Vec3(s * far, .86, 0), .2);
+                if (near && !tow) {
+                    // Walkway for those who grease the rollers.
+                    d.box(Blocks.CONCRETE.gray(), s * (end / 2 + .2), 1.13, .42, end - .4, .06, .5);
+                    d.box(Blocks.CONCRETE.yellow(), s * (end / 2 + .2), 1.95, .64, end - .4, .05, .05);
+                    for (int q = 0; q <= 2; q++) {
+                        d.box(Blocks.CONCRETE.yellow(), s * (.45 + (end - .5) * q / 2), 1.54, .64, .05, .82, .05);
+                    }
+                }
+            }
+            int rollers = compression ? 6 : tow ? 2 : 4;
+            boolean track = r.kind.rope == LiftKind.Rope.TWO || r.kind.rope == LiftKind.Rope.THREE;
+            for (int s = -1; s <= 1; s += 2) {
+                if (track) {
                     // Saddles for the track cables.
-                    d.box(Blocks.CONCRETE.gray(), s * g, .1, 0, 1.1, .1, 2.6);
+                    d.box(Blocks.CONCRETE.gray(), s * g, -.12, 0, r.kind == LiftKind.BI_CABLE ? .3 : 1.1, .12, 2.6);
                 }
                 for (int c = half > 0 ? -1 : 0; c <= 1; c += 2) {
-                    double x = s * g + c * half;
-                    d.box(Blocks.CONCRETE.gray(), x + .16, side + .06, 0, .06, .12, rollers * .46 + .3);
+                    double x = s * g + c * half, under = track ? -.48 : side, out = x + s * .22;
+                    // Hanger, on the side away from the mast, then the rocker that holds the rollers.
+                    d.box(steel, out, (under + .92) / 2, 0, .14, .92 - under + .16, .34);
+                    d.box(Blocks.CONCRETE.gray(), x + s * .13, under, 0, .1, .16, rollers * .48 + .1);
                     if (!near) {
-                        d.box(Blocks.CONCRETE.black(), x, side, 0, .1, .2, rollers * .46);
+                        d.box(Blocks.CONCRETE.black(), x, under, 0, .14, .26, rollers * .48);
                         continue;
                     }
                     for (int q = 0; q < rollers; q++) {
                         pose.pushPose();
-                        pose.translate(x, side, (q - (rollers - 1) / 2.0) * .48);
+                        pose.translate(x, under, (q - (rollers - 1) / 2.0) * .48);
                         pose.rotate(Axis.XP, (float) (spin(.17) * s));
-                        d.box(Blocks.CONCRETE.black(), 0, 0, 0, .12, .3, .16);
-                        d.box(Blocks.CONCRETE.black(), 0, 0, 0, .12, .16, .3);
-                        d.box(Blocks.IRON_BLOCK, 0, .08, 0, .13, .06, .06);
+                        d.box(Blocks.CONCRETE.black(), 0, 0, 0, .16, .34, .2);
+                        d.box(Blocks.CONCRETE.black(), 0, 0, 0, .16, .2, .34);
+                        d.tilt(Blocks.CONCRETE.black(), 0, 0, 0, .15, .32, .18, 45, 0, 0);
+                        d.tilt(Blocks.CONCRETE.black(), 0, 0, 0, .15, .18, .32, 45, 0, 0);
+                        d.box(Blocks.IRON_BLOCK, 0, 0, 0, .3, .08, .08);
                         pose.popPose();
                     }
                 }
             }
         }
 
-        /** Rail and tyres that slow the vehicles down in the stations and launch them again. */
+        /** Rail and tyres that slow the vehicles down in the stations, lead them round the wheel and launch them again. */
         private void launchers() {
             var mc = Minecraft.getInstance();
             for (var stop : r.track.stops) {
@@ -389,23 +445,43 @@ final class LiftRenderer {
                     continue;
                 }
                 Head h = r.heads[stop.head()];
-                boolean start = h.role() == Role.STATION || stop.up() == (stop.head() == 0), end = h.role() == Role.STATION || !start;
-                for (double q = end ? -r.zone : 0; q <= (start ? r.zone : 0); q += 1) {
-                    double p = stop.distance() + q;
+                boolean middle = h.role() == Role.STATION, start = middle || stop.up() == (stop.head() == 0), end = middle || !start;
+                double from = stop.distance() - (end ? r.zone : 0), to = stop.distance() + (start ? r.zone : 0);
+                if (!middle && end) {
+                    // Half a turn, from the way in to the way out.
+                    to = stop.up() ? r.track.back : r.track.length;
+                }
+                int n = Math.max(1, (int) Math.round(to - from));
+                double step = (to - from) / n;
+                for (int q = 0; q < n; q++) {
+                    double p = from + (q + .5) * step;
                     if (p < 0 || p > r.track.length) {
                         continue;
                     }
                     Spot s = r.track.at(p);
+                    boolean turning = !middle && p > stop.distance() && end;
                     pose.pushPose();
                     pose.translate(s.x(), s.y(), s.z());
                     pose.rotateDegrees(Axis.YP, (float) -s.yaw());
                     Draw d = new Draw(pose, buffers, light(mc.level, s.x(), s.y() - .5, s.z()));
-                    d.box(Blocks.CONCRETE.lightGray(), -.2, .3, 0, .12, .16, 1.02);
-                    pose.translate(.16, .32, 0);
-                    pose.rotate(Axis.XP, (float) spin(.26));
-                    d.box(Blocks.CONCRETE.black(), 0, 0, 0, .14, .5, .28);
-                    d.box(Blocks.CONCRETE.black(), 0, 0, 0, .14, .28, .5);
-                    d.box(Blocks.CONCRETE.yellow(), 0, 0, 0, .15, .14, .14);
+                    d.box(Blocks.CONCRETE.lightGray(), -.2, .36, 0, .16, .2, step * (turning ? 1.12 : 1.01));
+                    if (q % 3 == 1) {
+                        // Carried by the building where there is one, by the frame of the station elsewhere.
+                        double up = held(s.x(), s.y(), s.z(), 1, 12);
+                        double top = up < 0 ? DECK : up;
+                        d.box(Blocks.CONCRETE.lightGray(), -.2, (top + .36) / 2, 0, .16, Math.max(.1, top - .3), .3);
+                        if (up < 0) {
+                            d.box(Blocks.CONCRETE.lightGray(), r.gauge / 2 - .12, DECK, 0, r.gauge + .3, .24, .3);
+                        }
+                    }
+                    if (!turning) {
+                        d.box(Blocks.CONCRETE.gray(), -.02, .4, 0, .3, .08, .1);
+                        pose.translate(.16, .4, 0);
+                        pose.rotate(Axis.XP, (float) spin(.26));
+                        d.box(Blocks.CONCRETE.black(), 0, 0, 0, .16, .56, .34);
+                        d.box(Blocks.CONCRETE.black(), 0, 0, 0, .16, .34, .56);
+                        d.box(Blocks.CONCRETE.yellow(), 0, 0, 0, .18, .2, .2);
+                    }
                     pose.popPose();
                 }
             }
@@ -502,6 +578,10 @@ final class LiftRenderer {
             return;
         }
         ItemStack stack = mc.player.getMainHandItem();
+        if (stack.getItem() instanceof LiftKit.Kit) {
+            kit(mc, stack, new Draw(pose, buffers, LightCoordsUtil.FULL_BRIGHT));
+            return;
+        }
         if (!(stack.getItem() instanceof Support.Cable)) {
             return;
         }
@@ -522,5 +602,49 @@ final class LiftRenderer {
         Vec3 to = mc.hitResult instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK ? Vec3.atCenterOf(b.getBlockPos()) : mc.player.getEyePosition().add(mc.player.getLookAngle().scale(5));
         Block paint = LiftBuilder.refuse(mc.level, line, BlockPos.containing(to)) == null ? Blocks.CONCRETE.yellow() : Blocks.CONCRETE.red();
         d.line(paint, before, to, .07);
+    }
+
+    private static final double AIM = 160;
+
+    /** What a kit is about to build: both stations on the ground, the cable between them, green when it can be done. */
+    private static void kit(Minecraft mc, ItemStack stack, Draw d) {
+        BlockPos start = LiftKit.Kit.start(stack, mc.level);
+        var aimed = mc.player.pick(AIM, 1, false);
+        BlockPos there = aimed instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK ? b.getBlockPos() : mc.player.blockPosition().below();
+        if (mc.level.hasChunk(there.getX() >> 4, there.getZ() >> 4)) {
+            there = there.atY(LiftKit.ground(mc.level, there.getX(), there.getZ()));
+        }
+        var choice = LiftKit.Choice.of(stack);
+        Ropeway sample = choice.sample();
+        String no = start == null ? null : choice.refuse(start, there);
+        Block paint = start != null && no != null ? Blocks.CONCRETE.red() : Blocks.CONCRETE.lime();
+        double dx = start == null ? -Math.sin(Math.toRadians(mc.player.getYRot())) : there.getX() - start.getX(), dz = start == null ? Math.cos(Math.toRadians(mc.player.getYRot())) : there.getZ() - start.getZ();
+        double up = LiftPlanner.dock(sample.kind, sample.hang()) + 1;
+        frame(d, paint, sample, there, -dx, -dz, up);
+        if (start != null) {
+            frame(d, Blocks.CONCRETE.lightBlue(), sample, start, dx, dz, up);
+            Vec3 a = new Vec3(start.getX() + .5, start.getY() + up, start.getZ() + .5), b = new Vec3(there.getX() + .5, there.getY() + up, there.getZ() + .5);
+            d.line(paint, a, b, .1);
+        }
+        if (mc.level.getGameTime() % 10 == 0) {
+            int flat = start == null ? 0 : (int) Math.hypot(dx, dz);
+            mc.player.sendOverlayMessage(start == null ? T.of("%s, %s places • click the ground: first station", T.of(sample.kind.label), sample.seats)
+                : no != null ? T.of(no).withStyle(net.minecraft.ChatFormatting.RED) : T.of("%s m long, %s m of climb • click the ground: second station", flat, Math.abs(there.getY() - start.getY())));
+        }
+    }
+
+    /** Outline of a station on the ground, open on the side of the cable. */
+    private static void frame(Draw d, Block paint, Ropeway sample, BlockPos p, double dx, double dz, double up) {
+        int[] e = Stations.extent(sample), f = Resort.DIR[ResortDraft.facing(dx, dz)];
+        double y = p.getY() + 1.1, x = p.getX() + .5, z = p.getZ() + .5;
+        Vec3[] c = new Vec3[4];
+        for (int k = 0; k < 4; k++) {
+            double side = (k == 0 || k == 3 ? -1 : 1) * e[0], away = k < 2 ? -e[1] : e[2];
+            c[k] = new Vec3(x + f[0] * away - f[1] * side, y, z + f[1] * away + f[0] * side);
+        }
+        for (int k = 0; k < 4; k++) {
+            d.line(paint, c[k], c[(k + 1) % 4], .16);
+        }
+        d.line(paint, new Vec3(x, y, z), new Vec3(x, p.getY() + up, z), .24);
     }
 }

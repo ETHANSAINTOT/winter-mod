@@ -35,6 +35,23 @@ final class Guide {
             .then(literal("building").requires(hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(argument("kind", StringArgument.word())
                 .suggests(offer((source, b) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(kinds(source), b)))
                 .executes(c -> buildings(c.getSource(), StringArgument.getString(c, "kind")))))
+            .then(literal("build").requires(hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .then(literal("undo").executes(c -> {
+                    boolean done = Works.undo(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> T.of(done ? "The last building is gone" : "Nothing to take down"), false);
+                    return done ? 1 : 0;
+                }))
+                .then(argument("kind", StringArgument.word())
+                    .suggests(offer((source, b) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(Works.KINDS.keySet(), b)))
+                    .executes(c -> {
+                        String no = Works.build(c.getSource().getPlayerOrException(), StringArgument.getString(c, "kind"));
+                        if (no != null) {
+                            c.getSource().sendFailure(T.of(no));
+                            return 0;
+                        }
+                        c.getSource().sendSuccess(() -> T.of("Built in front of you • /mountain build undo takes it down"), false);
+                        return 1;
+                    })))
             .then(literal("pregen").requires(hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(literal("resort").executes(c -> pregenResort(c.getSource())))
                 .then(literal("radius").then(argument("chunks", IntegerArgument.integer(1, Pregen.WIDEST))
@@ -177,6 +194,7 @@ final class Guide {
             return 0;
         }
         Weather.forced = k;
+        s.getServer().getAllLevels().forEach(Zones::clear);
         s.getServer().getPlayerList().getPlayers().forEach(Mountain::rules);
         String told = k == null ? "The weather follows its forecast again" : k.label;
         s.sendSuccess(() -> T.of(told), true);

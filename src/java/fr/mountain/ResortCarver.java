@@ -152,7 +152,8 @@ final class ResortCarver {
             if (ty.water()) {
                 continue;
             }
-            double hw = half(n), y = n.y + (n.d < hw + 2 ? shape(n) : shapeEdge(n, hw));
+            // Past its finish a course is only a bank, and the way back to the village goes down it.
+            double hw = ty.straight() && n.s > n.path.length() - .05 && n.d > 1 ? 0 : half(n), y = n.y + (n.d < hw + 2 ? shape(n) : shapeEdge(n, hw));
             double gap = n.d - hw, fade = n.path.reach - n.path.half;
             if (gap >= fade) {
                 continue;
@@ -160,8 +161,8 @@ final class ResortCarver {
             double w = gap <= 0 ? 1 : ResortShape.sq(1 - gap / fade);
             double weight = w * w
                 * (ty == Resort.Type.TRAIL ? .02 : ty == Resort.Type.BIKE ? .5
-                    : ty == Resort.Type.RUN || ty == Resort.Type.TOW || ty == Resort.Type.NORDIC_TRACK ? 1 : gap <= 0 ? 1e4 : 3)
-                * (gap <= 0 ? 1 + (hw - n.d) / hw * 4 : 1);
+                    : ty == Resort.Type.TOW && gap <= 0 ? 30 : ty == Resort.Type.RUN || ty == Resort.Type.TOW || ty == Resort.Type.NORDIC_TRACK ? 1 : gap <= 0 ? 1e4 : 3)
+                * (gap <= 0 ? 1 + (hw - n.d) / max(1, hw) * 4 : 1);
             sum += weight;
             acc += weight * y;
             k = max(k, gap <= 0 ? 1 : smooth(1 - gap / fade));
@@ -207,6 +208,20 @@ final class ResortCarver {
                 continue;
             }
             double q = d <= 0 ? 1 : smooth(1 - d / p.fade());
+            // Snow comes down into a village on a slope: its square never cuts off the end of a course.
+            double ramp = p.r() < 60 || sum <= 0 || wet || resort.summerKind() ? p.y() : max(p.y(), mix(p.y(), acc / sum, k));
+            if (ramp > p.y() + .7) {
+                c.h = mix(c.h, ramp, q);
+                if (d <= 0) {
+                    c.wild = false;
+                    c.feature = 0;
+                    if (top == null) {
+                        c.skin = Surface.RUN;
+                        c.marker = 0;
+                    }
+                }
+                continue;
+            }
             c.h = mix(c.h, p.y(), q);
             if (d <= 0) {
                 c.h = p.y();

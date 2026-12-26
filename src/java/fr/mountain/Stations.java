@@ -29,15 +29,18 @@ final class Stations {
         Resort.Lift lift = d.lifts.get(s.arg() / 2);
         Ropeway line = Ropeway.of(d, lift);
         boolean low = (s.arg() & 1) == 0;
-        Block paint = BuiltInRegistries.BLOCK.getValue(Identifier.parse(DyeColor.byId(lift.color()) + "_concrete"));
+        station(b, line, low, LiftPlanner.axis(lift) != null || line.kind.family != LiftKind.Family.CHAIR);
+    }
+
+    /** One end of a lift; one that leaves across the grid cannot stand under a roof. */
+    static void station(Building b, Ropeway line, boolean low, boolean straight) {
+        Block paint = BuiltInRegistries.BLOCK.getValue(Identifier.parse(DyeColor.byId(line.color) + "_concrete"));
+        if (!straight && !line.kind.ground()) {
+            open(b, line, low, paint);
+            return;
+        }
         switch (line.kind.family) {
-            case CHAIR -> {
-                if (LiftPlanner.axis(lift) == null) {
-                    open(b, line, low, paint);
-                } else {
-                    chairs(b, line, low, paint);
-                }
-            }
+            case CHAIR -> chairs(b, line, low, paint);
             case CABIN -> hall(b, line, low, paint);
             case TOW -> tow(b, line, low, paint);
             case BELT -> belt(b, line, low, paint);
@@ -54,7 +57,7 @@ final class Stations {
         // Skis stay on: the whole floor is groomed snow.
         b.box(-wide, 0, -12, wide, 0, 14, Mountain.piste);
         if (line.kind.motion == LiftKind.Motion.FIXED) {
-            portal(b, paint);
+            portal(b, (int) Math.ceil(g), paint);
         } else {
             shell(b, shell, end, paint);
         }
@@ -75,68 +78,93 @@ final class Stations {
     /** Station of a line that lies across the grid: a wheel on a single mast, and mats that follow the cable whatever its direction. */
     private static void open(Building b, Ropeway line, boolean low, Block paint) {
         double g = line.gauge, h = line.width() / 2;
-        int out = (int) Math.ceil(g + h), wide = out + 8;
-        b.plot(-wide, -13, wide, 15, 4, 11, Blocks.SNOW_BLOCK);
-        b.box(-wide, -1, -13, wide, -1, 15, Blocks.SNOW_BLOCK);
-        b.box(-wide, 0, -13, wide, 0, 15, Mountain.piste);
-        b.box(0, 1, 0, 0, 5, 0, STEEL);
-        b.box(-1, 6, -1, 1, 6, 1, paint);
-        b.box(0, 6, -2, 0, 6, 2, DARK);
-        b.box(-2, 6, 0, 2, 6, 0, DARK);
-        if (low) {
+        boolean cabins = line.kind.family == LiftKind.Family.CABIN, jig = line.kind.motion == LiftKind.Motion.JIG_BACK;
+        int out = (int) Math.ceil(g + h), wide = out + 8, back = -Math.max(13, (int) Math.ceil(line.depth() / 2) + 6);
+        b.plot(-wide, back, wide, 15, 4, (int) Math.ceil(line.hang()) + 8, cabins ? Blocks.STONE : Blocks.SNOW_BLOCK);
+        b.box(-wide, -1, back, wide, -1, 15, cabins ? Blocks.STONE : Blocks.SNOW_BLOCK);
+        b.box(-wide, 0, back, wide, 0, 15, cabins ? Blocks.POLISHED_ANDESITE : Mountain.piste);
+        b.box(0, 1, 0, 0, (int) Math.floor(LiftPlanner.dock(line.kind, line.hang())) - 1, 0, STEEL);
+        b.box(-1, 0, -1, 1, 0, 1, Blocks.STONE_BRICKS);
+        if (low || cabins) {
             int floor = b.at(0, 0, 0).getY();
-            for (double s = 1.5; s <= 5.5; s += .4) {
-                LiftTrack.Spot p = line.track.at(s);
+            // The way out of this station, whichever way the track is measured.
+            double end = low ? 0 : line.track.back;
+            for (double s = jig ? -1.4 : 1.5; s <= (jig ? 1.4 : 5.5); s += .4) {
+                LiftTrack.Spot p = line.track.at(jig ? low ? 0 : line.track.top : end + s);
                 double yaw = Math.toRadians(p.yaw()), rx = -Math.cos(yaw), rz = -Math.sin(yaw);
-                for (double k = -h + .4; k <= h - .4; k += .4) {
-                    b.raw(BlockPos.containing(p.x() + rx * k, floor, p.z() + rz * k), Mountain.mat.defaultBlockState());
+                if (!cabins) {
+                    for (double k = -h + .4; k <= h - .4; k += .4) {
+                        b.raw(BlockPos.containing(p.x() + rx * k, floor, p.z() + rz * k), Mountain.mat.defaultBlockState());
+                    }
+                    continue;
+                }
+                // Along the side of the cabins that is away from the mast.
+                double shift = jig ? s : 0, fx = -Math.sin(yaw) * shift, fz = Math.cos(yaw) * shift;
+                b.raw(BlockPos.containing(p.x() + fx + rx * (h + .9), floor, p.z() + fz + rz * (h + .9)), Mountain.mat.defaultBlockState());
+                if (jig) {
+                    b.raw(BlockPos.containing(p.x() + fx - rx * (2 * g + h + .9), floor, p.z() + fz - rz * (2 * g + h + .9)), Mountain.mat.defaultBlockState());
                 }
             }
-            LiftTrack.Spot p = line.track.at(3.5);
-            double yaw = Math.toRadians(p.yaw()), away = h + 1.6;
+            LiftTrack.Spot p = line.track.at(jig ? low ? 0 : line.track.top : end + 3.5);
+            double yaw = Math.toRadians(p.yaw()), away = h + (cabins ? 2.2 : 1.6);
             Direction face = Direction.fromYRot(p.yaw() + 90);
-            b.raw(BlockPos.containing(p.x() - Math.cos(yaw) * away, floor + 1, p.z() - Math.sin(yaw) * away), Mountain.blocks.get("lift_gate").defaultBlockState().setValue(LiftGate.FACE, face));
-            b.board(-out - 3, 1, -5, Building.N, 5, "▲", line.name, "Keep your skis on", 0);
+            BlockState gate = Mountain.blocks.get("lift_gate").defaultBlockState();
+            b.raw(BlockPos.containing(p.x() - Math.cos(yaw) * away, floor + 1, p.z() - Math.sin(yaw) * away), gate.setValue(LiftGate.FACE, face));
+            if (jig) {
+                away = -(2 * g + away);
+                b.raw(BlockPos.containing(p.x() - Math.cos(yaw) * away, floor + 1, p.z() - Math.sin(yaw) * away), gate.setValue(LiftGate.FACE, face.getOpposite()));
+            }
+        }
+        if (low) {
+            b.board(-out - 3, 1, -5, Building.N, 5, "▲", line.name, cabins ? "Step on the mats" : "Keep your skis on", 0);
         } else {
-            ramp(b, (int) Math.floor(g), out);
-            b.board(out + 3, 1, -4, Building.S, 5, "▼", line.name, "Lift the bar and glide away", 0);
+            if (!cabins) {
+                ramp(b, (int) Math.floor(g), out);
+            }
+            b.board(out + 3, 1, -4, Building.S, 5, "▼", line.name, cabins ? "Ride down too" : line.kind.family == LiftKind.Family.TOW ? "Let go here" : "Lift the bar and glide away", 0);
         }
         hut(b, -out - 7, -12, paint);
     }
 
-    /** Casing of a detachable chairlift: it covers the wheel and the launching rail, on two legs. */
-    private static void shell(Building b, int half, int end, Block paint) {
-        for (int z = -half; z <= end; z++) {
-            int cut = z < -half + 2 ? half - 1 - (z + half) : z > end - 1 ? 1 : 0;
-            for (int x = -half; x <= half; x++) {
-                if (Math.abs(x) > half - cut) {
-                    continue;
-                }
-                boolean edge = Math.abs(x) == half - cut || z == -half || z == end;
-                b.set(x, 5, z, edge ? paint : DARK);
-                b.set(x, 6, z, edge ? Blocks.CONCRETE.white() : Blocks.AIR);
-                if (!edge) {
-                    b.set(x, 7, z, Blocks.SMOOTH_QUARTZ_SLAB);
-                }
-            }
+    /** What a station may cover, banks apart: half width, depth behind the wheel and ahead of it, height. */
+    static int[] extent(Ropeway line) {
+        if (line.kind.family == LiftKind.Family.BELT) {
+            return new int[] {7, 8, 5, 7};
         }
-        for (int z = 0; z <= end - 2; z += 3) {
-            b.set(-half, 6, z, Blocks.STAINED_GLASS.lightBlue());
-            b.set(half, 6, z, Blocks.STAINED_GLASS.lightBlue());
-        }
-        b.box(0, 6, -1, 0, 6, 1, Blocks.IRON_BLOCK);
-        for (int z : new int[]{3, end - 2}) {
-            b.box(0, 1, z, 0, 4, z, STEEL);
-            b.box(0, 6, z, 0, 6, z, STEEL);
-        }
+        return new int[] {(int) Math.ceil(line.gauge + line.width() / 2) + 9, Math.max(14, (int) Math.ceil(line.depth() / 2) + 7), 18, (int) Math.ceil(line.hang()) + 9};
     }
 
-    /** Fixed-grip chairlift: the wheel hangs from a plain steel frame. */
-    private static void portal(Building b, Block paint) {
-        b.box(0, 1, 2, 0, 5, 2, STEEL);
-        b.box(0, 5, -2, 0, 5, 3, DARK);
+    /** Casing of a detachable chairlift: round behind the wheel, closed on every side, on two legs in the axis of the line. */
+    private static void shell(Building b, int half, int end, Block paint) {
+        java.util.function.BiPredicate<Integer, Integer> in = (x, z) -> z <= end && Math.abs(x) <= half && (z >= 0 || Math.hypot(x, z) < half + .4);
+        for (int z = -half; z <= end; z++) {
+            for (int x = -half; x <= half; x++) {
+                if (!in.test(x, z)) {
+                    continue;
+                }
+                boolean edge = !in.test(x - 1, z) || !in.test(x + 1, z) || !in.test(x, z - 1) || !in.test(x, z + 1)
+                    || !in.test(x - 1, z - 1) || !in.test(x + 1, z - 1);
+                b.set(x, 5, z, edge ? paint : DARK);
+                b.set(x, 6, z, !edge ? Blocks.AIR : z >= 0 && Math.abs(x) == half && Math.floorMod(z, 3) != 2 ? Blocks.STAINED_GLASS.lightBlue() : Blocks.CONCRETE.white());
+                b.set(x, 7, z, edge ? Blocks.SMOOTH_QUARTZ_SLAB : Blocks.CONCRETE.white());
+            }
+        }
+        // The front leg stands clear of the wheel, the other one carries its shaft.
+        b.box(0, 1, 0, 0, 3, 0, STEEL);
+        b.box(-1, 0, -1, 1, 0, 1, Blocks.STONE_BRICKS);
+        b.box(0, 1, end - 1, 0, 4, end - 1, STEEL);
+        b.box(-1, 0, end - 2, 1, 0, end, Blocks.STONE_BRICKS);
+    }
+
+    /** Fixed-grip chairlift: the wheel turns on a post, under a plain steel frame. */
+    private static void portal(Building b, int half, Block paint) {
+        int leg = half + 1;
+        b.box(0, 1, 0, 0, 3, 0, STEEL);
+        b.box(0, 1, leg, 0, 5, leg, STEEL);
+        b.box(0, 5, -1, 0, 5, leg - 1, DARK);
+        b.box(-1, 5, 0, 1, 5, 0, DARK);
         b.box(0, 6, -1, 0, 6, 1, paint);
-        b.set(0, 1, 3, Blocks.IRON_BLOCK);
+        b.box(-1, 0, leg - 1, 1, 0, leg + 1, Blocks.STONE_BRICKS);
     }
 
     /** Lanes of a queue, side by side, each ending at a gate on the edge of the boarding line. */
@@ -241,7 +269,9 @@ final class Stations {
             b.set(x, roof, front + 1, paint);
             b.set(x, roof, back - 1, paint);
         }
-        b.box(-1, roof - 1, -1, 1, roof - 1, 1, Blocks.IRON_BLOCK);
+        // The wheel turns on a post in the middle of the hall, its motor hangs from the roof.
+        b.box(-1, roof - 1, -1, 1, roof - 1, 1, DARK);
+        b.box(0, 1, 0, 0, (int) Math.floor(LiftPlanner.dock(line.kind, line.hang())) - 1, 0, STEEL);
         int edge = out + 1;
         for (int z = jig ? -1 : 1; z <= (jig ? 1 : 5); z++) {
             b.set(-edge, 0, z, Mountain.mat);
@@ -282,14 +312,13 @@ final class Stations {
     private static void tow(Building b, Ropeway line, boolean low, Block paint) {
         b.plot(-8, -8, 8, 8, 3, 9, Blocks.SNOW_BLOCK);
         b.box(-8, 0, -8, 8, 0, 8, Mountain.piste);
-        b.box(0, 1, 0, 0, 6, 0, STEEL);
-        b.box(0, 6, -1, 0, 6, 1, DARK);
-        b.set(0, 7, 0, paint);
+        b.box(0, 1, 0, 0, 4, 0, STEEL);
+        b.box(-1, 0, -1, 1, 0, 1, Blocks.STONE_BRICKS);
         if (low) {
             for (int z = 1; z <= 3; z++) {
-                b.set(-2, 0, z, Mountain.mat);
+                b.box(-3, 0, z, -2, 0, z, Mountain.mat);
             }
-            lanes(b, -4, 4, 1, 3);
+            lanes(b, -5, 3, 1, 3);
             b.board(-6, 1, 6, Building.S, 5, "▲", line.name, "Stay upright and let it pull", 0);
         } else {
             b.board(6, 1, -5, Building.N, 5, "▼", line.name, "Let go here", 0);
@@ -372,29 +401,33 @@ final class Stations {
 
     /** Belts and rails need their bed: snow or rock standing in the way is dug out, with banks on both sides. */
     private static void cutting(WorldGenLevel level, int x0, int z0, long seed, Resort.Lift l, Ropeway line) {
+        cutting((x, z) -> Landmarks.ground(seed, x, z), level, (p, s) -> level.setBlock(p, s, 2), x0, z0, x0 + 16, z0 + 16, l, line);
+    }
+
+    static void cutting(java.util.function.IntBinaryOperator land, WorldGenLevel level, java.util.function.BiConsumer<BlockPos, BlockState> set, int x0, int z0, int x1, int z1, Resort.Lift l, Ropeway line) {
         boolean belt = line.kind.family == LiftKind.Family.BELT;
         double half = belt ? 1.3 : line.gauge + line.width() / 2 + .8, length = l.length();
         double dx = (l.x2() - l.x1()) / length, dz = (l.z2() - l.z1()) / length, zone = line.kind.usualZone() + 1;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = x0; x < x0 + 16; x++) {
-            for (int z = z0; z < z0 + 16; z++) {
+        for (int x = x0; x < x1; x++) {
+            for (int z = z0; z < z1; z++) {
                 double s = (x - l.x1()) * dx + (z - l.z1()) * dz, off = Math.abs((x - l.x1()) * dz - (z - l.z1()) * dx);
                 if (s < zone || s > length - zone || off > half + 12) {
                     continue;
                 }
                 double rail = height(line, s);
-                int bed = (int) Math.floor(rail - (belt ? .05 : .5) + 1.4 * Math.max(0, off - half)), ground = Landmarks.ground(seed, x, z);
+                int bed = (int) Math.floor(rail - (belt ? .05 : .5) + 1.4 * Math.max(0, off - half)), ground = land.applyAsInt(x, z);
                 if (belt && off <= half ? ground + 1 < bed : ground < bed) {
                     continue;
                 }
                 BlockState skin = level.getBlockState(p.set(x, ground, z));
                 for (int y = bed; y <= ground + 1; y++) {
-                    level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                    set.accept(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState());
                 }
                 if (off <= half) {
-                    level.setBlock(p.set(x, bed - 1, z), (belt ? Mountain.piste : Blocks.GRAVEL).defaultBlockState(), 2);
+                    set.accept(new BlockPos(x, bed - 1, z), (belt ? Mountain.piste : Blocks.GRAVEL).defaultBlockState());
                 } else if (!skin.isAir()) {
-                    level.setBlock(p.set(x, bed - 1, z), skin, 2);
+                    set.accept(new BlockPos(x, bed - 1, z), skin);
                 }
             }
         }
@@ -417,7 +450,7 @@ final class Stations {
     }
 
     /** A mast on its footing: thick below the vehicles, a single tube between the two tracks. */
-    private static void pylon(Building b, Ropeway line, int x, int z, double cable, int ground) {
+    static void pylon(Building b, Ropeway line, int x, int z, double cable, int ground) {
         int top = (int) Math.floor(cable);
         if (line.kind.ground()) {
             for (int y = ground + 1; y < top; y++) {
@@ -465,9 +498,11 @@ final class Stations {
                         continue;
                     }
                     int g = Landmarks.ground(seed, x, z);
-                    for (int y = g - 16; y < g + 34 && y < level.getMaxY() + 1; y++) {
+                    for (int y = g - 16; y < g + 46 && y < level.getMaxY() + 1; y++) {
                         BlockState s = level.getBlockState(p.set(x, y, z));
-                        if (s.is(BlockTags.LEAVES) || s.is(BlockTags.OVERWORLD_NATURAL_LOGS)) {
+                        // The snow that lay on the branches goes with them.
+                        boolean hanging = s.is(Blocks.SNOW) && level.getBlockState(p.below()).isAir();
+                        if (hanging || s.is(BlockTags.LEAVES) || s.is(BlockTags.OVERWORLD_NATURAL_LOGS)) {
                             level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                         }
                     }

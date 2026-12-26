@@ -111,7 +111,7 @@ final class ControlRoom {
             c.putInt("Wait", (int) Math.ceil(wait(w, queue)));
             c.putInt("Flow", flow(w, now));
             c.putInt("Offered", w.hourly() * w.service.flow / 100);
-            c.putInt("Wind", (int) Math.round(Weather.wind(l, w.track.maxY)));
+            c.putInt("Wind", (int) Math.round(Weather.wind(l, w.heads[0].x(), w.track.maxY, w.heads[0].z())));
             c.putInt("Limit", w.service.wind);
             c.putInt("Power", (int) Math.round(kw));
             c.putInt("Wear", (int) Math.round(w.service.wear * 100));

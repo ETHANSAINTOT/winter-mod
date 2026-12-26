@@ -163,6 +163,7 @@ public final class Mountain {
         Registry.register(net.neoforged.neoforge.registries.NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, id("tag"), LiftVehicle.TAG);
         Registry.register(BuiltInRegistries.TICKET_TYPE, id("ahead"), Ahead.TICKET);
         Registry.register(BuiltInRegistries.TICKET_TYPE, id("pregen"), Pregen.TICKET);
+        Registry.register(BuiltInRegistries.TICKET_TYPE, id("works"), LiftKit.TICKET);
         Rescue.register();
         Outfit.register();
         for (String name : new String[] {"start", "red_gate", "blue_gate", "red_giant", "blue_giant", "finish"}) {
@@ -190,6 +191,9 @@ public final class Mountain {
         block("ticket_machine", () -> new TicketMachine());
         mat = block("boarding_mat", () -> new Block(Mountain.like(Blocks.STONE).sound(BlockSoundSets.WOOL)));
         item("resort_map", () -> new Plan.Leaflet());
+        item("guide_book", () -> new GuideBook());
+        item("lift_kit", () -> new LiftKit.Kit());
+        item("weather_tablet", () -> new Zones.Tablet());
         item("haul_cable", () -> new Support.Cable());
         block("helipad", () -> new Helipad());
         block("safety_net", () -> new SafetyNet());
@@ -246,6 +250,8 @@ public final class Mountain {
             if (e.getLevel() instanceof ServerLevel l) {
                 Pregen.tick(l);
                 LiftNetwork.tick(l);
+                LiftKit.tick(l);
+                Zones.tick(l);
                 SnowCover.tick(l);
                 Avalanche.tick(l);
                 Contest.tick(l);
@@ -259,15 +265,21 @@ public final class Mountain {
                 if (left != null) {
                     SnowCover.of(left).leave(p.getUUID());
                 }
+                Zones.of(p.level()).send(p);
                 SnowCover.of(p.level()).sendFall(p);
             }
         });
+        game.addListener(net.neoforged.neoforge.event.server.ServerStartedEvent.class, e -> Zones.open(e.getServer().overworld()));
         game.addListener(ServerStoppedEvent.class, e -> {
             LiftNetwork.stop();
+            LiftKit.stop();
             Avalanche.stop();
             Contest.clear();
             Rescue.clear();
             Weather.forced = null;
+            Weather.still = Long.MIN_VALUE;
+            Zones.stop();
+            Works.stop();
         });
         game.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer p) {
@@ -276,8 +288,10 @@ public final class Mountain {
                 buf.writeLong(Terrain.seed);
                 Wire.send(p, RELIEF, buf);
                 LiftRiders.join(p);
+                GuideBook.welcome(p);
                 SaveFormat.warn(p);
                 rules(p);
+                Zones.of(p.level()).send(p);
                 SnowCover.of(p.level()).sendFall(p);
             }
         });
@@ -294,6 +308,8 @@ public final class Mountain {
     /** What the players ask the server. */
     private static void hear() {
         Contest.receive();
+        LiftKit.hear();
+        Zones.hear();
         Wire.onServer(Plan.PRINT, (server, p, buf) -> {
             int n = buf.readByte();
             server.execute(() -> Plan.give(p, n == 3 ? 3 : 1));
@@ -345,12 +361,26 @@ public final class Mountain {
      */
     public static float frost(BlockPos p, int sea) {
         if (sea != 1 || Terrain.seed == 0) {
-            return -10;
+            return sea == 63 && Zones.white(p.getX(), p.getZ()) ? -.4f : -10;
         }
         var c = Alps.sample(Terrain.seed, p.getX(), p.getZ());
         // Torrents run too fast to freeze.
         boolean running = c.surface() == Alps.Surface.RIVER || c.surface() == Alps.Surface.BED;
         return !running && (c.ground() >= c.snow() || p.getY() > Climates.HIGHEST) ? -.4f : .8f;
+    }
+
+    /** Does it rain or snow over a place? Worlds without zones answer for themselves. */
+    public static boolean rains(Level l, int x, int z, boolean usual) {
+        return Zones.zoned(l) ? Weather.raining(l, x, z) : usual;
+    }
+
+    public static boolean storms(Level l, int x, int z, boolean usual) {
+        return Zones.zoned(l) ? Weather.thundering(l, x, z) && l.getRandom().nextFloat() < Weather.at(l, x, z).thunder() : usual;
+    }
+
+    /** Rain or thunder a player sees, or -1 to leave it to the game. */
+    public static float shown(Level l, boolean storm, float part) {
+        return l.isClientSide() ? Weather.shown(storm, part) : -1;
     }
 
     public static boolean weather(ServerLevel l) {
@@ -365,6 +395,7 @@ public final class Mountain {
         var b = Wire.sheet();
         b.writeUtf(Settings.encode());
         b.writeByte(Weather.forced == null ? -1 : Weather.forced.ordinal());
+        b.writeLong(Weather.still);
         Wire.send(p, RULES, b);
     }
 

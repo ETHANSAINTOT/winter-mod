@@ -27,9 +27,9 @@ final class Wire {
     }
 
     /** What the server says, then what the players ask. */
-    private static final Identifier[] SAID = {Mountain.RELIEF, Mountain.RULES, SnowCover.PACKET, ControlRoom.TELL, LiftNetwork.LIST,
+    private static final Identifier[] SAID = {Mountain.RELIEF, Mountain.RULES, SnowCover.PACKET, Zones.PACKET, ControlRoom.TELL, LiftNetwork.LIST,
         LiftNetwork.ONE, LiftNetwork.GONE, Contest.TELL, Contest.GHOST},
-        ASKED = {Mountain.STATE, Plan.PRINT, ControlRoom.ASK, ControlRoom.ORDER, SkiPass.BUY, LiftNetwork.SET, Contest.ASK, Contest.ORDER};
+        ASKED = {Mountain.STATE, Plan.PRINT, ControlRoom.ASK, ControlRoom.ORDER, SkiPass.BUY, LiftNetwork.SET, Contest.ASK, Contest.ORDER, Zones.ORDER, LiftKit.CHOOSE, LiftKit.DISMANTLE};
     private static final Map<Identifier, ToServer> SERVER = new HashMap<>();
     private static final Map<Identifier, ToClient> CLIENT = new HashMap<>();
 

@@ -28,6 +28,21 @@ final class SnowCover extends SavedData {
     static final class Fall {
         float total, dawn, before, earlier;
         int day = Integer.MIN_VALUE;
+        /** Hour of the world up to which the snow has been counted, and what the players were last told. */
+        long last = Long.MIN_VALUE;
+        float told = -1;
+
+        int[] figures() {
+            return new int[] {Float.floatToIntBits(total), Float.floatToIntBits(dawn), Float.floatToIntBits(before), Float.floatToIntBits(earlier), day};
+        }
+
+        void set(int[] f) {
+            total = Float.intBitsToFloat(f[0]);
+            dawn = Float.intBitsToFloat(f[1]);
+            before = Float.intBitsToFloat(f[2]);
+            earlier = Float.intBitsToFloat(f[3]);
+            day = f[4];
+        }
 
         double sinceDawn() {
             return total - dawn;
@@ -62,9 +77,11 @@ final class SnowCover extends SavedData {
 
     static SnowCover client = new SnowCover();
     final Map<Long, Patch> patches = new HashMap<>();
-    final Fall fall = new Fall();
+    /** Snow fallen over every zone of weather somebody has been to. */
+    private final Map<Long, Fall> falls = new HashMap<>();
+    /** Snow counted before there were zones. */
+    private float base;
     private final Map<UUID, Map<Long, Integer>> known = new HashMap<>();
-    private float told = -1;
     private int versions;
 
     static SnowCover of(Level l) {
@@ -72,11 +89,63 @@ final class SnowCover extends SavedData {
     }
 
     static int day(Level l) {
-        return (int) Math.floorDiv(l.getOverworldClockTime() + 1000, 24000L);
+        return day(l.getOverworldClockTime());
+    }
+
+    private static int day(long clock) {
+        return (int) Math.floorDiv(clock + 1000, 24000L);
     }
 
     private static int cell(int x, int z) {
         return (x >> 2 & 3) | (z >> 2 & 3) << 2;
+    }
+
+    // ---- Snowfall --------------------------------------------------------------------------
+    /** Snow fallen over a place; on the server it is brought up to the present hour. */
+    Fall fall(Level l, int x, int z) {
+        Zones.Zone q = Zones.at(l, x, z);
+        Fall f = falls.computeIfAbsent(q.key(), k -> {
+            Fall n = new Fall();
+            n.total = n.dawn = n.before = n.earlier = base;
+            return n;
+        });
+        if (l instanceof ServerLevel s && l.dimension() == Mountain.WORLD && Settings.server.livingSnow) {
+            count(s, q, f);
+        }
+        return f;
+    }
+
+    /** Four centimetres a minute in the heaviest snowfall. */
+    private static float rate(Weather.State s) {
+        return (float) (s.rain() * (4 / 1200.0) * (.6 + s.wind() / 90));
+    }
+
+    /** Adds what has fallen since the last count: the sky of the moment, or that of the bulletins for the days nobody was there. */
+    private void count(ServerLevel l, Zones.Zone q, Fall f) {
+        long now = l.getOverworldClockTime();
+        if (f.last == Long.MIN_VALUE || now < f.last) {
+            f.last = f.last == Long.MIN_VALUE ? now - 48000 : now;
+        }
+        if (now - f.last < 20) {
+            return;
+        }
+        if (now - f.last <= 200) {
+            f.total += rate(Weather.over(l, q)) * (now - f.last);
+        } else {
+            f.last = Math.max(f.last, now - 24000 * 12);
+            f.turn(day(f.last));
+            while (f.last < now) {
+                long quarter = Math.floorDiv(f.last, (long) Weather.SPELL), next = Math.min(now, (quarter + 1) * Weather.SPELL), dawn = day(f.last) * 24000L + 23000;
+                next = Math.min(next, dawn > f.last ? dawn : next);
+                Weather.Sky s = Weather.forced != null ? Weather.forced : Weather.spell(Terrain.seed, q.key(), quarter);
+                f.total += rate(s.usual(0)) * (next - f.last);
+                f.last = next;
+                f.turn(day(next));
+            }
+        }
+        f.last = now;
+        f.turn(day(l));
+        setDirty();
     }
 
     // ---- Reading -------------------------------------------------------------------------
@@ -86,7 +155,7 @@ final class SnowCover extends SavedData {
         if (p == null) {
             return 0;
         }
-        settle(p);
+        settle(p, fall(l, x, z));
         return p.wear[cell(x, z)];
     }
 
@@ -94,9 +163,9 @@ final class SnowCover extends SavedData {
     double fresh(Level l, int x, int z, boolean run) {
         Patch p = patches.get(ChunkPos.pack(x >> 4, z >> 4));
         if (p == null) {
-            return natural(run);
+            return natural(fall(l, x, z), run);
         }
-        settle(p);
+        settle(p, fall(l, x, z));
         return p.fresh[cell(x, z)];
     }
 
@@ -106,12 +175,12 @@ final class SnowCover extends SavedData {
         return p != null && (p.packed >> cell(x, z) & 1) == 1 && p.fresh[cell(x, z)] < 15;
     }
 
-    private double natural(boolean run) {
+    private static double natural(Fall fall, boolean run) {
         return run ? fall.sinceDawn() : 14 + fall.recent();
     }
 
     /** Snowfalls cover the tracks, the night grooming wipes them from the runs. */
-    void settle(Patch p) {
+    private static void settle(Patch p, Fall fall) {
         int nights = fall.day - p.day;
         float more = fall.total - p.seen;
         if (nights <= 0 && more <= 0) {
@@ -137,6 +206,7 @@ final class SnowCover extends SavedData {
 
     // ---- Changing ------------------------------------------------------------------------
     private Patch touch(ServerLevel l, int x, int z) {
+        Fall fall = fall(l, x >> 4 << 4, z >> 4 << 4);
         Patch p = patches.computeIfAbsent(ChunkPos.pack(x >> 4, z >> 4), k -> {
             Patch n = new Patch();
             for (int c = 0; c < 16; c++) {
@@ -145,13 +215,13 @@ final class SnowCover extends SavedData {
                 if (run) {
                     n.runs |= 1 << c;
                 }
-                n.fresh[c] = (float) natural(run);
+                n.fresh[c] = (float) natural(fall, run);
             }
             n.day = fall.day;
             n.seen = fall.total;
             return n;
         });
-        settle(p);
+        settle(p, fall);
         p.version = ++versions;
         setDirty();
         return p;
@@ -188,17 +258,22 @@ final class SnowCover extends SavedData {
             return;
         }
         SnowCover s = of(l);
-        float before = s.fall.total;
-        // Four centimetres a minute in the heaviest snowfall.
-        s.fall.total += l.getRainLevel(1) * (4 / 1200f) * (float) (.6 + Weather.at(l).wind() / 90);
-        boolean dawn = s.fall.turn(day(l));
-        if (s.fall.total != before || dawn) {
-            s.setDirty();
-        }
-        if (dawn || Math.abs(s.fall.total - s.told) > .5) {
-            s.told = s.fall.total;
+        if (l.getGameTime() % 20 == 0) {
             for (ServerPlayer p : l.players()) {
-                s.sendFall(p);
+                boolean news = false;
+                for (Zones.Zone q : Zones.around(l, p.getX(), p.getZ())) {
+                    Fall f = s.fall(l, q.x(), q.z());
+                    news |= Math.abs(f.total - f.told) > .5 || f.day != day(l);
+                }
+                if (news) {
+                    s.sendFall(p);
+                }
+            }
+            for (ServerPlayer p : l.players()) {
+                for (Zones.Zone q : Zones.around(l, p.getX(), p.getZ())) {
+                    Fall f = s.falls.get(q.key());
+                    f.told = Math.abs(f.total - f.told) > .5 ? f.total : f.told;
+                }
             }
         }
         if (l.getGameTime() % 40 == 0) {
@@ -206,20 +281,22 @@ final class SnowCover extends SavedData {
                 s.share(p);
             }
             if (l.getGameTime() % 6000 == 0) {
-                s.forget();
+                s.forget(l);
             }
         }
     }
 
     /** Squares that have gone back to what the weather makes of them need no memory. */
-    private void forget() {
-        patches.values().removeIf(p -> {
-            settle(p);
+    private void forget(ServerLevel l) {
+        patches.entrySet().removeIf(e -> {
+            Patch p = e.getValue();
+            Fall fall = fall(l, ChunkPos.getX(e.getKey()) << 4, ChunkPos.getZ(e.getKey()) << 4);
+            settle(p, fall);
             if (p.packed != 0) {
                 return false;
             }
             for (int c = 0; c < 16; c++) {
-                if (p.wear[c] > 4 || Math.abs(p.fresh[c] - natural((p.runs >> c & 1) == 1)) > 6) {
+                if (p.wear[c] > 4 || Math.abs(p.fresh[c] - natural(fall, (p.runs >> c & 1) == 1)) > 6) {
                     return false;
                 }
             }
@@ -237,10 +314,14 @@ final class SnowCover extends SavedData {
         }
         FriendlyByteBuf b = new FriendlyByteBuf(Unpooled.buffer());
         b.writeByte(0);
-        for (float f : new float[]{fall.total, fall.dawn, fall.before, fall.earlier}) {
-            b.writeFloat(f);
+        var near = Zones.around(p.level(), p.getX(), p.getZ());
+        b.writeByte(near.size());
+        for (Zones.Zone q : near) {
+            b.writeLong(q.key());
+            for (int n : fall(p.level(), q.x(), q.z()).figures()) {
+                b.writeInt(n);
+            }
         }
-        b.writeInt(fall.day);
         Wire.send(p, PACKET, b);
     }
 
@@ -283,15 +364,11 @@ final class SnowCover extends SavedData {
     /** What the server told, on the client. */
     static Runnable received(FriendlyByteBuf b) {
         if (b.readByte() == 0) {
-            float[] f = {b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat()};
-            int day = b.readInt();
-            return () -> {
-                client.fall.total = f[0];
-                client.fall.dawn = f[1];
-                client.fall.before = f[2];
-                client.fall.earlier = f[3];
-                client.fall.day = day;
-            };
+            Map<Long, int[]> told = new HashMap<>();
+            for (int n = b.readByte(); n > 0; n--) {
+                told.put(b.readLong(), new int[] {b.readInt(), b.readInt(), b.readInt(), b.readInt(), b.readInt()});
+            }
+            return () -> told.forEach((k, f) -> client.falls.computeIfAbsent(k, any -> new Fall()).set(f));
         }
         long k = b.readLong();
         Patch q = new Patch();
@@ -309,7 +386,16 @@ final class SnowCover extends SavedData {
     // ---- On disk ---------------------------------------------------------------------------
     public CompoundTag save(CompoundTag t) {
         t.putInt("Version", 1);
-        t.putIntArray("Fall", new int[]{Float.floatToIntBits(fall.total), Float.floatToIntBits(fall.dawn), Float.floatToIntBits(fall.before), Float.floatToIntBits(fall.earlier), fall.day});
+        t.putFloat("Base", base);
+        ListTag sky = new ListTag();
+        falls.forEach((k, f) -> {
+            CompoundTag c = new CompoundTag();
+            c.putLong("Zone", k);
+            c.putIntArray("Fall", f.figures());
+            c.putLong("Last", f.last);
+            sky.add(c);
+        });
+        t.put("Falls", sky);
         ListTag all = new ListTag();
         patches.forEach((k, p) -> {
             CompoundTag c = new CompoundTag();
@@ -329,12 +415,15 @@ final class SnowCover extends SavedData {
 
     static SnowCover read(CompoundTag t) {
         SnowCover s = new SnowCover();
-        int[] f = Arrays.copyOf(Tags.ints(t, "Fall"), 5);
-        s.fall.total = Float.intBitsToFloat(f[0]);
-        s.fall.dawn = Float.intBitsToFloat(f[1]);
-        s.fall.before = Float.intBitsToFloat(f[2]);
-        s.fall.earlier = Float.intBitsToFloat(f[3]);
-        s.fall.day = f[4];
+        int[] old = Tags.ints(t, "Fall");
+        s.base = old.length > 0 ? Float.intBitsToFloat(old[0]) : t.getFloatOr("Base", 0);
+        for (Tag e : t.getListOrEmpty("Falls")) {
+            CompoundTag c = (CompoundTag) e;
+            Fall f = new Fall();
+            f.set(Arrays.copyOf(Tags.ints(c, "Fall"), 5));
+            f.last = c.getLongOr("Last", Long.MIN_VALUE);
+            s.falls.put(c.getLongOr("Zone", 0), f);
+        }
         for (Tag e : t.getListOrEmpty("Patches")) {
             CompoundTag c = (CompoundTag) e;
             Patch p = new Patch();
